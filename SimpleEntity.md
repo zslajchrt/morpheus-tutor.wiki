@@ -11,11 +11,11 @@ trait Contact {
 ```
 
 ```scala
-   val contact = singleton[Contact].!
-   contact.firstName = "Pepa"
-   contact.lastName = "Novák"
-   contact.male = true
-   contact.nationality = Locale.CANADA
+val contact = singleton[Contact].!
+contact.firstName = "Pepa"
+contact.lastName = "Novák"
+contact.male = true
+contact.nationality = Locale.CANADA
 
-   println(s"${contact.firstName} ${contact.lastName} ${contact.nationality} ${contact.male}")
+println(s"${contact.firstName} ${contact.lastName} ${contact.nationality} ${contact.male}")
 ```
