@@ -10,8 +10,8 @@ trait Contact {
 }
 ```
 
-```
-val contact = singleton[Contact].!
+```scala
+   val contact = singleton[Contact].!
    contact.firstName = "Pepa"
    contact.lastName = "Novák"
    contact.male = true
