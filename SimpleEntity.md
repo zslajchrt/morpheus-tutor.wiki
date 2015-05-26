@@ -12,6 +12,9 @@ trait Contact {
 
 ```scala
 val contact = singleton[Contact].!
+```
+
+```scala
 contact.firstName = "Pepa"
 contact.lastName = "Novák"
 contact.male = true
