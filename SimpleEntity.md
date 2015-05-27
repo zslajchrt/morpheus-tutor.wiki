@@ -34,10 +34,10 @@ val contact = singleton[Contact].!
 val contact = singleton[Contact].~
 ```
 
-The `!` operator produces something what is so called *immutable morph*, while `~` returns the *mutable morph*.
-The difference between is not obvious now, since there is only one alternative. 
+The `!` operator produces something what is so called *immutable morph*, while `~` returns a *mutable morph*.
+The difference between is not obvious now, since there is only one alternative. When *re-morphed*, the immutable morph produces a new instance of the newly chosen alternative, while its internal state is not affected in any way. On the other, the mutable morph maintains a mutable reference to an immutable morph. Upon re-morphing this reference is set to the new instance of the immutable morph.
 
-
+Whether we created one morph or another, both can be used as a plain Contact instance.
 
 ```scala
 contact.firstName = "Pepa"
@@ -47,3 +47,5 @@ contact.nationality = Locale.CANADA
 
 println(s"${contact.firstName} ${contact.lastName} ${contact.nationality} ${contact.male}")
 ```
+
+In the [following lesson](SimpleEntityWithBehavior) we will add some behaviour to entity Contact.
