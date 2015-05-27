@@ -56,4 +56,6 @@ contact.nationality = Locale.CANADA
 println(s"${contact.firstName} ${contact.lastName} ${contact.nationality} ${contact.male}")
 ```
 
+*Note: We used the mutable version of the Contact entity just because its sheer simplicity and since the immutable version would require more Morpheus stuff to be explained. We will switch to the immutable entity later on.*
+
 In the [following lesson](SimpleEntityWithBehavior) we will add some behaviour to entity Contact.
