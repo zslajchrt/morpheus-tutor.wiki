@@ -1,6 +1,6 @@
 ## Adding Some Behavior
 
-In this second part of the tutorial we will add some simple behavior to the `Contact` entity. We will not be doing any intervention in that entity, instead we will create a new, purely behavioural fragment, which will add the desired behavior to `Contact`.
+In this second part of the tutorial we will add some simple behavior to the `Contact` entity. We will not be doing any intervention in that entity, instead we will create a new, purely behavioral fragment, which will add the desired behavior to `Contact`.
 
 To start, let's do something really simple. For instance, we may want that the Contact be capable of printing its data to the console. The `ContactPrinter` fragment contains method `printContact`, which prints the four members from `Contact` on the console. Instead of extending from Contact, the new fragment expresses its *dependency* on `Contact` by the self-type. It may remind you the Cake Pattern used as an alternative to dependency injection.
 
