@@ -6,7 +6,7 @@ We can run this tutorial in REPL or as standalone programs that can be found in 
 
 This tutorial is conceived as a step-by-step development of an imaginary chat application, in which each step reveals a new Morpheus feature.
 
- and   before it, however, I recommend going through the README.md file, which gives a brief overview of the basic concepts.
+Before delving into this tutorial, however, I definetly recommend going through the README.md file, which gives a brief overview of the basic Morpheus concepts.
 
 ```scala
 @fragment
