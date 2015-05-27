@@ -51,6 +51,8 @@ contact.nationality = Locale.CANADA
 contact.printContact()
 ```
 
+We need to pull the Contact fragment instance from the kernel of the morph, and incorporate it to another morph kernel.
+
 ```scala
 implicit val contactFragInst = external(contact.kernel.fragmentHolder[Contact] match {
    case None => sys.error("unexpected")
