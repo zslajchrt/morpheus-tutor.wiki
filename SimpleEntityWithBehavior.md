@@ -13,6 +13,9 @@ trait ContactPrinter {
 
 ```scala
 val contact = singleton[Contact with ContactPrinter].!
+```
+
+```scala
 contact.firstName = "Pepa"
 contact.lastName = "Novák"
 contact.male = true
