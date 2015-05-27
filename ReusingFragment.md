@@ -51,7 +51,7 @@ contact.nationality = Locale.CANADA
 contact.printContact()
 ```
 
-We need to pull the Contact fragment instance from the kernel of the morph, and incorporate it to another morph kernel.
+We need to pull the `Contact` fragment instance from the morph's kernel and incorporate it to another morph kernel. One way to do this is to invoke `fragmentHolder` method, which looks for the fragment identified by the type argument and returns `Option[F]`, where `F` is the fragment type being searched for. 
 
 ```scala
 implicit val contactFragInst = external(contact.kernel.fragmentHolder[Contact] match {
@@ -60,6 +60,8 @@ implicit val contactFragInst = external(contact.kernel.fragmentHolder[Contact] m
 })
 ```
    
+
+
 ```scala
 val contact2 = if (!prettyPrint)
    singleton[Contact with ContactPrettyPrinter].!
