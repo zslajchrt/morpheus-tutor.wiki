@@ -50,3 +50,19 @@ contact.nationality = Locale.CANADA
 
 contact.printContact()
 ```
+
+```scala
+implicit val contactFragInst = external(contact.kernel.fragmentHolder[Contact] match {
+   case None => sys.error("unexpected")
+   case Some(holder) => holder.proxy
+})
+```
+   
+```scala
+val contact2 = if (!prettyPrint)
+   singleton[Contact with ContactPrettyPrinter].!
+      else
+   singleton[Contact with ContactRawPrinter].!
+
+contact2.printContact()
+```
