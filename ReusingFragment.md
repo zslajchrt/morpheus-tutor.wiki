@@ -1,2 +1,52 @@
 ## Reusing Fragment Instance
 
+```scala
+@dimension
+trait ContactPrinter {
+  def printContact(): Unit
+}
+```
+
+```scala
+@fragment
+trait ContactRawPrinter extends ContactPrinter {
+  this: Contact =>
+
+  def printContact(): Unit = {
+    println(s"$firstName $lastName $nationality $male")
+  }
+}
+
+@fragment
+trait ContactPrettyPrinter extends ContactPrinter {
+  this: Contact =>
+
+  def printContact(): Unit = {
+    println(
+      s"""
+         First Name: $firstName
+         Second Name: $lastName
+         Male: $male
+         Nationality: $nationality
+      """)
+  }
+}
+```
+
+```scala
+val prettyPrint = true
+
+val contact = if (prettyPrint)
+   singleton[Contact with ContactPrettyPrinter].!
+      else
+   singleton[Contact with ContactRawPrinter].!
+```
+
+```scala
+contact.firstName = "Pepa"
+contact.lastName = "Novák"
+contact.male = true
+contact.nationality = Locale.CANADA
+
+contact.printContact()
+```
