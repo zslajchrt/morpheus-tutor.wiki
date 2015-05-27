@@ -6,7 +6,9 @@ We can run this tutorial in REPL or as standalone programs that can be found in 
 
 This tutorial is conceived as a step-by-step development of an imaginary chat application, in which each step reveals a new Morpheus feature.
 
-Before delving into this tutorial, however, I definetly recommend going through the README.md file, which gives a brief overview of the basic Morpheus concepts.
+Before delving into this tutorial, however, I definetly recommend going through the [README](https://github.com/zslajchrt/morpheus/blob/master/README.md) file, which gives a brief overview of the basic Morpheus concepts.
+
+Let's begin with the designing of the `Contact` entity, which represents the central object of the chat application. Since we plan to use `Contact` as a fragment in morphs, we have to decorate it by the `fragment` annotation.
 
 ```scala
 @fragment
@@ -18,6 +20,12 @@ trait Contact {
 }
 ```
 
+Upon the compilation the Morpheus compiler plugin intercepts this trait and generates its fragment class, which can be then instantiated by the runtime part of Morpheus.
+
+Now we can use the `singleton` macro to instantiate the `Contact` entity. The morph type consists of `Contact` type only. It actually describes the simplest morph model with just one fragment and one alternative.
+
+The `singleton` macro creates the so called *morph kernel*, which can be used for assembling various alternatives described by the morph model. There is just one alternative in this case, so we can immediately call use either `!` or `~` operators to obtain the reference to the `Contact` morph.
+
 ```scala
 val contact = singleton[Contact].!
 ```
@@ -25,6 +33,11 @@ val contact = singleton[Contact].!
 ```scala
 val contact = singleton[Contact].~
 ```
+
+The `!` operator produces something what is so called *immutable morph*, while `~` returns the *mutable morph*.
+The difference between is not obvious now, since there is only one alternative. 
+
+
 
 ```scala
 contact.firstName = "Pepa"
