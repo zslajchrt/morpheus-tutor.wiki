@@ -6,7 +6,7 @@ We can run this tutorial in REPL or as standalone programs that can be found in 
 
 This tutorial is conceived as a step-by-step development of an imaginary chat application, in which each step reveals a new Morpheus feature.
 
-Before delving into this tutorial, however, I definetly recommend going through the [README](https://github.com/zslajchrt/morpheus/blob/master/README.md) file, which gives a brief overview of the basic Morpheus concepts.
+Before delving into this tutorial, however, I definitely recommend going through the [README](https://github.com/zslajchrt/morpheus/blob/master/README.md) file, which gives a brief overview of the basic Morpheus concepts.
 
 Let's begin with the designing of the `Contact` entity, which represents the central object of the chat application. Since we plan to use `Contact` as a fragment in morphs, we have to decorate it by the `fragment` annotation.
 
