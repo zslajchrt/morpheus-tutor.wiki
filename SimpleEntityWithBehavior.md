@@ -1,6 +1,6 @@
-## Adding some behaviour
+## Adding some behavior
 
-In this second part of the tutorial we will add some simple behaviour to the `Contact` entity. We will not be doing any intervention in that entity, instead we will create a new, purely behavioural fragment.
+In this second part of the tutorial we will add some simple behavior to the `Contact` entity. We will not be doing any intervention in that entity, instead we will create a new, purely behavioral fragment.
 
 ```scala
 @fragment
