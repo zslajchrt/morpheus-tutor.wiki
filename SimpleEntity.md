@@ -58,4 +58,4 @@ println(s"${contact.firstName} ${contact.lastName} ${contact.nationality} ${cont
 
 *Note: We used the mutable version of the Contact entity just because of its sheer simplicity and since the immutable version would require more Morpheus stuff to be explained. We will switch to the immutable entity later on.*
 
-In the [following lesson](SimpleEntityWithBehavior) we will add some behaviour to entity Contact.
+In the [following lesson](SimpleEntityWithBehavior) we will add some behavior to entity Contact.
