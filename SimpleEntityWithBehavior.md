@@ -38,4 +38,4 @@ contact.nationality = Locale.CANADA
 contact.printContact()
 ```
 
-In the next lesson we will abstract the printing capability. The goal is to illustrate the problem of reusing a part of one object as a part of another object.
+In the [next lesson](ReusingFragment) we will abstract the printing capability. The goal is to illustrate the problem of reusing a part of one object as a part of another object.
