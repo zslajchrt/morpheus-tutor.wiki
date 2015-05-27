@@ -15,13 +15,13 @@ trait ContactPrinter {
 }
 ```
 
-In Scala, we would merge the two fragments into one object by means of the **new** and **with** keywords.
+In Scala, we would merge the two fragments into one object by means of the `new` and `with` keywords.
 
 ```scala
 val contact = new Contact with ContactPrinter
 ```
 
-In Morpheus it is not much more different. Instead of **new** we use the `singleton` macro and `!` or `~` morph accessor.
+In Morpheus it is not much more different. Instead of `new` we use the `singleton` macro and `!` or `~` morph accessor.
 
 ```scala
 val contact = singleton[Contact with ContactPrinter].!
@@ -38,5 +38,4 @@ contact.nationality = Locale.CANADA
 contact.printContact()
 ```
 
-In the next lesson we will abstract the printing capability. The goal is to illustrate 
-
+In the next lesson we will abstract the printing capability. The goal is to illustrate the problem of reusing a part of one object as a part of another object.
