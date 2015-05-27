@@ -1,5 +1,13 @@
 ## Modelling Simple Entity
 
+Before starting to play with the basics of Morpheus, we have to install the Morpheus Scala compiler plugin. The instructions can be found [here](https://github.com/zslajchrt/morpheus/wiki/IDE_Setup). This plugin generates so called fragment classes for all fragments in found the project.
+
+We can run this tutorial in REPL or as standalone programs that can be found in [the tutorial repository](https://github.com/zslajchrt/morpheus-tutor).
+
+This tutorial is conceived as a step-by-step development of an imaginary chat application, in which each step reveals a new Morpheus feature.
+
+ and   before it, however, I recommend going through the README.md file, which gives a brief overview of the basic concepts.
+
 ```scala
 @fragment
 trait Contact {
