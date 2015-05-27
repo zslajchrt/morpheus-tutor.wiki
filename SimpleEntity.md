@@ -8,7 +8,15 @@ This tutorial is conceived as a step-by-step development of an imaginary chat ap
 
 Before delving into this tutorial, however, I definitely recommend going through the [README](https://github.com/zslajchrt/morpheus/blob/master/README.md) file, which gives a brief overview of the basic Morpheus concepts.
 
-Let's begin with the designing of the `Contact` entity, which represents the central object of the chat application. Since we plan to use `Contact` as a fragment in morphs, we have to decorate it by the `fragment` annotation.
+In this and all following lessons we assume that the following import statements are used.
+
+```scala
+import org.morpheus._
+import Morpheus._
+```
+
+Let's begin with the designing of the `Contact` entity, which represents the central object of the chat application. 
+Since we plan to use `Contact` as a fragment in morphs, we have to decorate it by the `fragment` annotation.
 
 ```scala
 @fragment
