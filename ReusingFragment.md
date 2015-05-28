@@ -1,11 +1,17 @@
 ## Reusing Fragment Instance
 
+In this lesson we will learn how Morpheus works with abstractions, how we can reuse a fragment instance in another morph kernel and how morphs can be used in a Java code.
+
+The `ContactPrinter` fragment is the obvious candidate for the abstraction, since there are many ways to print a contact. Let's make the `ContactPrinter` a pure trait (i.e. with abstract methods only) and mark it by means of the `dimension` annotation. This annotation informs Morpheus that this is not a fragment trait but an abstraction. Morpheus generates special classes for all dimensions needed by so called *dimension wrappers*. We will talk about them later on.
+
 ```scala
 @dimension
 trait ContactPrinter {
   def printContact(): Unit
 }
 ```
+
+There will be two fragments implementing the `ContactPrinter` dimension differing in the style they print a contact. 
 
 ```scala
 @fragment
@@ -33,6 +39,8 @@ trait ContactPrettyPrinter extends ContactPrinter {
 }
 ```
 
+The value of `prettyPrint` determines which printing fragment will be merged with the contact.
+
 ```scala
 val prettyPrint = true
 
@@ -51,6 +59,8 @@ contact.nationality = Locale.CANADA
 contact.printContact()
 ```
 
+
+
 We need to pull the `Contact` fragment instance from the morph's kernel and incorporate it to another morph kernel. One way to do this is to invoke `fragmentHolder` method, which looks for the fragment identified by the type argument and returns `Option[F]`, where `F` is the fragment type being searched for. 
 
 ```scala
@@ -61,7 +71,7 @@ val contactFragInst = contact.kernel.fragmentHolder[Contact] match {
 ```
 
 *Note:
-Although this procedure is quite straightforward, it is not the best one, since it must handle the situation when the fragment is not found. We know, however, that the kernel must contain the Contact fragment because it is present in both versions of the morph type. As well as Morpheus should know it already in compile time. Unfortunately, in this case the morph type gets lost and Morpheus cannot analyse the common morph type. There are, however, other ways to extract a fragment type-safely and without such a boiler plate by means of so called __kernel references__, which we will be dealing with later on. For time being one may consult the source code of this lesson for the alternative approaches.*
+Although this procedure is quite straightforward, it unnecessarily handles the situation when the fragment is not found. It will be fixed in the future. There are other ways to extract a fragment type-safely by means of so called __kernel references__, which we will be dealing with later on. For the time being one may consult the source code of this lesson for the alternative approaches.*
 
 ```scala
 implicit val contactFragFactory = external(contactFragInst)
