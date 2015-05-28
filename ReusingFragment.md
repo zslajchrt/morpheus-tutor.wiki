@@ -133,3 +133,14 @@ println(contactJson)
 
 ### Using Morphs In Java
 
+```java
+public class ContactClient {
+
+    public static <T extends Contact & ContactPrinter> void useContact(T contactPrinter) {
+        contactPrinter.printContact();
+        String fn = contactPrinter.firstName();
+        String ln = contactPrinter.lastName();
+    }
+
+}
+```
