@@ -144,3 +144,7 @@ public class ContactClient {
 
 }
 ```
+
+```scala
+ContactClient.useContact(contact)
+```
