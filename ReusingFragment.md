@@ -74,6 +74,7 @@ trait ContactSerializer {
 
 A simple JSON implementation can look like this:
 
+```scala
 @fragment
 trait JsonContactSerializer extends ContactSerializer {
   this: Contact =>
@@ -89,6 +90,7 @@ trait JsonContactSerializer extends ContactSerializer {
     """
   }
 }
+```
 
 We could now make a new morph using `singleton`, however, it would create a new instance of `Contact` and we would have to initialize its fields again. Instead, we are going to reuse the contact fragment, which has already been initialized in the previous paragraph.
 
@@ -98,7 +100,7 @@ First, we have to pull the `Contact` fragment instance from the original morph's
 val contactKernel = contact.kernel
 ```
 
-One way to pull a fragment from a kerne is to invoke `fragmentHolder` method on it, which looks for the fragment identified by the type argument and returns `Option[F]`, where `F` is the fragment type being searched for. 
+One way to pull a fragment from a kernel is to invoke `fragmentHolder` method on it, which looks for the fragment identified by the type argument and returns `Option[F]`, where `F` is the fragment type being searched for. 
 
 ```scala
 val contactFragInst = contact.kernel.fragmentHolder[Contact] match {
@@ -110,17 +112,14 @@ val contactFragInst = contact.kernel.fragmentHolder[Contact] match {
 *Note:
 Although this procedure is quite straightforward, it unnecessarily handles the situation when the fragment is not found. It will be fixed in the future. There are other ways to extract a fragment type-safely by means of so called __kernel references__, which we will be dealing with later on. For the time being one may consult the source code of this lesson for the alternative approaches.*
 
- and incorporate it to the new one
+Now we can 
 
 ```scala
-implicit val contactFragFactory = external(contactFragInst)
+implicit val contactFragInst = external(contactFragment)
 ```
 
 ```scala
-val contact2 = if (!prettyPrint)
-   singleton[Contact with ContactPrettyPrinter].!
-      else
-   singleton[Contact with ContactRawPrinter].!
-
-contact2.printContact()
+val contactSerial = singleton[Contact with JsonContactSerializer].!
+val contactJson = contactSerial.serializeContact
+println(contactJson)
 ```
