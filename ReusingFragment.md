@@ -63,7 +63,7 @@ contact.printContact()
 
 ### Reusing Contact Fragment Instance
 
-Let's suppose we want to provide some serialization of a contact. This feature can again be expressed as in terms of a dimension trait:
+Let's suppose we want to provide some serialization of a contact. This feature can again be expressed by means of a dimension trait:
 
 ```scala
 @dimension
@@ -90,8 +90,15 @@ trait JsonContactSerializer extends ContactSerializer {
   }
 }
 
+We could now make a new morph using `singleton`, however, it would create a new instance of `Contact` and we would have to initialize its fields again. Instead, we are going to reuse the contact fragment, which has already been initialized in the previous paragraph.
 
-We need to pull the `Contact` fragment instance from the morph's kernel and incorporate it to another morph kernel. One way to do this is to invoke `fragmentHolder` method, which looks for the fragment identified by the type argument and returns `Option[F]`, where `F` is the fragment type being searched for. 
+First, we have to pull the `Contact` fragment instance from the original morph's kernel. The kernel of a morph is accessible through method `kernel`.
+
+```scala
+val contactKernel = contact.kernel
+```
+
+One way to pull a fragment from a kerne is to invoke `fragmentHolder` method on it, which looks for the fragment identified by the type argument and returns `Option[F]`, where `F` is the fragment type being searched for. 
 
 ```scala
 val contactFragInst = contact.kernel.fragmentHolder[Contact] match {
@@ -102,6 +109,8 @@ val contactFragInst = contact.kernel.fragmentHolder[Contact] match {
 
 *Note:
 Although this procedure is quite straightforward, it unnecessarily handles the situation when the fragment is not found. It will be fixed in the future. There are other ways to extract a fragment type-safely by means of so called __kernel references__, which we will be dealing with later on. For the time being one may consult the source code of this lesson for the alternative approaches.*
+
+ and incorporate it to the new one
 
 ```scala
 implicit val contactFragFactory = external(contactFragInst)
