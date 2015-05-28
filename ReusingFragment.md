@@ -31,7 +31,7 @@ trait JsonContactSerializer extends ContactSerializer {
 }
 ```
 
-We could now make a new morph using `singleton`, however, it would create a new instance of `Contact` and we would have to initialize its fields again. Instead, we are going to reuse the contact fragment, which has already been initialized in the previous paragraph.
+We could now make a new morph using `singleton`, however, it would create a new instance of `Contact` and we would have to initialize its fields again. Instead, we are going to reuse the contact fragment, which has already been initialized in the previous lesson.
 
 First, we have to pull the `Contact` fragment instance from the original morph's kernel. The kernel of a morph is accessible through method `kernel`.
 
