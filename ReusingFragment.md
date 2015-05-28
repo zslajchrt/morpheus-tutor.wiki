@@ -121,12 +121,15 @@ implicit val contactFragInst = external(contactFragment)
 This declaration overrides the default fragment factory and the new kernel will be initialized with the factory delivering the existing contact fragment.
 
 ```scala
-val contactSerial = singleton[Contact with JsonContactSerializer]
+val contactSerialKernel = singleton[Contact with JsonContactSerializer]
 ```
 
 We can verify that the contact state is reused by calling `serialize` and printing its result.
 
 ```scala
-val contactJson = contactSerial.!.serializeContact
+val contactJson = contactSerialKernel.!.serializeContact
 println(contactJson)
 ```
+
+### Using Morphs In Java
+
