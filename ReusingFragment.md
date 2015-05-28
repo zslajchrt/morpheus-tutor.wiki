@@ -2,6 +2,8 @@
 
 In this lesson we will learn how Morpheus works with abstractions, how we can reuse a fragment instance in another morph kernel and how morphs can be used in a Java code.
 
+### Abstracting Contact Printer
+
 The `ContactPrinter` fragment is the obvious candidate for the abstraction, since there are many ways to print a contact. Let's make the `ContactPrinter` a pure trait (i.e. with abstract methods only) and mark it by means of the `dimension` annotation. This annotation informs Morpheus that this is not a fragment trait but an abstraction. Morpheus generates special classes for all dimensions needed by so called *dimension wrappers*. We will talk about them later on.
 
 ```scala
@@ -59,6 +61,34 @@ contact.nationality = Locale.CANADA
 contact.printContact()
 ```
 
+### Reusing Contact Fragment Instance
+
+Let's suppose we want to provide some serialization of a contact. This feature can again be expressed as in terms of a dimension trait:
+
+```scala
+@dimension
+trait ContactSerializer {
+  def serializeContact: String
+}
+```
+
+A simple JSON implementation can look like this:
+
+@fragment
+trait JsonContactSerializer extends ContactSerializer {
+  this: Contact =>
+
+  def serializeContact: String = {
+    s"""
+      {
+         'firstName': '$firstName',
+         'lastName': '$lastName',
+         'male': $male,
+         'nationality': '$nationality',
+      }
+    """
+  }
+}
 
 
 We need to pull the `Contact` fragment instance from the morph's kernel and incorporate it to another morph kernel. One way to do this is to invoke `fragmentHolder` method, which looks for the fragment identified by the type argument and returns `Option[F]`, where `F` is the fragment type being searched for. 
