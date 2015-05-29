@@ -94,6 +94,8 @@ val contactKernel = singleton[Contact
 
 Adding a new dimension would result in adding another line to the previous statement. Thus the combinatorial explosion is over.
 
+The statement expresses four alternative. So the question is, which one will be chosen when instantiating the morph? The answer is: the so-called left-most one, which consists of the left-most fragments from each dimension. Here it gives the `Contact with ContactRawPrinter with StandardOutputChannel` alternative.
+
 ```scala
 val contact = contactKernel.!
 
