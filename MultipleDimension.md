@@ -80,7 +80,7 @@ val contact = (style, channel) match {
 }
 ```
 
-It must be clear now, that adding more dimensions would lead to exponential growths of the case statements. There must be other way to avoid this combinatorial explosion of statements.
+It must be clear now, that adding more dimensions would lead to exponential growth of the case statements. There must be other way to avoid this combinatorial explosion of statements.
 
 #### The `or` disjunctor
 
