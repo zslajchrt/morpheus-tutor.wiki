@@ -66,7 +66,7 @@ trait ContactPrettyPrinter extends ContactPrinter {
 Nothing extraordinary has been shown so far, of course. What we have developed is a two-dimensional system with cardinalities (2, 2). Now we are going to compose a contact morph. The composition of a morph corresponds to a coordinate in the combinatorial space defined by the two dimensions `ContactPrinter` and `OutputChannel` consisting of four elements. Let's assume that the the required combination of fragments is given by coordinates `(style, channel)` given as the program system properties:
 
 ```scala
-val (style, channel) = (args.contains("prettyPrint"), args.contains("memoryOutput"))
+val (style, channel) = (System.getProperty("style", "raw"), System.getProperty("channel", "standard"))
 ```
 
 Next, we have to capture all combinations of the coordinates and create the corresponding morph.
