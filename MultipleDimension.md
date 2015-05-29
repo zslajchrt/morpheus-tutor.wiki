@@ -84,7 +84,7 @@ It must be clear now, that adding more dimensions would lead to exponential grow
 
 #### The `or` disjunctor
 
-Morpheus provides the `or` disjunctor to eliminate the above-mentioned explosion. It allow us to express all combination in one morph type, thus in one statement. The four statements from the previous paragraph can be expressed this way:
+Morpheus provides the `or` disjunctor to eliminate the above-mentioned explosion. It allow us to express all combinations in one morph type, thus in one statement. The four statements from the previous paragraph can be expressed this way:
 
 ```scala
 val contactKernel = singleton[Contact
