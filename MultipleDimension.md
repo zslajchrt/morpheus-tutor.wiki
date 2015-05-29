@@ -99,6 +99,15 @@ println(memoryPrettyPrinter.myAlternative)
 #### The `select` matcher
 
 ```scala
+select[ContactRawPrinter](memoryPrettyPrinter) // it won't compile
+```
+The following `select` statement will compile despite Contact is not explicitly mentioned in the morh type, however, it is a dependency of ContactPrettyPrinter.
+
+```scala
+select[Contact with ContactPrettyPrinter](memoryPrettyPrinter)
+```
+
+```scala
 select[MemoryOutputChannel](memoryPrettyPrinter) match {
    case None =>
    case Some(memChannel) =>
