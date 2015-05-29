@@ -80,15 +80,19 @@ val contact = (style, channel) match {
 }
 ```
 
-It must be clear now, that adding more dimensions would lead to exponential growth of the case statements. There must be other way to avoid this combinatorial explosion of statements.
+It must be clear now, that adding more dimensions would lead to exponential growth of the case statements. There must be other way to avoid this combinatorial explosion.
 
 #### The `or` disjunctor
+
+Morpheus provides the `or` disjunctor to eliminate the above-mentioned explosion. It allow us to express all combination in one morph type, thus in one statement. The four statements from the previous paragraph can be expressed this way:
 
 ```scala
 val contactKernel = singleton[Contact
    with (ContactRawPrinter or ContactPrettyPrinter)
    with (StandardOutputChannel or MemoryOutputChannel)]
 ```
+
+Adding a new dimension would result in adding another line to the previous statement. Thus the combinatorial explosion is over.
 
 ```scala
 val contact = contactKernel.!
