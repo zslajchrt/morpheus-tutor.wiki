@@ -60,6 +60,8 @@ trait ContactPrettyPrinter extends ContactPrinter {
     }
 ```
 
+### Usinng Morph Disjunctor `or`
+
 ```scala
     val contactKernel = singleton[Contact
       with (ContactRawPrinter or ContactPrettyPrinter)
