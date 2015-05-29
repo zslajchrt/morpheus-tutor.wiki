@@ -80,10 +80,10 @@ trait ContactPrettyPrinter extends ContactPrinter {
 ```
 
 ```scala
-    val printer1 = asCompositeOf[ContactRawPrinter with StandardOutputChannel](contactCmp)
+    val printer1 = asMorphOf[ContactRawPrinter with StandardOutputChannel](contactCmp)
     printer1.printContact()
 
-    val printer2 = asCompositeOf[ContactPrettyPrinter with MemoryOutputChannel](contactCmp)
+    val printer2 = asMorphOf[ContactPrettyPrinter with MemoryOutputChannel](contactCmp)
     printer2.printContact()
 ```
 
