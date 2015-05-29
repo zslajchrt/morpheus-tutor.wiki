@@ -139,7 +139,7 @@ The macro verifies that the type argument matches the morph or kernel passed as 
 val printerWithSerializer = asMorphOf[ContactRawPrinter with ContactSerializer](contact)
 ```
 
-This macro is useful in situation when only a subset of all alternatives makes sense for a certain part of the application. Otherwise, i.e. as long as we need to access all alternatives arbitrarily, using this macro would again lead to the combinatorial explosion. We will learn how to pick an arbitrary alternative elegantly just by specifying its coordinates in the next lesson.
+This macro is useful in situations when only a subset of all alternatives makes sense for a certain part of the application. Otherwise, i.e. as long as we need to access all alternatives arbitrarily, using this macro would again lead to the combinatorial explosion. We will learn how to pick an arbitrary alternative elegantly just by specifying its coordinates in the next lesson.
 
 
 #### The `select` matcher
