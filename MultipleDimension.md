@@ -96,7 +96,7 @@ trait ContactPrettyPrinter extends ContactPrinter {
     println(memoryPrettyPrinter.myAlternative)
 ```
 
-#### The `select` macro
+#### The `select` matcher
 
 ```scala
     select[MemoryOutputChannel](memoryPrettyPrinter) match {
