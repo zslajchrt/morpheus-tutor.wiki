@@ -141,17 +141,9 @@ val printerWithSerializer = asMorphOf[ContactRawPrinter with ContactSerializer](
 
 This macro is useful in situations when only a subset of all alternatives makes sense for a certain part of the application. Otherwise, i.e. as long as we need to access all alternatives arbitrarily, using this macro would again lead to the combinatorial explosion. We will learn how to pick an arbitrary alternative elegantly just by specifying its coordinates in the next lesson.
 
-
 #### The `select` matcher
 
-```scala
-select[ContactRawPrinter](memoryPrettyPrinter) // it won't compile
-```
-The following `select` statement will compile despite Contact is not explicitly mentioned in the morh type, however, it is a dependency of ContactPrettyPrinter.
-
-```scala
-select[Contact with ContactPrettyPrinter](memoryPrettyPrinter)
-```
+How can we determine whether a morph implements certain fragments? The `select` macro provides this functionality. Its type argument specifies the type query, i.e. the fragments, which we match with the morph. The other argument is the morph. It returns `Option[F]`, where `F` is the type query.
 
 ```scala
 select[MemoryOutputChannel](memoryPrettyPrinter) match {
@@ -160,3 +152,23 @@ select[MemoryOutputChannel](memoryPrettyPrinter) match {
       println(memChannel.outputBuffer)
 }
 ```
+
+The `select` macro performs some compile-time analysis during which it checks whether the type query is within the scope of the morph's type model. For example the following statement will not compile, since the type model of the morph does not contain the `ContactSerializer` fragment.
+
+```scala
+select[ContactSerializer](contact) // it won't compile
+```
+
+Neither will compile this statement, since the model type of the morph is `ContactPrettyPrinter with MemoryOutputChannel`, which does not contain ContactRawPrinter.
+
+```scala
+select[ContactRawPrinter](memoryPrettyPrinter) // it won't compile
+```
+
+On the other hand, the following `select` statement will compile despite `Contact` is not explicitly mentioned in the morh type.
+
+```scala
+select[Contact with ContactPrettyPrinter](memoryPrettyPrinter)
+```
+
+The reason, why the macro allows it, is the fact, that `ContactPrettyPrinter` depends on `Contact` and thus any morph having `ContactPrettyPrinter` in its alternative must also have `Contact` in it.
