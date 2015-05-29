@@ -60,7 +60,7 @@ trait ContactPrettyPrinter extends ContactPrinter {
     }
 ```
 
-#### Using Morph Disjunctor `or`
+#### The `or` disjunctor
 
 ```scala
     val contactKernel = singleton[Contact
@@ -85,7 +85,7 @@ trait ContactPrettyPrinter extends ContactPrinter {
     println(contact.myAlternative)
 ```
 
-#### Reshaping by `asMorphOf`
+#### The `asMorphOf` reshaper
 
 ```scala
     val memoryPrettyPrinter = asMorphOf[ContactPrettyPrinter with MemoryOutputChannel](contact)
@@ -96,7 +96,7 @@ trait ContactPrettyPrinter extends ContactPrinter {
     println(memoryPrettyPrinter.myAlternative)
 ```
 
-#### `select` macro 
+#### The `select` macro
 
 ```scala
     select[MemoryOutputChannel](memoryPrettyPrinter) match {
