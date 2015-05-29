@@ -61,11 +61,13 @@ trait ContactPrettyPrinter extends ContactPrinter {
 ```
 
 ```scala
-    val contactCmp = singleton[Contact
+    val contactKernel = singleton[Contact
       with (ContactRawPrinter or ContactPrettyPrinter)
       with (StandardOutputChannel or MemoryOutputChannel)]
+```
 
-    val contact = contactCmp.!
+```scala
+    val contact = contactKernel.!
 
     contact.firstName = "Pepa"
     contact.lastName = "Novák"
@@ -80,15 +82,16 @@ trait ContactPrettyPrinter extends ContactPrinter {
 ```
 
 ```scala
-    val printer1 = asMorphOf[ContactRawPrinter with StandardOutputChannel](contactCmp)
-    printer1.printContact()
-
-    val printer2 = asMorphOf[ContactPrettyPrinter with MemoryOutputChannel](contactCmp)
-    printer2.printContact()
+    val prettyPrinterToMemory = asMorphOf[ContactPrettyPrinter with MemoryOutputChannel](contact)
+    prettyPrinterToMemory.printContact()
 ```
 
 ```scala
-    select[MemoryOutputChannel](printer2) match {
+    println(prettyPrinterToMemory.myAlternative)
+```
+
+```scala
+    select[MemoryOutputChannel](prettyPrinterToMemory) match {
       case None =>
       case Some(memChannel) =>
         println(memChannel.outputBuffer)
