@@ -123,14 +123,24 @@ List(org.cloudio.morpheus.tutor.chat.frag.step1.Contact, org.cloudio.morpheus.tu
 
 #### The `asMorphOf` reshaper
 
+A morph can be easily reshaped to another alternative from the space alternatives by means of the `asMorphOf` macro.
+
 ```scala
 val memoryPrettyPrinter = asMorphOf[ContactPrettyPrinter with MemoryOutputChannel](contact)
 memoryPrettyPrinter.printContact()
 ```
 
+The type parameter of the `asMorphOf` macro specifies the fragment composition of the desired alternative form, which the new morph will assume. This is also the return type of the macro. The other argument can be either a morph or a kernel. The macro constructs a new kernel whose morph type corresponds to the macro's type argument. The new kernel thus constructs only one alternative, which is actually the alternative of the morph returned by the `asMorphOf` macro.
+
+The macro verifies that the type argument matches the morph or kernel passed as the other argument. For example, the following statement will not compile, since the `ContactSerializer` fragment is not in the type model of morph contact.
+
 ```scala
-println(memoryPrettyPrinter.myAlternative)
+// it won't compile
+val printerWithSerializer = asMorphOf[ContactRawPrinter with ContactSerializer](contact)
 ```
+
+This macro is useful in situation when only a subset of all alternatives makes sense for a certain part of the application. Otherwise, i.e. as long as we need to access all alternatives arbitrarily, using this macro would again lead to the combinatorial explosion. We will learn how to pick an arbitrary alternative elegantly just by specifying its coordinates in the next lesson.
+
 
 #### The `select` matcher
 
