@@ -82,16 +82,16 @@ trait ContactPrettyPrinter extends ContactPrinter {
 ```
 
 ```scala
-    val prettyPrinterToMemory = asMorphOf[ContactPrettyPrinter with MemoryOutputChannel](contact)
-    prettyPrinterToMemory.printContact()
+    val memoryPrettyPrinter = asMorphOf[ContactPrettyPrinter with MemoryOutputChannel](contact)
+    memoryPrettyPrinter.printContact()
 ```
 
 ```scala
-    println(prettyPrinterToMemory.myAlternative)
+    println(memoryPrettyPrinter.myAlternative)
 ```
 
 ```scala
-    select[MemoryOutputChannel](prettyPrinterToMemory) match {
+    select[MemoryOutputChannel](memoryPrettyPrinter) match {
       case None =>
       case Some(memChannel) =>
         println(memChannel.outputBuffer)
