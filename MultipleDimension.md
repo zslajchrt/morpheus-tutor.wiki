@@ -109,8 +109,16 @@ contact.printContact()
 
 #### Obtaining morph's alternative
 
+Morphs implement one additional trait `org.morpheus.MorphMirror`. This trait provides some reflection capabilities by which one can look into the actual composition of the morph. One of such methods is `myAlternative` returning a list of fragment holders representing the constitution of the morph.
+
 ```scala
 println(contact.myAlternative)
+```
+
+It will print this:
+
+```
+List(org.cloudio.morpheus.tutor.chat.frag.step1.Contact, org.cloudio.morpheus.tutor.chat.frag.step4.ContactRawPrinter, org.cloudio.morpheus.tutor.chat.frag.step4.StandardOutputChannel)
 ```
 
 #### The `asMorphOf` reshaper
