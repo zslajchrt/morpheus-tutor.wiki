@@ -63,18 +63,24 @@ trait ContactPrettyPrinter extends ContactPrinter {
 }
 ```
 
-
+Nothing extraordinary has been shown so far, of course. What we have developed is a two-dimensional system with cardinalities (2, 2). Now we are going to compose a contact morph. This composition corresponds to a coordinate in the combinatorial space defined by the two dimensions `ContactPrinter` and `OutputChannel` consisting of four elements. Let's assume that the the required combination of fragments is given by coordinates `(style, channel)` given as the program system properties:
 
 ```scala
-val (prettyPrint, memoryOutput) = (args.contains("prettyPrint"), args.contains("memoryOutput"))
+val (style, channel) = (args.contains("prettyPrint"), args.contains("memoryOutput"))
+```
 
-val contact = (prettyPrint, memoryOutput) match {
-   case (true, true) => singleton[Contact with ContactPrettyPrinter with MemoryOutputChannel].!
-   case (false, true) => singleton[Contact with ContactRawPrinter with MemoryOutputChannel].!
-   case (true, false) => singleton[Contact with ContactPrettyPrinter with StandardOutputChannel].!
-   case (false, false) => singleton[Contact with ContactRawPrinter with StandardOutputChannel].!
+Next, we have to capture all combinations of the coordinates and create the corresponding morph.
+
+```scala
+val contact = (style, channel) match {
+   case ("pretty", "memory") => singleton[Contact with ContactPrettyPrinter with MemoryOutputChannel].!
+   case ("raw", "memory") => singleton[Contact with ContactRawPrinter with MemoryOutputChannel].!
+   case ("pretty", "standard") => singleton[Contact with ContactPrettyPrinter with StandardOutputChannel].!
+   case ("raw", "standard") => singleton[Contact with ContactRawPrinter with StandardOutputChannel].!
 }
 ```
+
+It must be clear now, that adding more dimensions would lead to exponential growths of the case statements. There must be other way to avoid this combinatorial explosion of statements.
 
 #### The `or` disjunctor
 
