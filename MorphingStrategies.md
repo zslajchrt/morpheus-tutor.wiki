@@ -73,6 +73,8 @@ contact = contact.remorph
 contact.printContact()
 ```
 
+Since indexing alternatives in the whole model can become unwieldy, it is possible to split the one big strategy to more ones and connect them to form a stack of strategies. Typically, we create one strategy for each dimension in our model. The following code snipper shows that:
+
 ```scala
 var printerCoord: Int = 0
 var channelCoord: Int = 0
@@ -80,10 +82,16 @@ val morphStrategy1 = promote[ContactRawPrinter or ContactPrettyPrinter](RootStra
 val morphStrategy2 = promote[StandardOutputChannel or MemoryOutputChannel](morphStrategy1, channelCoord)
 ```
 
+In the previous code we use an overloaded version of the `promote` macro, whose type arguments specifies the type of a sub-model of the main morph model. There two other arguments: the first accepts a *parent* strategy and serves for stacking the strategies. The second argument accepts a function for selecting an alternative. It is important to stress that the selector function works in the scope of the morph sub-model specified in the type argument. In our example the two selector functions return indices from range (0, 1).
+
+We use the second strategy as the top of the strategies stack and we pass it as the argument to the `remorph` method.
+
 ```scala
 contact = contact.remorph(morphStrategy2)
 contact.printContact()
 ```
+
+The morph's alternative form can now be easily controlled independently by two coordinates `(printerCoord, channelCoord)`.
 
 ```scala
 printerCoord = 1
