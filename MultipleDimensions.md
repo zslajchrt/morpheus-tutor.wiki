@@ -123,7 +123,7 @@ List(org.cloudio.morpheus.tutor.chat.frag.step1.Contact, org.cloudio.morpheus.tu
 
 #### The `asMorphOf` reshaper
 
-A morph can be easily reshaped to another alternative from the space alternatives by means of the `asMorphOf` macro.
+A morph can be easily reshaped to another alternative from the space of alternatives by means of the `asMorphOf` macro.
 
 ```scala
 val memoryPrettyPrinter = asMorphOf[ContactPrettyPrinter with MemoryOutputChannel](contact)
