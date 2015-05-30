@@ -23,7 +23,9 @@ The morph model consists of four alternatives, which are sorted in the following
 3. `Contact with ContactRawPrinter with MemoryOutputChannel`
 4. `Contact with ContactPrettyPrinter with MemoryOutputChannel`
 
-The ordering is given by the morph model tree 
+The ordering is determined by the structure of the morph model tree. This tree consists of three types of nodes: fragments (leaves), disjunctors (`or`) and conjunctors (`with`). The tree of our model has the following structure:
+
+, which is evaluated from left to right.
 
 We already know that every morph implements the reflecting trait `org.morpheus.MorphMirror`.
 
