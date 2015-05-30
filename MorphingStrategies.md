@@ -40,7 +40,7 @@ val morphStrategy2 = promote[StandardOutputChannel or MemoryOutputChannel](morph
 ```
 
 ```scala
-contact = contact.remorph(morphStrategy)
+contact = contact.remorph(morphStrategy2)
 contact.printContact()
 ```
 
