@@ -31,3 +31,22 @@ altNum = 1
 contact = contact.remorph
 contact.printContact()
 ```
+
+```scala
+var printerCoord: Int = 0
+var channelCoord: Int = 0
+val morphStrategy1 = promote[ContactRawPrinter or ContactPrettyPrinter](RootStrategy[contactKernel.Model](), printerCoord)
+val morphStrategy2 = promote[StandardOutputChannel or MemoryOutputChannel](morphStrategy1, channelCoord)
+```
+
+```scala
+contact = contact.remorph(morphStrategy)
+contact.printContact()
+```
+
+```scala
+printerCoord = 1
+channelCoord = 1
+contact = contact.remorph
+contact.printContact()
+```
