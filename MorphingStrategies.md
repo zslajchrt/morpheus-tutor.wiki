@@ -18,7 +18,10 @@ contact.nationality = Locale.CANADA
 
 The morph model consists of four alternatives, which are sorted in the following order:
 
-1. sss
+1. Contact with ContactRawPrinter with StandardOutputChannel
+2. Contact with ContactPrettyPrinter with StandardOutputChannel
+3. Contact with ContactRawPrinter with MemoryOutputChannel
+4. Contact with ContactPrettyPrinter with MemoryOutputChannel
 
 We already know that every morph implements the reflecting trait `org.morpheus.MorphMirror`.
 
