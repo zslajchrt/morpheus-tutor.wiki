@@ -1,5 +1,9 @@
 ## Morphing Strategies
 
+This lesson deals with *morphing strategies*. A morphing strategy is a key concept in Morpheus, which determines the composition of morphs. In the following paragraphs we will see how to create and use morphing strategies to control a morph's shape.
+
+Let's begin with the two-dimensional morph that we used in the previous lesson:
+
 ```scala
 val contactKernel = singleton[Contact
    with (ContactRawPrinter or ContactPrettyPrinter)
@@ -11,6 +15,8 @@ contact.lastName = "Novák"
 contact.male = true
 contact.nationality = Locale.CANADA
 ```
+
+
 
 ```scala
 var altNum: Int = 0
