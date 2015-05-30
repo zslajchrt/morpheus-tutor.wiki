@@ -17,6 +17,7 @@ contact.nationality = Locale.CANADA
 ```
 
 
+We already know that every morph implements the reflecting trait `org.morpheus.MorphMirror`.
 
 ```scala
 var altNum: Int = 0
