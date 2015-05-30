@@ -50,16 +50,22 @@ var altNum: Int = 0
 val morphStrategy = promote[contactKernel.Model](altNum)
 ```
 
-The type argument of the macro specifies the morph model and the other argument is a function returning the index of an alternative. Although the code above looks as if it passes a value to the macro, the `altNum` expression in the argument actually gets converted to function `()=>Some(altNum)`.
+The type argument of the macro specifies the morph model and the other argument is a function returning the index of an alternative. Although the code above looks as if it passes a value to the macro, the `altNum` expression in the argument actually gets converted to function `()=>Some(altNum)`. This function is called whenever the strategy is asked to pick an alternative.
+
+We can call the `altsCount` method on the strategy to obtain the number of alternatives being handled by the strategy:
 
 ```scala
 println(s"There is ${morphStrategy.altsCount} alternatives")
 ```
 
+Once we have the strategy we can pass it to the `remorph` method on the contact morph.
+
 ```scala
 contact = contact.remorph(morphStrategy)
 contact.printContact()
 ```
+
+Since the `altNum` variable is initialized by 0, the new contact is composed from the first alternative. Any following remorphing by means of the overloaded no-args `remorph` method will be driven only by the value of that variable:
 
 ```scala
 altNum = 1
