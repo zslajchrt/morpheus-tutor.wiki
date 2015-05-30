@@ -16,6 +16,9 @@ contact.male = true
 contact.nationality = Locale.CANADA
 ```
 
+The morph model consists of four alternatives, which are sorted in the following order:
+
+1. sss
 
 We already know that every morph implements the reflecting trait `org.morpheus.MorphMirror`.
 
