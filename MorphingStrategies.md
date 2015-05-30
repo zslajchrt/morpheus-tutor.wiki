@@ -32,7 +32,7 @@ Contact(0) with (ContactRawPrinter(1) or ContactPrettyPrinter(2))
 
 Then the set of alternatives can be written as this: `{(0, 1, 3), (0, 2, 3), (0, 1, 4), (0, 2, 4)}`. It allows us to define the ordering of the alternatives in the set quite easily just by comparing indices from right to left between two alternatives. The comparison of two alternatives goes from the common right-most index to the left.
 
-In other words, given two alternatives `A1={a1, b1, c1}` and `A2={a2, b2, c2, d2}`, then `A1` precedes `A2` if relation `(c1 < c2) || (c1 == c2) && (b1 < b2) || (c1 == c2) && (b1 == b2) && (a1 < a2)` is true.
+In other words, given two alternatives `A1={a1, b1, c1}` and `A2={a2, b2, c2, d2}`, then `A1` precedes `A2` if and only if relation `(c1 < c2) || ((c1 == c2) && (b1 < b2)) || ((c1 == c2) && (b1 == b2) && (a1 < a2))` is true.
 
 Applying this rule to our morph model, we obtain the following ordering of the alternatives:
 
