@@ -40,12 +40,17 @@ Applying this rule to our morph model, we obtain the following ordering of the a
 {0, 1, 3} < {0, 2, 3} < {0, 1, 4} < {0, 2, 4}
 ```
 
-We already know that every morph implements the reflecting trait `org.morpheus.MorphMirror`.
+Now, when we know how to index individual alternatives, we can start asking how to pick a particular alternative by its index and to compose a morph according to it.
 
+The answer is a two-step procedure. The first step is to create the so-called *promoting strategy*, and the second step is to invoke the `remorph(strategy)` method on the morph and pass the strategy to it. The remorph method is declared in the reflecting trait `org.morpheus.MorphMirror`, which is implemented by all morphs.
+
+The *promoting strategy* can be created by means of the `promote` macro in the following way:
 ```scala
 var altNum: Int = 0
 val morphStrategy = promote[contactKernel.Model](altNum)
 ```
+
+The type argument of the macro specifies the morph model and the other argument is a function returning the index of an alternative. Although the code above looks as if it passes a value to the macro, the `altNum` expression in the argument actually gets converted to function `()=>Some(altNum)`.
 
 ```scala
 println(s"There is ${morphStrategy.altsCount} alternatives")
