@@ -114,6 +114,7 @@ contact.useMemoryOutput()
 contact.printContact()
 ```
 
+In the end of this lesson we will see how wrapping the morphing code to special fragments makes the integration with Java pretty seamless. We will use the same approach as in a previous lesson and specify the type of the contact morph, now extended by the two new controllers, by a generic parameter.
 
 ```java
 public class ContactClient {
@@ -128,6 +129,8 @@ public class ContactClient {
     }
 }
 ```
+
+The `useContact` method can remorph the contact simply by calling the controller methods.
 
 ```scala
 ContactClient.useContact(contact, true)
