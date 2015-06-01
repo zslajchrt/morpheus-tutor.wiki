@@ -4,7 +4,7 @@ In this lesson we will be dealing with the delegating and sharing capabilities o
 * Initialize a fragment before the construction of a morph kernel
 * Share the state among fragments
 
-Let's do first some changes in the design. In the chat application the contact entity will find itself in various states. This fact leads to another abstraction.
+Let's do first some changes in the design. In the chat application the contact entity assumes various states like being online or offline. This fact leads us making the contact a dimension. Another change is making the contact immutable, i.e. changing `var`s to `val`s in its body.
 
 ```scala
 @dimension
@@ -12,16 +12,13 @@ trait Contact {
   val firstName: String
   val lastName: String
   val male: Boolean
-  val email: String
   val nationality: Locale
 }
+```
 
-case class ContactConfig(firstName: String,
-                         lastName: String,
-                         male: Boolean,
-                         email: String,
-                         nationality: Locale) extends Contact
+There will be two fragments extending the `Contact` trait, each representing a particular state of a contact. The two fragments will coexist in the same morph kernel, which will pick the right when composing of a morph. Although the two fragments are instantiated independently, it is natural to require that there is only one instance of the `Contact` ancestor shared by the two fragment instances in the kernel. It can be achieved by `decorating` the shared trait by the `dlg` markup.
 
+```scala
 @fragment
 trait OfflineContact extends dlg[Contact] {
 }
@@ -30,6 +27,18 @@ trait OfflineContact extends dlg[Contact] {
 trait OnlineContact extends dlg[Contact] {
 }
 ```
+
+The `dlg` markup informs Morpheus that the fragment expects an instance of the marked trait as the argument when instantiated. It means that before creating the morph kernel we have to create an instance of `Contact` and pass it to the fragment's factory. Therefore it will be handy to have some implementation of `Contact`.
+
+```scala
+case class ContactConfig(firstName: String,
+                         lastName: String,
+                         male: Boolean,
+                         email: String,
+                         nationality: Locale) extends Contact
+```
+
+
 
 ```scala
 @dimension
