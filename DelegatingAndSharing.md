@@ -40,7 +40,7 @@ case class ContactConfig(firstName: String,
 Now we can instantiate the morph. We will override the default fragment factories for the new fragments by two implicit values, each holding the factory. The `single` macro creates a singleton factory taking two type arguments. The first type is the fragment type and the second one is the type of the wrapped trait (marked by `dlg`). The only normal argument accepts the instance used as the delegate in the fragment instance under construction.
 
 ```scala
-val contactCfg = ContactConfig("Pepa", "Novák", male = true, email = "pepa@gmail.com", Locale.CANADA)
+val contactCfg = ContactConfig("Pepa", "Novák", male = true, Locale.CANADA)
 implicit val offlineContactFrag = single[OfflineContact, Contact](contactCfg)
 implicit val onlineContactFrag = single[OnlineContact, Contact](contactCfg)
 
