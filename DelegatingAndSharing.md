@@ -1,5 +1,11 @@
 ## Delegating and Sharing
 
+In this lesson we will be dealing with the delegating and sharing capabilities of Morpheus. We will see how these features can used to
+* Provide a fragment configuration object during a morph kernel construction
+* Share the configuration among fragments
+
+
+
 ```scala
 @dimension
 trait Contact {
