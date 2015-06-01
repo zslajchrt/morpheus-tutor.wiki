@@ -49,7 +49,7 @@ select[MemoryOutputChannel](contact) match {
 
 So far we have been remorphing a morph explicitly from the outside of the morph by creating or updating a morphing strategy and invoking a `remorph` method. So it is the user of a morph, who must know lots of details about the internal structure of the morph or its kernel. Also the user must interact with the Morpheus API, like the morph mirrors, morphing strategies and so on. A much better design would be to shield the user from such details and wrap these reshaping activities in a special fragment that becomes a component of the morph.
 
-We will be presented with this approach in the following example.
+We will examine this idea approach in the following example. Let's create two fragments, the former one will be changing the style of printing, while the latter one will be switching the output channel.
 
 ```scala
 @fragment
@@ -80,6 +80,10 @@ trait OutputControl {
   }
 }
 ```
+
+There is a couple of interesting new things in the those new fragments.
+
+First, it is the presence of the `or` disjunctor in the self-type of the fragments what looks rather strange. So far we have been using the self-type to specify a list of fragments on which the fragment depends. Morpheus goes beyond this classical interpretation of the self-type as the list of dependencies. Instead, it considers the self type of a fragment as a regular morph type. This morph type is interpreted as a requirement for the morph model, of which the fragment will become a part. In other words, before a fragment becomes a part of a morph, it is verified that the morph model defined by the fragment's self type is a valid sub model of the model of the morph under construction. We will be dealing with morph sub models later on in this tutorial, so for the time being we will make do with  intuition.
 
 ```scala
 val contactKernel = singleton[PrinterControl with OutputControl with Contact with (ContactRawPrinter or ContactPrettyPrinter) with (StandardOutputChannel or MemoryOutputChannel)]
