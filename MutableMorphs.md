@@ -4,10 +4,14 @@ So far we have been working with so-called *immutable morphs*. The name expresse
 
 However, there are situations, in which we would prefer to have a single instance of a morph, which would be able to reshape itself internally. Morpheus offers such a morph, which is called *mutable*. A mutable morph follows the delegation pattern and wraps another morph - the delegate, which is immutable. The delegate is held by a `volatile` mutable reference field in the mutable morph instance. This field is the only mutable element in the mutable morph and it is updated upon a call to a `remorph` method, as long as the call results in a change in the composition of the immutable delegate.
 
+To obtain the mutable version of the morph we will call the `~` accessor on the kernel as shown in the following code.
+
 ```scala
 val contactKernel = singleton[Contact with (ContactRawPrinter or ContactPrettyPrinter) with (StandardOutputChannel or MemoryOutputChannel)]
 val contact = contactKernel.~
 ```
+
+Then we can work with the morph as usual.
 
 ```scala
 contact.firstName = "Pepa"
@@ -16,6 +20,8 @@ contact.male = true
 contact.nationality = Locale.CANADA
 ```
 
+All mutable morphs implement the `org.morpheus.MutableMorphMirror` trait extending `org.morpheus.MorphMirror`, which we already know from previous lessons. It means that we can call the two `remorph` methods to reshape the morph.
+
 ```scala
 var altNum: Int = 0
 val morphStrategy = promote[contactKernel.Model](altNum)
@@ -23,6 +29,8 @@ contact.remorph(morphStrategy)
 
 contact.printContact()
 ```
+
+There is, however, a small difference in the semantics of the `remorph` in contrast to the immutable variant. The mutable versions update the internal reference of the morph and the return value is the new immutable delegate morph, not the mutable one.
 
 ```scala
 altNum = 3
