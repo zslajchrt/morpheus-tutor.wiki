@@ -45,7 +45,11 @@ select[MemoryOutputChannel](contact) match {
 }
 ```
 
-#### Remorphing from within a morph
+#### Morphing from within a morph
+
+So far we have been remorphing a morph explicitly from the outside of the morph by creating or updating a morphing strategy and invoking a `remorph` method. So it is the user of a morph, who must know lots of details about the internal structure of the morph or its kernel. Also the user must interact with the Morpheus API, like the morph mirrors, morphing strategies and so on. A much better design would be to shield the user from such details and wrap these reshaping activities in a special fragment that becomes a component of the morph.
+
+We will be presented with this approach in the following example.
 
 ```scala
 @fragment
