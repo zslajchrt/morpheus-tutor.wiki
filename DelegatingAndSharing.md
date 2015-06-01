@@ -34,7 +34,6 @@ The `dlg` markup informs Morpheus that the fragment expects an instance of the m
 case class ContactConfig(firstName: String,
                          lastName: String,
                          male: Boolean,
-                         email: String,
                          nationality: Locale) extends Contact
 ```
 
