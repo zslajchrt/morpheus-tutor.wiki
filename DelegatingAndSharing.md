@@ -4,6 +4,7 @@ In this lesson we will be dealing with the delegating and sharing capabilities o
 * Initialize a fragment before the construction of a morph kernel
 * Share the state among fragments
 
+Let's do first some changes in the design. In the chat application the contact entity will find itself in various states. This fact leads to another abstraction.
 
 ```scala
 @dimension
