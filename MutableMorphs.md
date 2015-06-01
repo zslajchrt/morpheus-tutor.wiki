@@ -30,7 +30,7 @@ contact.remorph(morphStrategy)
 contact.printContact()
 ```
 
-There is, however, a small difference in the semantics of the `remorph` in contrast to the immutable variant. The mutable versions update the internal reference of the morph and the return value is the new immutable delegate morph, not the mutable one.
+There is, however, a small difference in the semantics of the `remorph` in contrast to the immutable variant. The mutable versions update the internal reference of the morph and the return value is the new immutable delegate morph, not the mutable one. The return value is usually ignored since it the immutable delegate can be obtained by the `delegate` method from the mutable mirror trait.
 
 ```scala
 altNum = 3
@@ -44,6 +44,8 @@ select[MemoryOutputChannel](contact) match {
       println(memChannel.outputBuffer)
 }
 ```
+
+#### Remorphing from within a morph
 
 ```scala
 @fragment
