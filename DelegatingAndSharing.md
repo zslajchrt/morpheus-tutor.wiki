@@ -46,7 +46,6 @@ trait ContactPrettyPrinter extends ContactPrinter {
 
   def printContact(): Unit = {
     select[Contact](this) match {
-      //onlineContact match {
       case None =>
       case Some(contact) =>
         printText(
