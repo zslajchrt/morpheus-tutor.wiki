@@ -83,23 +83,37 @@ trait OutputControl {
 
 There is a couple of interesting new things in the those new fragments.
 
-First, it is the presence of the `or` disjunctor in the self-type of the fragments what looks rather strange. So far we have been using the self-type to specify a list of fragments on which the fragment depends. Here, however, the 'or' in the self-type suggest some optionality in the dependencies.
+Firstly, it is the presence of the `or` disjunctor in the self-type of the fragments what looks rather strange. So far we have been using the self-type to specify a list of fragments on which the fragment depends. Here, however, the 'or' in the self-type suggest some optionality in the dependencies.
 
 Morpheus goes beyond this classical interpretation of the self-type as the list of dependencies. Instead, it considers the self type of a fragment as a regular morph type. This morph type is interpreted as a requirement for the morph model, of which the fragment will become a part. In other words, before a fragment becomes a part of a morph, it is verified that the morph model defined by the fragment's self type is a valid sub model of the model of the morph under construction. We will be dealing with morph sub models later on in this tutorial, so for the time being we will make do with  intuition.
+
+Secondly, the bodies of the methods contain the invocation of the `remorph` macro. This macro causes remorphing of the **mutable** morph containing the fragment, which invokes the macro. The first argument is `this` reference of the invoking fragment and the second argument takes the number of the alternative to which the owning morph will be reshaped. The number of the alternative must correspond to the morph sub model defined by the fragment's self-type as described above. The `remorph` macro constructs (in compile-time) a special mapping between the fragment's submodel and the main morph model. The mapping is used for translating the set of alternatives from the sub model to the alternatives from the main model.
+
+Now we are ready to incorporate the two new controller fragments into the contact morph model.
 
 ```scala
 val contactKernel = singleton[PrinterControl with OutputControl with Contact with (ContactRawPrinter or ContactPrettyPrinter) with (StandardOutputChannel or MemoryOutputChannel)]
 val contact = contactKernel.~
 ```
 
+Intuitively, the self-types of the new fragments will be satisfied as both sub models can be found at proper positions in the main morph model.
+
+Repeated invocation of the controller methods on the contact morph causes cumulative reshaping of the morph.
+
 ```scala
 contact.useStandardOutput()
 contact.printContact()
+
 contact.rawPrint()
 contact.printContact()
+
 contact.prettyPrint()
 contact.printContact()
+
+contact.useMemoryOutput()
+contact.printContact()
 ```
+
 
 ```java
 public class ContactClient {
