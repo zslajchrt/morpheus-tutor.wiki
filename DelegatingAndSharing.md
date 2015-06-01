@@ -26,6 +26,50 @@ trait OnlineContact extends dlg[Contact] {
 ```
 
 ```scala
+@dimension
+trait ContactPrinter {
+  def printContact(): Unit
+}
+
+@fragment
+trait ContactRawPrinter extends ContactPrinter {
+  this: Contact with OutputChannel =>
+
+  def printContact(): Unit = {
+    printText(s"$firstName $lastName $nationality $male")
+  }
+}
+
+@fragment
+trait ContactPrettyPrinter extends ContactPrinter {
+  this: (OfflineContact or OnlineContact) with OutputChannel =>
+
+  def printContact(): Unit = {
+    select[Contact](this) match {
+      //onlineContact match {
+      case None =>
+      case Some(contact) =>
+        printText(
+          s"""
+         First Name: ${contact.firstName}
+         Second Name: ${contact.lastName}
+         Male: ${contact.male}
+         Nationality: ${contact.nationality}
+      """)
+
+        contact match {
+          case offline: OfflineContact =>
+            println("is offline")
+          case online: OnlineContact =>
+            println("is online")
+        }
+    }
+
+  }
+}
+```
+
+```scala
 val contactCfg = ContactConfig("Pepa", "Novák", male = true, email = "pepa@gmail.com", Locale.CANADA)
 implicit val offlineContactFrag = single[OfflineContact, Contact](contactCfg)
 implicit val onlineContactFrag = single[OnlineContact, Contact](contactCfg)
