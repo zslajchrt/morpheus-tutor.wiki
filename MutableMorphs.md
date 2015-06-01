@@ -2,10 +2,7 @@
 
 So far we have been working with so-called *immutable morphs*. The name expresses the fact that a morph does not change its internal state when a `remorph` method is being called on it and the result is a freshly created instance of another morph. It allows us to write our code in a "clean" functional way. This type of morph is useful in situations when there is no need to store the morph out of the scope of the current call stack (like a request handling) or when a developer wishes to keep various versions of morphs in a storage like an HTTP session.
 
-However, there are situations, in which we would prefer to have a single instance of a morph, which would be able to reshape itself internally. It 
-
-Besides it, Morpheus offers 
-Wrapper, Delegate, There is only one mutable member in such a morph, which holds a reference to an immutable delegate morph.
+However, there are situations, in which we would prefer to have a single instance of a morph, which would be able to reshape itself internally. Morpheus offers such a morph, which is called *mutable*. A mutable morph follows the delegation pattern and wraps another morph - the delegate, which is immutable. The delegate is held by a `volatile` mutable reference field in the mutable morph instance. This field is the only mutable element in the mutable morph and it is updated upon a call to a `remorph` method, as long as the call is results in a change in the composition of the immutable delegate.
 
 ```scala
 val contactKernel = singleton[Contact with (ContactRawPrinter or ContactPrettyPrinter) with (StandardOutputChannel or MemoryOutputChannel)]
