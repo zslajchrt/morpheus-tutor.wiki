@@ -37,23 +37,22 @@ case class ContactConfig(firstName: String,
                          nationality: Locale) extends Contact
 ```
 
-
+Now we can instantiate the morph. We will override the default fragment factories for the new fragments by two implicit values, each holding the factory. The `single` macro creates a singleton factory taking two type arguments. The first type is the fragment type and the second one is the type of the wrapped trait (marked by `dlg`). The only normal argument accepts the instance used as the delegate in the fragment instance under construction.
 
 ```scala
-@dimension
-trait ContactPrinter {
-  def printContact(): Unit
-}
+val contactCfg = ContactConfig("Pepa", "Novák", male = true, email = "pepa@gmail.com", Locale.CANADA)
+implicit val offlineContactFrag = single[OfflineContact, Contact](contactCfg)
+implicit val onlineContactFrag = single[OnlineContact, Contact](contactCfg)
 
-@fragment
-trait ContactRawPrinter extends ContactPrinter {
-  this: Contact with OutputChannel =>
+val contactKernel = singleton[(OfflineContact or OnlineContact) with
+   (ContactRawPrinter or ContactPrettyPrinter) with
+   (StandardOutputChannel or MemoryOutputChannel)]
+val contact = contactKernel.~
+```
 
-  def printContact(): Unit = {
-    printText(s"$firstName $lastName $nationality $male")
-  }
-}
+In order to show how the current composition of a morph can be determined from within a fragment instance, we will modify the `ContactPrettyPrinter` so as to reflect the contact status.
 
+```scala
 @fragment
 trait ContactPrettyPrinter extends ContactPrinter {
   this: (OfflineContact or OnlineContact) with OutputChannel =>
@@ -82,16 +81,11 @@ trait ContactPrettyPrinter extends ContactPrinter {
 }
 ```
 
-```scala
-val contactCfg = ContactConfig("Pepa", "Novák", male = true, email = "pepa@gmail.com", Locale.CANADA)
-implicit val offlineContactFrag = single[OfflineContact, Contact](contactCfg)
-implicit val onlineContactFrag = single[OnlineContact, Contact](contactCfg)
+The self-type of the fragment specifies that the morph model of the kernel must contain `(OfflineContact or OnlineContact) with OutputChannel` sub-model, i.e. two alternatives, one for each contact status.
 
-val contactKernel = singleton[(OfflineContact or OnlineContact) with
-   (ContactRawPrinter or ContactPrettyPrinter) with
-   (StandardOutputChannel or MemoryOutputChannel)]
-val contact = contactKernel.~
-```
+The `printContact` method uses the `select` macro to obtain the delegate of the current mutable morph so that it can distinguish between the two contact states.
+
+Since there are now three independent dimensions we will create a stack of three partial promoting strategies.
 
 ```scala
 var contactCoord: Int = 0
@@ -104,6 +98,8 @@ contact.remorph(channelDimStr)
 
 contact.printContact()
 ```
+
+By adjusting various coordinates we will verify the dynamics of the morph.
 
 ```scala
 contactCoord = 1 // online
