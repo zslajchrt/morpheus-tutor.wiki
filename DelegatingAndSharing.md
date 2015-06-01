@@ -16,7 +16,7 @@ trait Contact {
 }
 ```
 
-There will be two fragments extending the `Contact` trait, each representing a particular state of a contact. The two fragments will coexist in the same morph kernel, which will pick the right when composing of a morph. Although the two fragments are instantiated independently, it is natural to require that there is only one instance of the `Contact` ancestor shared by the two fragment instances in the kernel. It can be achieved by `decorating` the shared trait by the `dlg` markup.
+There will be two fragments extending the `Contact` trait, each representing a particular state of a contact. The two fragments will coexist in the same morph kernel, which will pick the right one when composing of a morph. Although the two fragments are instantiated independently, it is natural to require that there is only one instance of the `Contact` ancestor shared by the two fragment instances in the kernel. It can be achieved by `decorating` the shared trait by the `dlg` markup.
 
 ```scala
 @fragment
