@@ -28,7 +28,7 @@ trait OnlineContact extends dlg[Contact] {
 }
 ```
 
-The `dlg` markup informs Morpheus that the fragment expects an instance of the marked trait as the argument when instantiated. This means that before creating the morph kernel we have to create an instance of `Contact` and pass it to the fragment's factory. Therefore it will be convenient to have the default implementation of `Contact`.
+The `dlg` markup informs Morpheus that the fragment expects an instance of the marked trait as the argument when instantiated. This means that before creating the morph kernel we have to create an instance of `Contact` and pass it to the fragment's factory. Therefore it will be convenient to have a default implementation of `Contact`.
 
 ```scala
 case class ContactConfig(firstName: String,
