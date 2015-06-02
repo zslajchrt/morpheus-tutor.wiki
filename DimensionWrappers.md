@@ -32,7 +32,7 @@ trait NewLineAppender extends OutputChannel {
 }
 ```
 
-When constructing a morph type, wrappers are inserted right next to the fragment they wrap. In the following snippet the two fragments are put to the end of the model type right after `(StandardOutputChannel or MemoryOutputChannel)`. The lowest upper bound of this two channels is `OutputChannel`, which is exactly the dimension that the two wrappers are designed to wrap.
+When constructing a morph type, wrappers are inserted right next to the fragment they wrap. In the following snippet the two fragments are put to the end of the model type right after `(StandardOutputChannel or MemoryOutputChannel)`. The lowest upper bound of these two channels is `OutputChannel`, which is exactly the dimension that the two wrappers are designed to wrap.
 
 ```scala
 val contactData = ContactData("Pepa", "Novák", male = true, email = "pepa@depo.cz", Locale.CANADA)
