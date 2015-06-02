@@ -37,7 +37,7 @@ case class ContactConfig(firstName: String,
                          nationality: Locale) extends Contact
 ```
 
-Now we can instantiate the morph. We will override the default fragment factories for the new fragments by two implicit values, each holding the factory. The `single` macro creates a singleton factory taking two type arguments. The first type is the fragment type and the second one is the type of the wrapped trait (marked by `dlg`). The only normal argument accepts the instance used as the delegate in the fragment instance under construction.
+Now we can instantiate the morph. We will override the default fragment factories for the new fragments with two implicit values, each holding the factory. The `single` macro creates a singleton factory taking two type arguments. The first type is the fragment type and the second one is the type of the wrapped trait (marked by `dlg`). The only normal argument accepts the instance used as the delegate in the fragment instance under construction.
 
 ```scala
 val contactCfg = ContactConfig("Pepa", "Novák", male = true, Locale.CANADA)
