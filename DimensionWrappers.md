@@ -49,10 +49,10 @@ val contactKernel = singleton[(OfflineContact or OnlineContact) with
 The `\?[F]` markup is a shortcut for `(Unit or F)` making `F` optional. The `Unit` type plays the role of the *unit* fragment in the Morpheus type algebra. Simply put, for every valid fragment F it holds that `F with Unit == F`. Similarly, the `/?[F]` markup is a shortcut for `(F or Unit)`, where the `F` fragment is *promoted*.
 
 In order to control all dimensions in the model easily, we will create a stack of morphing strategies. We will not dedicate a separate dimension for each wrapper, instead we will put the on one dimension defined by sub-model type `\?[ChannelMonitor] with \?[NewLineAppender]`. This sub-model can be rewritten as `(Unit or ChannelMonitor) with (Unit or NewLineAppender)` and consists of four alternatives:
-   1. (Unit, Unit)
-   2. (ChannelMonitor, Unit)
-   3. (Unit, NewLineAppender)
-   4. (ChannelMonitor, NewLineAppender)
+   1. Unit with Unit == Unit
+   2. ChannelMonitor with Unit == ChannelMonitor
+   3. Unit with NewLineAppender == NewLineAppender
+   4. ChannelMonitor with NewLineAppender
 
 ```scala
 var contactAltNum: Int = 1
@@ -67,7 +67,7 @@ var channelAltNum: Int = 0
 val channelStr = promote[StandardOutputChannel or MemoryOutputChannel](
    printerStr, channelAltNum)
 
-var channelWrappersAltNum: Int = 3
+var channelWrappersAltNum: Int = 3 // 3 == ChannelMonitor with NewLineAppender
 val wrappersStr = promote[\?[ChannelMonitor] with \?[NewLineAppender]](
    channelStr, channelWrappersAltNum)
 
