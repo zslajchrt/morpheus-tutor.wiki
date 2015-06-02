@@ -37,7 +37,7 @@ case class ContactConfig(firstName: String,
                          nationality: Locale) extends Contact
 ```
 
-Now we can instantiate the morph. We will override the default fragment factories for the new fragments with two implicit values, each containing a factory. The `single` macro creates a singleton factory taking two type arguments. The first type is the fragment type and the second one is the type of the wrapped trait (marked by `dlg`). The only normal argument accepts the instance used as the delegate in the fragment instance under construction.
+Now we can instantiate the morph. We will override the default fragment factories for the new fragments with two implicit values, each containing a factory. The `single` macro creates a singleton factory having two type-arguments. The first type is the fragment type and the second is the wrapped trait's type (marked by `dlg`). The only normal argument is that which accepts the instance used as the delegate in the fragment instance under construction.
 
 ```scala
 val contactCfg = ContactConfig("Pepa", "Novák", male = true, Locale.CANADA)
@@ -50,7 +50,7 @@ val contactKernel = singleton[(OfflineContact or OnlineContact) with
 val contact = contactKernel.~
 ```
 
-In order to show how the current composition of a morph can be determined from within a fragment instance, we will modify the `ContactPrettyPrinter` so as to reflect the contact status.
+In order to show how the current composition of a morph is to be determined from within a fragment instance, we will modify the `ContactPrettyPrinter` so as to reflect the contact status.
 
 ```scala
 @fragment
