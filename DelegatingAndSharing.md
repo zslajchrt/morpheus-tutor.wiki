@@ -4,7 +4,7 @@ In this lesson we will be dealing with the delegating and sharing capabilities o
 * Initialize a fragment before the construction of a morph kernel
 * Share the state among fragments
 
-Let's do first some changes in the design. In the chat application the contact entity assumes various states like being online or offline. This fact leads us making the contact a dimension. Another change is making the contact immutable, i.e. changing `var`s to `val`s in its body.
+First, let us make some changes in the design. In the chat application the contact entity assumes various states like being online or offline. This fact leads us making the contact a dimension. Another change is making the contact immutable, i.e. changing `var`s to `val`s in its body.
 
 ```scala
 @dimension
