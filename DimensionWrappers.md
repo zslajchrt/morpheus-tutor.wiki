@@ -1,6 +1,6 @@
 ## Dimension Wrappers
 
-The subject of this and the following lesson is dedicated to using fragments as [stackable modifications](http://www.artima.com/scalazine/articles/stackable_trait_pattern.html). These stackable modifications are usually used for the same tasks that aspect-oriented programming targets, i.e. logging, profiling, parameter validation, security etc. For such tasks AOP coins term *cross-cutting* concerns.
+The subject of this and the following lesson is dedicated to using fragments as [stackable modifications](http://www.artima.com/scalazine/articles/stackable_trait_pattern.html). These stackable modifications are usually used for the same tasks as aspect-oriented programming is targeting, i.e. logging, profiling, parameter validation, security etc. For such tasks AOP coins term *cross-cutting* concerns.
 
 In Morpheus these stackable fragments are called *wrappers*. There are two types of them: dimension and fragment wrappers. The difference lies in the way they override their inherited methods. A dimension wrapper is designed to override a dimension, i.e. abstract methods only (by means of `abstract override`), while a fragment wrapper is used to override a fragment's methods (by means `override`).
 
