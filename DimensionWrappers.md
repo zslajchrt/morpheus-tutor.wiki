@@ -6,6 +6,8 @@ In Morpheus these stackable fragments are called *wrappers*. There are two types
 
 In this part we will be dealing with the dimension wrappers.
 
+A dimension wrapper is a trait, which inherits from exactly one dimension and is annotated with two annotations `dimension` and `wrapper`. The methods selected for overriding are decorated with `abstract override`. The following example introduces two dimension wrappers of the `OutputChannel` dimension, one calculating the number of characters written to the channel, and the other appending a new-line character to the string being printed.
+
 ```scala
 @dimension
 @wrapper
