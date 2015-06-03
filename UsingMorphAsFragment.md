@@ -28,6 +28,7 @@ val emailService = emailServiceKernel.!
 emailService.sendMail("pepa@gmail.com", "Hello!", "Hello, Pepa!")
 ```
 
+Now we will turn our attention to the contacts domain. The new email service opens a new way, in which we can 'print' a contact. We are going to extend the family of `OutputChannel` implementations by `EmailChannel`, which will utilize `EmailService`. This channel will be configurable with one property carrying the default email subject used for sending a contact via email.
 
 ```scala
 trait EmailChannelConfig {
@@ -46,6 +47,8 @@ trait EmailChannel extends OutputChannel with dlg[EmailChannelConfig] {
 }
 
 ```
+
+The `EmailChannel` depends on `Contact` and `EmailService`, what is manifested by its self-type.
 
 ```scala
 implicit val emailServiceFrg = external[EmailService](emailService)
