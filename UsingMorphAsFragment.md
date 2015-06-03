@@ -15,8 +15,8 @@ trait DummyEmailService extends EmailService {
 ```
 
 ```scala
-    val emailServiceCmp = singleton[DummyEmailService with EmailVerifier]
-    val emailService = emailServiceCmp.!
+val emailServiceCmp = singleton[DummyEmailService with EmailVerifier]
+val emailService = emailServiceCmp.!
 ```
 
 ```scala
@@ -38,14 +38,14 @@ trait EmailChannel extends OutputChannel with dlg[EmailChannelConfig] {
 ```
 
 ```scala
-    implicit val emailServiceFrg = external[EmailService](emailService)
+implicit val emailServiceFrg = external[EmailService](emailService)
 ```
 
 ```scala
-    implicit val contactFrg = single[OfflineContact, Contact](ContactData("Pepa", "Novák", male = true, email = "pepa@gmail.com", Locale.CANADA))
-    implicit val emailChannelFrg = single[EmailChannel, EmailChannelConfig](DefaultEmailChannelConfig("Contact"))
-    val contactCmp = singleton[OfflineContact with ContactPrettyPrinter with EmailService with EmailChannel]
-    val contact = contactCmp.!
+implicit val contactFrg = single[OfflineContact, Contact](ContactData("Pepa", "Novák", male = true, email = "pepa@gmail.com", Locale.CANADA))
+implicit val emailChannelFrg = single[EmailChannel, EmailChannelConfig](DefaultEmailChannelConfig("Contact"))
+val contactCmp = singleton[OfflineContact with ContactPrettyPrinter with EmailService with EmailChannel]
+val contact = contactCmp.!
 
-    contact.printContact()
+contact.printContact()
 ```
