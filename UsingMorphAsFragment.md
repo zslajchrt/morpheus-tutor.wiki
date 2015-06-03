@@ -48,7 +48,7 @@ trait EmailChannel extends OutputChannel with dlg[EmailChannelConfig] {
 
 ```
 
-The `EmailChannel` fragment depends on `Contact` and `EmailService`, what is manifested by its self-type. It means that we have to provide the new contact morph kernel with a fragment implementing `EmailService`. The `external` macro serves exactly this purpose. It's type argument specifies the fragment type and the normal argument is used to pass an instance of that fragment type. In this case the fragment type is `EmailService` and its instance is the `emailService ` morph. 
+The `EmailChannel` fragment depends on `Contact` and `EmailService`, what is manifested by its self-type. It means that we have to provide the new contact morph kernel with a fragment implementing `EmailService`. The `external` macro serves exactly this purpose. Its type argument specifies the fragment type and the normal argument is used to pass an instance of that fragment type. In this case the fragment type is `EmailService` and its instance is the `emailService ` morph. 
 
 The variable referring the email fragment instance is declared as implicit to override the default fragment factory.
 
