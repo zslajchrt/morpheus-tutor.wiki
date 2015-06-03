@@ -1,6 +1,6 @@
 ## Fragment Wrappers
 
-In the previous lesson we learn how to use dimension wrappers to decorate abstract methods in a dimension trait by optional behavior. In this lesson we will introduce another type of wrappers called *fragment wrappers*. In contrast to the dimension wrappers, which can be applied on any fragment implementing the wrapper's dimension, a fragment wrapper can wrap only a specific fragment.
+In the previous lesson we learn how to use dimension wrappers to decorate abstract methods in a dimension trait by optional behavior. In this lesson we will introduce another type of wrappers called *fragment wrappers*. In contrast to the dimension wrappers, which can be applied on any fragment implementing the wrapper's dimension, a fragment wrapper can wrap only a specific fragment. Such wrappers usually are used in situations when the dimension is too abstract for the wrapper's behavior and therefore it must be associated with a particular implementation.
 
 The goal of this part is to
 
