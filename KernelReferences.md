@@ -19,9 +19,9 @@ val subKernel1 = *(kernelRef1)
 ```
 
 ```scala
-    println(subKernel1.~.myAlternative)
+println(subKernel1.~.myAlternative)
 ```
 
 ```scala
-    println(subKernel1.~.email)
+println(subKernel1.~.email)
 ```
