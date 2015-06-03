@@ -4,7 +4,7 @@ The objective of this lesson is to demonstrate how a morph instance can be used 
 
 In order to show how this interaction between morphs can be accomplished in Morpheus, we will introduce a new morph representing a service for sending email messages. This service will be composed from other fragments than we use for the contact. In other words, we are going to have two *morph domains*, one for handling contacts and the other for emails. 
 
-The interface for sending emails will be designed as a dimension. This will give us a useful abstraction for providing various implementations. For the time being we will make do with a dummy implementation.
+The interface for sending emails will be designed as a dimension. This will give us a useful abstraction for providing various implementations. At this stage we will make do with a dummy implementation of the service.
 
 ```scala
 @dimension
@@ -20,10 +20,14 @@ trait DummyEmailService extends EmailService {
 }
 ```
 
+The composition of the email morph is very easy as its morph model contains just one fragment.
+
 ```scala
-val emailServiceCmp = singleton[DummyEmailService with EmailVerifier]
-val emailService = emailServiceCmp.!
+val emailServiceKernel = singleton[DummyEmailService]
+val emailService = emailServiceKernel.!
+emailService.sendMail("pepa@gmail.com", "Hello!", "Hello, Pepa!")
 ```
+
 
 ```scala
 trait EmailChannelConfig {
