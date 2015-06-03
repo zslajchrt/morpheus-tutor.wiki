@@ -72,4 +72,4 @@ val contact = contactCmp.!
 contact.printContact()
 ```
 
-If you are interested in a more complex version of this example you can consult the source code for this lesson available here.
+If you are interested in a more complex version of this example you can consult the source code for this lesson available [here](https://github.com/zslajchrt/morpheus-tutor/blob/master/src/main/scala/org/cloudio/morpheus/tutor/chat/frag/step10/Session.scala).
