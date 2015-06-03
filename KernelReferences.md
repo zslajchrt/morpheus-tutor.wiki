@@ -4,7 +4,7 @@ Kernel references are the key instrument in Morpheus used both internally, to im
 
 The main purpose of kernel references is to allow referencing a morph kernel from various places in a code. Using the standard references for this purpose showed impractical and in many situations impossible.
 
-The reason is that the kernel factory macros, such as `singleton`, generate a couple of types, e.g. the lowest upper bound of the model (LUB), which are assigned to abstract type members in the `MorphKernel` class. Without knowing the LUB of a morph kernel, for instance, it is not possible to access any member on a morph composed on top of the model.
+The reason is that the kernel factory macros, such as `singleton`, generate a couple of types, e.g. the lowest upper bound of the model (LUB), which are assigned to abstract type members in the `MorphKernel` class. Without knowing the LUB of a morph kernel, for instance, it is not possible to access any member on a morph composed on top of the kernel.
 
 ```scala
 val contactData = ContactData("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
