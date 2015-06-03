@@ -1,6 +1,6 @@
 ## Fragment Wrappers
 
-In the previous lesson we learn how to use dimension wrappers to decorate abstract methods in a dimension trait by optional behavior. In this lesson we will introduce another type of wrappers called *fragment wrappers*. In contrast to the dimension wrappers, which can be applied on any fragment implementing the wrapper's dimension, a fragment wrapper can wrap only a specific fragment. Such wrappers are usually used in situations when the dimension is too abstract for the wrapper's behavior and therefore it must be associated with a particular implementation.
+In the previous lesson we learned how to use dimension wrappers to decorate abstract methods in a dimension trait by optional behavior. In this lesson we will introduce another type of wrappers called *fragment wrappers*. In contrast to the dimension wrappers, which can be applied on any fragment implementing the wrapper's dimension, a fragment wrapper can wrap only a specific fragment. Such wrappers are usually used in situations when the dimension is too abstract for the wrapper's behavior and therefore it must be associated with a particular implementation.
 
 The goal of this part is to
 
@@ -53,7 +53,7 @@ implicit val offlineContactFrag = single[OfflineContact, Contact](contactData)
 implicit val onlineContactFrag = single[OnlineContact, Contact](contactData)
 ```
 
-Applying of both types of fragments on a fragment follows the same rules. Thus a fragment wrapper is appended immediately after its fragment or another wrapper decorating the same fragment. Here, we are attaching `BufferWatchDog` right after `MemoryOutputChannel`. This configuration ensures that the buffer watch dog will not be active unless the memory channel is. Furthermore, we make the wrapper optional by wrapping to to `\?[]`. The forward slash indicates that the wrapper is by default on. 
+Applying of both types of wrappers on a fragment follows the same rules. Thus a fragment wrapper is appended immediately after its fragment or another wrapper decorating the same fragment. Here, we are attaching `BufferWatchDog` right after `MemoryOutputChannel`. This configuration ensures that the buffer watch dog will not be active unless the memory channel is. Furthermore, we make the wrapper optional by wrapping to to `\?[]`. The forward slash indicates that the wrapper is by default on (as long as the memory channel is on, of course). 
 
 ```scala
 val contactKernel = singleton[(OfflineContact or OnlineContact) with
@@ -63,7 +63,7 @@ val contactKernel = singleton[(OfflineContact or OnlineContact) with
    \?[ChannelMonitor]]
 ```
 
-Now we can create a stack of morning strategies and create a contact morph.
+Now we can create a stack of morning strategies and instantiate a contact morph.
 
 ```scala
 var contactCoord: Int = 1
@@ -89,7 +89,7 @@ var contact = contactKernel.!
 contact = contact.remorph(wrappersStr)
 ```
 
-We allocate a special dimension for BufferWatchDog in order to make its control convenient. Also we adjusted the strategies coordinates in such a way that `MemoryOutputChannel` and `BufferWatchDog` will be activated. 
+We allocated a special dimension for BufferWatchDog in order to make its control convenient. Also we adjusted the strategies coordinates in such a way that `MemoryOutputChannel` and `BufferWatchDog` will be activated. 
 
 The buffer limit is adjusted low enough that the following statement will be prevented from printing by the buffer watch dog.  
 
