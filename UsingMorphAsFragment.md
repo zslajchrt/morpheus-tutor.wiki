@@ -41,7 +41,7 @@ trait EmailChannel extends OutputChannel with dlg[EmailChannelConfig] {
     implicit val emailServiceFrg = external[EmailService](emailService)
 ```
 
-```
+```scala
     implicit val contactFrg = single[OfflineContact, Contact](ContactData("Pepa", "Novák", male = true, email = "pepa@gmail.com", Locale.CANADA))
     implicit val emailChannelFrg = single[EmailChannel, EmailChannelConfig](DefaultEmailChannelConfig("Contact"))
     val contactCmp = singleton[OfflineContact with ContactPrettyPrinter with EmailService with EmailChannel]
