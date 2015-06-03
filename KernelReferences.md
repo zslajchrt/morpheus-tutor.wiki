@@ -6,7 +6,7 @@ The main purpose of kernel references is to allow referencing a morph kernel fro
 
 The reason is that the kernel factory macros, such as `singleton`, generate a couple of types, e.g. the lowest upper bound of the model (LUB), which are assigned to abstract type members in the `MorphKernel` class. 
 
-For example, that we make the following method `useKernel` will not compile with a complain about the unknown `printContact` member. The problem here is that the type of the contact is `kernel.LUB`, which is an abstract type member.
+For example, that the following method `useKernel` will not compile with a complain about the unknown `printContact` member. The problem here is that the type of the contact is `kernel.LUB`, which is an abstract type member.
 
 ```scala
 def useKernel(kernel: MorphKernel[(OfflineContact or OnlineContact) with
