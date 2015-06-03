@@ -1,8 +1,12 @@
 ## Fragment Wrappers
 
-   1. Creating a simple fragment wrapper
-   2. Using delegation to configure the wrapper
-   3. Incorporating the wrapper to the morph model as an optional component
+In the previous lesson we learn how to use dimension wrappers to decorate abstract methods in a dimension trait by optional behavior. In this lesson we will introduce another type of wrappers called *fragment wrappers*. In contrast to the dimension wrappers, which can be applied on any fragment implementing the wrapper's dimension, a fragment wrapper can wrap only a specific fragment.
+
+The goal of this part is to
+
+   1. Create a simple fragment wrapper
+   2. Use delegation to configure the wrapper
+   3. Incorporate the wrapper to the morph model as an optional component
 
 ```scala
 trait BufferWatchDogConfig {
