@@ -89,7 +89,7 @@ var contact = contactKernel.!
 contact = contact.remorph(wrappersStr)
 ```
 
-We allocate a special dimension for BufferWatchDog in order to make its control convenient.
+We allocate a special dimension for BufferWatchDog in order to make its control convenient. Also we adjusted the strategies coordinates so as to activate `MemoryOutputChannel` and `BufferWatchDog`.
 
 The buffer limit is adjusted low enough that the following statement will be prevented from printing by the buffer watch dog.  
 
