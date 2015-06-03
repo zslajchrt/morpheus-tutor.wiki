@@ -41,7 +41,7 @@ In order make it work, we would have to change the signature of the `useKernel` 
 
 Not only is it illegible but also extremely error prone.
 
-Morpheus may make using direct kernel references more easier, nevertheless currently the concept of kernel references fully substitutes direct references and it even goes beyond it in several aspects. Some of them we will see in the following examples.
+Morpheus may make using direct kernel references more easier in the future, nevertheless currently the concept of kernel references fully substitutes direct references and it even goes beyond it in several aspects. Some of them we will see in the following examples.
 
 ```scala
 val contactData = ContactData("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
