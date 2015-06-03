@@ -31,3 +31,52 @@ org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel
 ```scala
 println(subKernel.~.email)
 ```
+
+```scala
+val kernelRef: &[OfflineContact] = kernel
+val subKernel = *(kernelRef)
+subKernel.~.tryOnline()
+```
+
+```scala
+val kernelRef: &[(OfflineContact or OnlineContact) with ContactPrinter] = kernel
+val subKernel = *(kernelRef)
+var contactCoord: Int = 1
+val contactDimStr = promote[(OfflineContact or OnlineContact) with ContactPrinter](subKernel.defaultStrategy, contactCoord)
+var contact = subKernel.!.remorph(contactDimStr)
+contact.printContact
+```
+
+```scala
+val kernelRef: &[(OfflineContact or OnlineContact) with 
+   ContactPrinter with
+   $[FunnyOutputChannel]] = kernel
+
+val subKernel = *(kernelRef, single[FunnyOutputChannel])
+println(subKernel.~.myAlternative)
+```
+
+```
+org.cloudio.morpheus.tutor.chat.frag.step7.OfflineContact
+org.cloudio.morpheus.tutor.chat.frag.step7.ContactRawPrinter
+org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel
+org.cloudio.morpheus.tutor.chat.frag.step11.FunnyOutputChannel
+```
+
+```scala
+def tryMakeOnline(kernelRef: &[OfflineContact]): Unit = {
+   val kernel = *(kernelRef)
+   kernel.~.tryOnline()
+}
+
+tryMakeOnline(kernel)
+```
+
+```scala
+def createContactKernel(): &[OfflineContact] = {
+   kernel
+}
+
+val subKernel = *(createContactKernel())
+subKernel.~.tryOnline()
+```
