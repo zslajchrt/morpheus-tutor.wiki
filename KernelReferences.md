@@ -4,7 +4,42 @@ Kernel references are the key instrument in Morpheus used both internally, to im
 
 The main purpose of kernel references is to allow referencing a morph kernel from various places in a code. Using the standard references for this purpose showed impractical and in many situations impossible.
 
-The reason is that the kernel factory macros, such as `singleton`, generate a couple of types, e.g. the lowest upper bound of the model (LUB), which are assigned to abstract type members in the `MorphKernel` class. Without knowing the LUB of a morph kernel, for instance, it is not possible to access any member on a morph composed on top of the kernel, since the compiler will fail.
+The reason is that the kernel factory macros, such as `singleton`, generate a couple of types, e.g. the lowest upper bound of the model (LUB), which are assigned to abstract type members in the `MorphKernel` class. 
+
+For example, that we make the following method `useKernel` will not compile with a complain about the unknown `printContact` member. The problem here is that the type of the contact is `kernel.LUB`, which is an abstract type member.
+
+```scala
+def useKernel(kernel: MorphKernel[(OfflineContact or OnlineContact) with
+   (ContactRawPrinter or ContactPrettyPrinter) with
+   (StandardOutputChannel or MemoryOutputChannel)]): Unit = {
+
+val contact = kernel.~
+contact.printContact // it will not compile, since LUB is not known yet
+}
+
+val kernel = singleton[(OfflineContact or OnlineContact) with
+   (ContactRawPrinter or ContactPrettyPrinter) with
+   (StandardOutputChannel or MemoryOutputChannel)]
+
+useKernel(kernel)
+```
+
+In order make it work, we would have to change the signature of the `useKernel` method.
+
+```scala
+  def useKernel(kernel: MorphKernel[(OfflineContact or OnlineContact) with
+    (ContactRawPrinter or ContactPrettyPrinter) with
+    (StandardOutputChannel or MemoryOutputChannel)] {
+    type LUB = Contact with ContactPrinter with OutputChannel
+  }): Unit = {
+
+    val contact = kernel.~
+    contact.printContact
+  }
+
+```
+
+Morpheus may make using direct kernel references more easier, nevertheless currently the concept of kernel references not only fully substitutes direct references but it goes beyond it in several aspects. Some of them we will see in the following examples.
 
 ```scala
 val contactData = ContactData("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
