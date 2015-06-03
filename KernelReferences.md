@@ -11,17 +11,17 @@ val kernel = singleton[(OfflineContact or OnlineContact) with
 ```
 
 ```scala
-val kernelRef1: &[Contact] = kernel
+val kernelRef: &[Contact] = kernel
 ```
 
 ```scala
-val subKernel1 = *(kernelRef1)
+val subKernel = *(kernelRef1)
 ```
 
 ```scala
-println(subKernel1.~.myAlternative)
+println(subKernel.~.myAlternative)
 ```
 
 ```scala
-println(subKernel1.~.email)
+println(subKernel.~.email)
 ```
