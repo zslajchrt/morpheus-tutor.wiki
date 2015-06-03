@@ -1,5 +1,9 @@
 ## Kernel References
 
+Kernel references are the key instrument in Morpheus used both internally, to implement a number of macros, and also in 'externally' in applications.
+
+The main purpose of kernel references is to allow referencing a morph kernel from various places in a code. Using the standard references for this purpose showed impossible because 
+
 ```scala
 val contactData = ContactData("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
 implicit val offlineContactFrag = single[OfflineContact, Contact](contactData)
