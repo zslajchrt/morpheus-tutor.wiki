@@ -2,7 +2,7 @@
 
 The objective of this lesson is to demonstrate how a morph instance can be used as a fragment in another morph. So far we have been making individual morphs not interacting with one another. However, it is often desirable that one morph, which encapsulates some complex dynamic structure, be used as a fragment in another, possibly also complex, morph. In this way we can reduce the complexity of a highly dynamic system, instead of having a super-complex monolith.
 
-In order to show how this interaction between morphs can be accomplished in Morpheus, we will introduce a new fragment representing a service for sending email messages. This service will be composed from other components than we use for the contact. In other words, we are going to have two *morph domains*, one for handling contacts and the other for emails. 
+In order to show how this interaction between morphs can be accomplished in Morpheus, we will introduce a new morph representing a service for sending email messages. This service will be composed from other fragments than we use for the contact. In other words, we are going to have two *morph domains*, one for handling contacts and the other for emails. 
 
 ```scala
 @dimension
