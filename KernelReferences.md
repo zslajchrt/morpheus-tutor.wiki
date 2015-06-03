@@ -15,7 +15,7 @@ val kernelRef: &[Contact] = kernel
 ```
 
 ```scala
-val subKernel = *(kernelRef1)
+val subKernel = *(kernelRef)
 ```
 
 ```scala
