@@ -29,7 +29,7 @@ Similarly to dimension wrappers, a fragment wrapper is annotated with a pair of 
 trait BufferWatchDog extends MemoryOutputChannel with dlg[BufferWatchDogConfig] {
 
   override def printText(text: String): Unit = {
-    if (outputBuffer.size > bufferWatchDogLimit) {
+    if (outputBuffer.size + text.length > bufferWatchDogLimit) {
       throw new IllegalStateException("Full")
     }
     super.printText(text)
@@ -53,7 +53,7 @@ implicit val offlineContactFrag = single[OfflineContact, Contact](contactData)
 implicit val onlineContactFrag = single[OnlineContact, Contact](contactData)
 ```
 
-
+Applying of both types of fragments on a fragment follows the same rules. Thus a fragment wrapper is appended immediately after its fragment or another wrapper decorating the same fragment. Here, we are attaching `BufferWatchDog` right after `MemoryOutputChannel`. This configuration ensures that the buffer watch dog will not be active unless the memory channel is. Furthermore, we make the wrapper optional by wrapping to to `\?[]`. The forward slash indicates that the wrapper is by default on. 
 
 ```scala
 val contactKernel = singleton[(OfflineContact or OnlineContact) with
@@ -62,6 +62,8 @@ val contactKernel = singleton[(OfflineContact or OnlineContact) with
    \?[NewLineAppender] with
    \?[ChannelMonitor]]
 ```
+
+Now we can create a stack of morning strategies and create a contact morph.
 
 ```scala
 var contactCoord: Int = 1
@@ -86,6 +88,10 @@ val wrappersStr = promote[\?[ChannelMonitor] with \?[NewLineAppender]](
 var contact = contactKernel.!
 contact = contact.remorph(wrappersStr)
 ```
+
+We allocate a special dimension for BufferWatchDog in order to make its control convenient.
+
+The buffer limit is adjusted low enough that the following statement will be prevented from printing by the buffer watch dog.  
 
 ```scala
 contact.printContact()
