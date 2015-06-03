@@ -22,6 +22,10 @@ val subKernel = *(kernelRef)
 println(subKernel.~.myAlternative)
 ```
 
+```
+List(org.cloudio.morpheus.tutor.chat.frag.step7.OfflineContact, org.cloudio.morpheus.tutor.chat.frag.step7.ContactRawPrinter, org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel)
+```
+
 ```scala
 println(subKernel.~.email)
 ```
