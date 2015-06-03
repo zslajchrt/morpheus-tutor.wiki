@@ -8,6 +8,8 @@ The goal of this part is to
    2. Use delegation to configure the wrapper
    3. Incorporate the wrapper to the morph model as an optional component
 
+Let us concentrate on the `MemoryOutputChannel` fragment. It contains a reference to the buffer for storing the printed text. Since the size of this buffer is not limited in any way, there is a risk that it may overflow. Our task is to provide some protection of this buffer, which will prevent the printer from exceeding the buffer's limit. This limit will be a configurable property of the `BufferWatchDog` fragment wrapper, which implements the protection mechanism.
+
 ```scala
 trait BufferWatchDogConfig {
   val bufferWatchDogLimit: Int
