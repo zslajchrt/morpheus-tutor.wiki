@@ -53,7 +53,7 @@ val kernelRef: &[(OfflineContact or OnlineContact) with
    $[FunnyOutputChannel]] = kernel
 
 val subKernel = *(kernelRef, single[FunnyOutputChannel])
-println(subKernel.~.myAlternative)
+println(subKernel.~.myAlternative.mkString("\n"))
 ```
 
 ```
