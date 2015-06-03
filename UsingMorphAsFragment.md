@@ -56,6 +56,8 @@ The variable referring the email fragment instance is declared as implicit to ov
 implicit val emailServiceFrg = external[EmailService](emailService)
 ```
 
+The rest of the code we should be familiar with.
+
 ```scala
 implicit val contactFrg = single[OfflineContact, Contact](ContactData("Pepa", "Novák", male = true, email = "pepa@gmail.com", Locale.CANADA))
 implicit val emailChannelFrg = single[EmailChannel, EmailChannelConfig](DefaultEmailChannelConfig("Contact"))
@@ -69,3 +71,5 @@ val contact = contactCmp.!
 
 contact.printContact()
 ```
+
+If you are interested in a more complex version of this example you can consult the source code for this lesson available here.
