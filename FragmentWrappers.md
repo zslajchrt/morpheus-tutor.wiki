@@ -10,6 +10,8 @@ The goal of this part is to
 
 Let us concentrate on the `MemoryOutputChannel` fragment. It contains a reference to the buffer for storing the printed text. Since the size of this buffer is not limited in any way, there is a risk that it may overflow. Our task is to provide some protection of this buffer, which will prevent the printer from overflowing the buffer's limit. This limit will be a configurable property of the `BufferWatchDog` fragment wrapper, which implements the protection mechanism.
 
+We will begin with the wrapper configuration. In a previous step we saw that a fragment can be configured upon its construction by means of delivering an instance of the delegate trait. This delegate trait is marked with the `dlg` markup in the list of the fragment's parents. The same is true for wrappers. The `BufferWatchDogConfig` trait will be `BufferWatchDog`'s delegate trait containing the only configurable property - the buffer limit.
+
 ```scala
 trait BufferWatchDogConfig {
   val bufferWatchDogLimit: Int
@@ -18,28 +20,40 @@ trait BufferWatchDogConfig {
 case class DefaultBufferWatchDogConfig(bufferWatchDogLimit: Int) extends BufferWatchDogConfig
 ```
 
+We also implemented a default implementation of the delegate trait `DefaultBufferWatchDogConfig`.
+
+Similarly to dimension wrappers, a fragment wrapper is annotated with a pair of annotations `@fragment @wrapper`. It is allowed to extend exactly one fragment trait, which is `MemoryOutputChannel` in this case. Additionally, we must also specify the delegate trait `BufferWatchDogConfig` using the `dlg` markup.
+
 ```scala
 @fragment @wrapper
 trait BufferWatchDog extends MemoryOutputChannel with dlg[BufferWatchDogConfig] {
 
   override def printText(text: String): Unit = {
-    super.printText(text)
     if (outputBuffer.size > bufferWatchDogLimit) {
       throw new IllegalStateException("Full")
     }
+    super.printText(text)
   }
 }
 ```
 
+Since the wrapper extends `MemoryOutputChannel` it can access its protected members. The buffer is among them, so the wrapper can control its size in the overridden `printText` method. This method refuses any attempt to print a text as long as the buffer is full.
+
+Now we can create a wrapper instance by passing an instance of the configuration class `DefaultBufferWatchDogConfig`.
+
 ```scala
 implicit val bufWDFrag = single[BufferWatchDog, BufferWatchDogConfig](DefaultBufferWatchDogConfig(10))
 ```
+
+The other configurations are the same as in the previous step.
 
 ```scala
 val contactData = ContactData("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
 implicit val offlineContactFrag = single[OfflineContact, Contact](contactData)
 implicit val onlineContactFrag = single[OnlineContact, Contact](contactData)
 ```
+
+
 
 ```scala
 val contactKernel = singleton[(OfflineContact or OnlineContact) with
