@@ -31,7 +31,7 @@ implicit val bufWDFrag = single[BufferWatchDog, BufferWatchDogConfig](DefaultBuf
 val contactKernel = singleton[(OfflineContact or OnlineContact) with
    (ContactRawPrinter or ContactPrettyPrinter) with
    (StandardOutputChannel or (MemoryOutputChannel with \?[BufferWatchDog])) with
-   \?[NewLineAppender] with
+   *\?[NewLineAppender] with*
    \?[ChannelMonitor]]
 ```
 
