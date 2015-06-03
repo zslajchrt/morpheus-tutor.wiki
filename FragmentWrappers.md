@@ -19,12 +19,14 @@ trait BufferWatchDog extends MemoryOutputChannel with dlg[BufferWatchDogConfig] 
 }
 ```
 
+```scala
+implicit val bufWDFrag = single[BufferWatchDog, BufferWatchDogConfig](DefaultBufferWatchDogConfig(10))
+```
 
 ```scala
 val contactData = ContactData("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
 implicit val offlineContactFrag = single[OfflineContact, Contact](contactData)
 implicit val onlineContactFrag = single[OnlineContact, Contact](contactData)
-implicit val bufWDFrag = single[BufferWatchDog, BufferWatchDogConfig](DefaultBufferWatchDogConfig(10))
 ```
 
 ```scala
