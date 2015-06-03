@@ -1,3 +1,9 @@
+## Fragment Wrappers
+
+   1. Creating a simple fragment wrapper
+   2. Using delegation to configure the wrapper
+   3. Incorporating the wrapper to the morph model as an optional component
+
 ```scala
 trait BufferWatchDogConfig {
   val bufferWatchDogLimit: Int
