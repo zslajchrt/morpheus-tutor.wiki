@@ -117,8 +117,9 @@ org.cloudio.morpheus.tutor.chat.frag.step7.ContactRawPrinter
 org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel
 ```
 
-This composition is determined by the default morphing strategy of the source morph kernel, which is however often unknown in the code working with the kernel reference. Of course, we can reshape the morph by means of a morphing strategy, however, such a strategy works only in the scope given by the sub-model, which is trivial in this case having only one alternative `{Contact}`. Even in more complex sub-model there can be still many hidden alternatives that will remain out of the control of any sub-model strategy.
+This composition is determined by the default morphing strategy of the source morph kernel, which is however often unknown in the code working with the kernel reference. Of course, we can reshape the morph by means of a morphing strategy, however, such a strategy works only in the scope given by the sub-model, which is trivial in this case having only one alternative `{Contact}`. Even in more complex sub-models there can still be many hidden alternatives that will remain out of the control of any sub-model strategy.
 
+Although this lack of control may sound as a downside, it actually opens a new way **to separate the abstraction from implementation details.**
 
 ```scala
 println(contact.email)
