@@ -71,6 +71,8 @@ The kernel references are instances of the `org.morpheus.&[T]` type, where `T` i
 
 There is a implicit conversion macro, which converts a morph kernel instance into a kernel reference. This conversion macro validates in compile time whether the target model is a sub-model of the source model.
 
+In order to use the sub-model we have to dereference the kernel reference. The result of this dereferencing is a morph kernel of the sub-model. The dereference macro's symbol `*` is again inspired in C++. 
+
 ```scala
 val subKernel = *(kernelRef)
 ```
