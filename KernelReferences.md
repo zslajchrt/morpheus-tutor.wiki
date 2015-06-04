@@ -101,7 +101,7 @@ And the following statement is here just to disclose the type of the morph how i
 val contact: Contact with MutableMorphMirror[Contact] = subKernel.~
 ```
 
-What is the composition of this morph? It is actually not as easy at all to guess as when we are creating morphs from non-dereferenced kernel reference, which may complicate the thing. Yet it could be simply impossible in most cases, since we often do not know the source model. We have the reference only.
+What is the composition of this morph? It is actually not as easy at all to guess as when we are creating morphs from non-dereferenced kernels. Yet it could be simply impossible in most cases, since we often do not know the source model. We have the reference only.
 
 Let us look at the output yielded by the `myAlternative` method invoked on the morph.
 
