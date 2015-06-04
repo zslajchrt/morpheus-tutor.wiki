@@ -57,7 +57,7 @@ val kernel = singleton[(OfflineContact or OnlineContact) with
 
 In general, a kernel reference is a transformation of one morph model to another. The target model must be a valid sub-model of the source model. It is out of the scope of this tutorial to delve into the exact definition of a sub-model of a morph model. See this [article](https://github.com/zslajchrt/morpheus/wiki/KernelReferences) to obtain more information on this topic. Here we will make do with a simplified definition.
 
-*Let `S` and `T` are two morph models and `A ∈ S` and `B ∈ S` are two alternatives from the models. `A` is a compatible alternative to `B` iff `lub[A] <:< lub[B]`, where `lub` means the least upper bound type.*
+*Let `S` and `T` are two morph models and `A ∈ S` and `B ∈ S` are two alternatives from the models. `A` is a compatible alternative with `B` iff `lub[A] <:< lub[B]`, where `lub` means the least upper bound type.*
 
 *Let `S` and `T` are two morph models. `T` model is a valid sub-model of `S` as long as for each alternative in `T` there exists a compatible alternative in `S`.*
 
@@ -122,6 +122,8 @@ This composition is determined by the default morphing strategy of the source mo
 
 Although this lack of control may sound as a downside, it actually opens a new way **to separate abstract parts from implementation details.**
 
+The next example is a just slight variation of the first one. Here, we specify only one concrete fragment.
+
 ```scala
 val kernelRef: &[OfflineContact] = kernel
 val subKernel = *(kernelRef)
@@ -129,15 +131,29 @@ val subKernel = *(kernelRef)
 subKernel.~.tryOnline()
 ```
 
+The sub-model definition is obviously met since the source morph model contains at least one alternative compatible with target alternative `{OfflineContact}`.
+
+The next example presents a more complex kernel reference with a model consisting of two alternatives. It also shows how to use a sub-strategy to partially control the composition of the morph.
+
 ```scala
 val kernelRef: &[(OfflineContact or OnlineContact) with ContactPrinter] = kernel
 val subKernel = *(kernelRef)
 //val subKernel: MorphKernel[(OfflineContact or OnlineContact) with ContactPrinter] { type LUB = Contact with ContactPrinter } = *(kernelRef)
-var contactCoord: Int = 1
+var contactCoord: Int = 1 // activate OnlineContact
 val contactDimStr = promote[(OfflineContact or OnlineContact) with ContactPrinter](subKernel.defaultStrategy, contactCoord)
 var contact = subKernel.!.remorph(contactDimStr)
-contact.printContact
+println(contact.myAlternative.mkString("\n"))
 ```
+
+By printing the morph's alternative we can reassure that the `OnlineContact` has been activated.
+
+```
+org.cloudio.morpheus.tutor.chat.frag.step7.OnlineContact
+org.cloudio.morpheus.tutor.chat.frag.step7.ContactRawPrinter
+org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel
+```
+
+
 
 ```scala
 val kernelRef: &[(OfflineContact or OnlineContact) with 
