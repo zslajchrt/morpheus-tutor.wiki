@@ -67,7 +67,7 @@ The following statement is the first example of a kernel reference.
 val kernelRef: &[Contact] = kernel
 ```
 
-The kernel references are instances of the `org.morpheus.&[T]` type, where `T` is the target sub-model type. In this case the target type is `Contact`, while the source model type is `(OfflineContact or OnlineContact) with (ContactRawPrinter or ContactPrettyPrinter) with (StandardOutputChannel or MemoryOutputChannel)`.
+The kernel references are instances of the `org.morpheus.&[T]` type, where `T` is the target sub-model type. In this case the target type is `Contact`, while the source model type is `(OfflineContact or OnlineContact) with (ContactRawPrinter or ContactPrettyPrinter) with (StandardOutputChannel or MemoryOutputChannel)`. Symbol `&` refers to C++, which uses the same symbol for references.
 
 There is a implicit conversion macro, which converts a morph kernel instance into a kernel reference. This conversion macro validates in compile time whether the target model is a sub-model of the source model.
 
