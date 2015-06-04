@@ -176,7 +176,9 @@ org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel
 org.cloudio.morpheus.tutor.chat.frag.step11.FunnyOutputChannel
 ```
 
+The final part of this lesson shows two typical uses of kernel references: as a parameter or a return value.
 
+This code snippet contains a method having a kernel reference as its argument. It also shown an invocation of this method.
 
 ```scala
 def tryMakeOnline(kernelRef: &[OfflineContact]): Unit = {
@@ -186,6 +188,8 @@ def tryMakeOnline(kernelRef: &[OfflineContact]): Unit = {
 
 tryMakeOnline(kernel)
 ```
+
+And here we have a method returning a kernel reference with a code processing the reference obtained from this method.
 
 ```scala
 def createContactKernel(): &[OfflineContact] = {
