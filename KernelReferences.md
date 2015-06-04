@@ -55,9 +55,9 @@ val kernel = singleton[(OfflineContact or OnlineContact) with
    (StandardOutputChannel or MemoryOutputChannel)]
 ```
 
-In general, a kernel reference is a transformation of one morph model to another. The target model must be a valid sub-model of the source model. It is out of the scope of this tutorial to delve into the exact definition of a sub-model of a morph model. See this [article](https://github.com/zslajchrt/morpheus/wiki/KernelReferences) to obtain more information on this topic. Here we will make do with an intuitive definition.
+In general, a kernel reference is a transformation of one morph model to another. The target model must be a valid sub-model of the source model. It is out of the scope of this tutorial to delve into the exact definition of a sub-model of a morph model. See this [article](https://github.com/zslajchrt/morpheus/wiki/KernelReferences) to obtain more information on this topic. Here we will make do with a simplified definition.
 
-*Let `S` and `T` are two morph models and A ∈ S and B ∈ S are two alternatives from the models. A is a compatible alternative to B iff lub[A] <:< lub[B]*
+*Let `S` and `T` are two morph models and `A ∈ S` and `B ∈ S` are two alternatives from the models. `A` is a compatible alternative to `B` iff `lub[A] <:< lub[B]`, where `lub` means the least upper bound*
 
 *Let `S` and `T` are two morph models. `T` model is a valid sub-model of `S` as long as for each alternative in `T` there exists a __compatible alternative__ in `S`.*
 
