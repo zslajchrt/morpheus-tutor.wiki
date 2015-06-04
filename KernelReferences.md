@@ -43,6 +43,8 @@ Not only is it illegible but also extremely error prone.
 
 Morpheus may make using direct kernel references more easier in the future, nevertheless currently the concept of kernel references fully substitutes direct references and it even goes beyond it in several aspects. Some of them we will see in the following examples.
 
+Before presenting the examples of kernel references we will prepare the morph kernel, which will be referenced.
+
 ```scala
 val contactData = ContactData("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
 implicit val offlineContactFrag = single[OfflineContact, Contact](contactData)
@@ -52,6 +54,8 @@ val kernel = singleton[(OfflineContact or OnlineContact) with
    (ContactRawPrinter or ContactPrettyPrinter) with
    (StandardOutputChannel or MemoryOutputChannel)]
 ```
+
+In general, a kernel reference is a transformation of one morph model to another. The target model must be a valid sub-model of the source model. It is out of the scope of this tutorial to delve into the exact definition of a sub-model of a morph model. See this article to obtain more information on this topic. Here we will make do with an intuitive definition: 
 
 ```scala
 val kernelRef: &[Contact] = kernel
