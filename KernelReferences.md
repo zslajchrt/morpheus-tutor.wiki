@@ -87,7 +87,7 @@ val subKernel: MorphKernel[Contact] {
 
 ```
 
-The `LUB` type member contains the least upper bound of the morph model and the `ConformanceLevel` member indicates that the sub-model is fully satisfied by the source model. (There is another, a weaker type of kernel references, which do not require that all target alternatives have their counterparts in the source model. Then the the `ConformanceLevel` member would be `PartialConformance`.)
+The `LUB` type member contains the least upper bound of the morph model and the `ConformanceLevel` member indicates that the sub-model is fully satisfied by the source model. (There is another, a weaker type of kernel references, which do not require that all target alternatives have their counterparts in the source model. Then the `ConformanceLevel` member would be `PartialConformance`.)
 
 ```scala
 println(subKernel.~.myAlternative.mkString("\n"))
