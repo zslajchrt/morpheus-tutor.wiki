@@ -59,7 +59,7 @@ In general, a kernel reference is a transformation of one morph model to another
 
 *Let `S` and `T` are two morph models and `A ∈ S` and `B ∈ S` are two alternatives from the models. `A` is a compatible alternative to `B` iff `lub[A] <:< lub[B]`, where `lub` means the least upper bound*
 
-*Let `S` and `T` are two morph models. `T` model is a valid sub-model of `S` as long as for each alternative in `T` there exists a __compatible alternative__ in `S`.*
+*Let `S` and `T` are two morph models. `T` model is a valid sub-model of `S` as long as for each alternative in `T` there exists a compatible alternative in `S`.*
 
 ```scala
 val kernelRef: &[Contact] = kernel
