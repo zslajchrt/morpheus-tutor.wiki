@@ -199,3 +199,5 @@ def createContactKernel(): &[OfflineContact] = {
 val subKernel = *(createContactKernel())
 subKernel.~.tryOnline()
 ```
+
+I recommend looking to the [source code](https://github.com/zslajchrt/morpheus-tutor/blob/master/src/main/scala/org/cloudio/morpheus/tutor/chat/frag/step11/Session.scala) for this lesson to everybody, since contains a couple of more real-life examples of using kernel references.
