@@ -62,7 +62,7 @@ val subKernel = *(kernelRef)
 ```
 
 ```scala
-val subKernel: MorphKernel[Contact] { type LUB = Contact } = *(kernelRef1)
+val subKernel: MorphKernel[Contact] { type LUB = Contact } = *(kernelRef)
 ```
 
 ```scala
@@ -82,14 +82,15 @@ println(subKernel.~.email)
 ```scala
 val kernelRef: &[OfflineContact] = kernel
 val subKernel = *(kernelRef)
-//val subKernel: MorphKernel[OfflineContact] { type LUB = OfflineContact } = *(kernelRef2)
+//val subKernel: MorphKernel[OfflineContact] { type LUB = OfflineContact } = *(kernelRef)
 subKernel.~.tryOnline()
 ```
 
 ```scala
 val kernelRef: &[(OfflineContact or OnlineContact) with ContactPrinter] = kernel
 val subKernel = *(kernelRef)
-//val subKernel: MorphKernel[(OfflineContact or OnlineContact) with ContactPrinter] { type LUB = Contact with var contactCoord: Int = 1
+//val subKernel: MorphKernel[(OfflineContact or OnlineContact) with ContactPrinter] { type LUB = Contact with ContactPrinter } = *(kernelRef)
+var contactCoord: Int = 1
 val contactDimStr = promote[(OfflineContact or OnlineContact) with ContactPrinter](subKernel.defaultStrategy, contactCoord)
 var contact = subKernel.!.remorph(contactDimStr)
 contact.printContact
@@ -101,11 +102,10 @@ val kernelRef: &[(OfflineContact or OnlineContact) with
    $[FunnyOutputChannel]] = kernel
 
 val subKernel = *(kernelRef, single[FunnyOutputChannel])
-//val subKernel: MorphKernel[(OfflineContact or OnlineContact) with ContactPrinter with FunnyOutputChannel] { type LUB = Contact with ContactPrinter with FunnyOutputChannel } = *(kernelRef4, single[FunnyOutputChannel])
-
-ContactPrinter } = *(kernelRef3)
+//val subKernel: MorphKernel[(OfflineContact or OnlineContact) with ContactPrinter with FunnyOutputChannel] { type LUB = Contact with ContactPrinter with FunnyOutputChannel } = *(kernelRef, single[FunnyOutputChannel])
 
 println(subKernel.~.myAlternative.mkString("\n"))
+println(subKernel.~.printContact)
 ```
 
 ```
