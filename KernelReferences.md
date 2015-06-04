@@ -77,8 +77,14 @@ In order to use the sub-model we have to dereference the kernel reference. The r
 val subKernel = *(kernelRef)
 ```
 
+
+
 ```scala
-val subKernel: MorphKernel[Contact] { type LUB = Contact } = *(kernelRef)
+val subKernel: MorphKernel[Contact] {
+   type LUB = Contact
+   type ConformLevel = TotalConformance
+} = *(kernelRef1)
+
 ```
 
 ```scala
