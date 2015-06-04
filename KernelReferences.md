@@ -90,7 +90,15 @@ val subKernel: MorphKernel[Contact] {
 The `LUB` type member contains the least upper bound of the morph model and the `ConformanceLevel` member indicates that the sub-model is fully satisfied by the source model. (There is another, a weaker type of kernel references, which do not require that all target alternatives have their counterparts in the source model. Then the `ConformanceLevel` member would be `PartialConformance`.)
 
 ```scala
-println(subKernel.~.myAlternative.mkString("\n"))
+val contact = subKernel.~
+```
+
+```scala
+val contact: Contact with MutableMorphMirror[Contact] = subKernel.~
+```
+
+```scala
+println(contact.myAlternative.mkString("\n"))
 ```
 
 ```
@@ -100,7 +108,7 @@ org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel
 ```
 
 ```scala
-println(subKernel.~.email)
+println(contact.email)
 ```
 
 ```scala
