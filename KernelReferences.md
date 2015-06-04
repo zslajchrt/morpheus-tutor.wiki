@@ -57,7 +57,7 @@ val kernel = singleton[(OfflineContact or OnlineContact) with
 
 In general, a kernel reference is a transformation of one morph model to another. The target model must be a valid sub-model of the source model. It is out of the scope of this tutorial to delve into the exact definition of a sub-model of a morph model. See this [article](https://github.com/zslajchrt/morpheus/wiki/KernelReferences) to obtain more information on this topic. Here we will make do with an intuitive definition.
 
-*Let S and T are two morph model. T model is a valid sub-model of S as long as for each alternative in T there exists a **compatible** alternative in S*
+*Let S and T are two morph model. T model is a valid sub-model of S as long as for each alternative in T there exists a __compatible__ alternative in S*
 
 ```scala
 val kernelRef: &[Contact] = kernel
