@@ -182,7 +182,7 @@ By printing the morph alternative and the contact we can see the effect of the n
 org.cloudio.morpheus.tutor.chat.frag.step7.OfflineContact
 org.cloudio.morpheus.tutor.chat.frag.step7.ContactRawPrinter
 org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel
-org.cloudio.morpheus.tutor.chat.frag.step11.FunnyOutputChannel
+org.cloudio.morpheus.tutor.chat.frag.step11.RevertingOutputChannel
 ```
 
 The final part of this lesson shows two typical uses of kernel references: as a parameter or a return value.
