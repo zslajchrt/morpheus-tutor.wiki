@@ -224,27 +224,27 @@ val funnyKernel = singleton[(OfflineContact or OnlineContact) with
 ```
 
 ```scala
-val kernelRef6_a: &[Contact with ContactPrinter with ({type p = OutputChannel @funny("haha")})#p] = funnyKernel
+val funnyKernelRef: &[Contact with ContactPrinter with ({type p = OutputChannel @funny("haha")})#p] = funnyKernel
 ```
 
 ```scala
-println(kernelRef6_a.altMappings)
+println(funnyKernelRef.altMappings)
 ```
 
 ```
-am(Map(0 -> 1, 2 -> 4, 1 -> 3), Map(List(0, 1, 2) -> List(a(List(1, 3, 6),List(o(1), o(3), o(6))), a(List(0, 3, 6),List(o(0), o(3), o(6))), a(List(1, 2, 6),List(o(1), o(2), o(6))), a(List(0, 2, 6),List(o(0), o(2), o(6))))))
+Map(List(0, 1, 2) -> List(a(List(1, 3, 6),List(o(1), o(3), o(6))), a(List(0, 3, 6),List(o(0), o(3), o(6))), a(List(1, 2, 6),List(o(1), o(2), o(6))), a(List(0, 2, 6),List(o(0), o(2), o(6)))))
 ```
 
 ```scala
 // this won't compile
-val kernelRef6_err: &[Contact with ContactPrinter with ({type p = OutputChannel @funny("haha")})#p] = kernel
+val funnyKernelRef: &[Contact with ContactPrinter with ({type p = OutputChannel @funny("haha")})#p] = kernel
 ```
 
 ```scala
 type FunnyContactRawPrinter = ({ type p = ContactRawPrinter @funny("no fun")})#p
 type FunnyContactPrettyPrinter = ({ type p = ContactPrettyPrinter @funny("haha")})#p
 
-val funnyKernel2 = singleton[(OfflineContact or OnlineContact) with
+val funnyKernel = singleton[(OfflineContact or OnlineContact) with
    (FunnyContactRawPrinter or FunnyContactPrettyPrinter) with
    (StandardOutputChannel or MemoryOutputChannel)]
 
@@ -252,7 +252,7 @@ val funnyKernel2 = singleton[(OfflineContact or OnlineContact) with
 
 ```scala
 type FunnyContactPrinter = ({type p = ContactPrinter @funny("haha")})#p
-val kernelRef6_b: &[Contact with FunnyContactPrinter] = funnyKernel2
+val kernelRef: &[Contact with FunnyContactPrinter] = funnyKernel
 ```
 
 #### Conclusion
