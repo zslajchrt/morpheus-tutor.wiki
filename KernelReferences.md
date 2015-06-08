@@ -224,7 +224,9 @@ val funnyKernel = singleton[(OfflineContact or OnlineContact) with
 ```
 
 ```scala
-val funnyKernelRef: &[Contact with ContactPrinter with ({type p = OutputChannel @funny("haha")})#p] = funnyKernel
+val funnyKernelRef: &[Contact with
+   ContactPrinter with 
+   ({type p = OutputChannel @funny("haha")})#p] = funnyKernel
 ```
 
 ```scala
