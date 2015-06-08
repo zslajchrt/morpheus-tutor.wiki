@@ -233,9 +233,9 @@ val funnyKernelRef: &[(OfflineContact or OnlineContact) with
 println(funnyKernelRef.altMappings.sketch)
 ```
 
-<tt>Map(
+<pre>Map(
 List(0, 2, 3) -> List(List(0, 3, **_6_**), List(0, 2, **_6_**)), 
-List(1, 2, 3) -> List(List(1, 3, **_6_**), List(1, 2, **_6_**)))</tt>
+List(1, 2, 3) -> List(List(1, 3, **_6_**), List(1, 2, **_6_**)))</pre>
 
 ```scala
 // this won't compile
