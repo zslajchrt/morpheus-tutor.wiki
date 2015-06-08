@@ -235,8 +235,8 @@ println(funnyKernelRef.altMappings)
 Map(List(0, 1, 2) -> List(a(List(1, 3, 6),List(o(1), o(3), o(6))), a(List(0, 3, 6),List(o(0), o(3), o(6))), a(List(1, 2, 6),List(o(1), o(2), o(6))), a(List(0, 2, 6),List(o(0), o(2), o(6)))))
 ```
 
-<b>Map(List(0, 1, 2) -> List(a(List(1, 3, 6),List(o(1), o(3), o(6))), a(List(0, 3, 6),List(o(0), o(3), o(6))), a(List(1, 2, 6),List(o(1), o(2), o(6))), a(List(0, 2, 6),List(o(0), o(2), o(6)))))
-</b>
+<tt>Map(List(0, 1, 2) -> List(a(List(1, 3, 6),List(o(1), o(3), o(6))), a(List(0, 3, 6),List(o(0), o(3), o(6))), a(List(1, 2, 6),List(o(1), o(2), o(6))), a(List(0, 2, 6),List(o(0), o(2), o(6)))))
+</tt>
 
 ```scala
 // this won't compile
