@@ -242,7 +242,9 @@ List(1, 2, 3) -> List(List(1, 3, 6), List(1, 2, 6))
 
 ```scala
 // this won't compile
-val funnyKernelRef: &[Contact with ContactPrinter with ({type p = OutputChannel @funny("haha")})#p] = kernel
+val funnyKernelRef: &[Contact with 
+   ContactPrinter with 
+   ({type p = OutputChannel @funny("haha")})#p] = kernel
 ```
 
 ```scala
