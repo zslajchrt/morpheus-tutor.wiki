@@ -260,6 +260,13 @@ val funnyKernel = singleton[(OfflineContact or OnlineContact) with
 ```scala
 type FunnyContactPrinter = ({type p = ContactPrinter @funny("haha")})#p
 val kernelRef: &[Contact with FunnyContactPrinter] = funnyKernel
+println(kernelRef.altMappings.sketch)
+```
+
+```
+Map(
+List(0, 1) -> List(List(1, 3, 5), List(0, 3, 5), List(1, 3, 4), List(0, 3, 4))
+)
 ```
 
 #### Conclusion
