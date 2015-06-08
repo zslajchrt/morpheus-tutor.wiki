@@ -224,7 +224,7 @@ val funnyKernel = singleton[(OfflineContact or OnlineContact) with
 ```
 
 ```scala
-val funnyKernelRef: &[Contact with
+val funnyKernelRef: &[(OfflineContact or OnlineContact) with
    ContactPrinter with 
    ({type ch = OutputChannel @funny("haha")})#ch] = funnyKernel
 ```
@@ -233,7 +233,7 @@ val funnyKernelRef: &[Contact with
 println(funnyKernelRef.altMappings.sketch)
 ```
 
-<tt>Map(List(0, 1, 2) -> List(List(1, 3, **_6_**), List(0, 3, **_6_**), List(1, 2, **_6_**), List(0, 2, **_6_**)))</tt>
+<tt>Map(List(0, 2, 3) -> List(List(0, 3, **_6_**), List(0, 2, **_6_**)), List(1, 2, 3) -> List(List(1, 3, **_6_**), List(1, 2, **_6_**)))</tt>
 
 ```scala
 // this won't compile
