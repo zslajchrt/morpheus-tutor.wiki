@@ -156,12 +156,21 @@ org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel
 The following example is a pretty interesting one, since it presents a kernel reference feature, which goes beyond how references are usually used. The model of a kernel reference can contain the so called placeholders whereby the reference declares that the sub-model will be extended by the placeholder fragment types. In other words, it extends the requirements for the validity of the sub-model in such a way that the validation process must take into account the presence of the new fragments. Also it must find out where the new fragments will be placed between the original fragments in the resulting morph alternatives. In the example we add one placeholder, which is a dimension wrapper. Wrapper placeholders are put in the end of the stack of other corresponding wrappers, which may already exist in the source model.
 
 ```scala
+@dimension @wrapper
+trait RevertingOutputChannel extends OutputChannel {
+
+  abstract override def printText(text: String): Unit = {
+    super.printText(text.reverse)
+  }
+
+}
+
 val kernelRef: &[(OfflineContact or OnlineContact) with 
    ContactPrinter with
    $[RevertingOutputChannel]] = kernel
 
 val subKernel = *(kernelRef, single[RevertingOutputChannel])
-//val subKernel: MorphKernel[(OfflineContact or OnlineContact) with ContactPrinter with RevertingOutputChannel] { type LUB = Contact with ContactPrinter with FunnyOutputChannel } = *(kernelRef, single[RevertingOutputChannel])
+//val subKernel: MorphKernel[(OfflineContact or OnlineContact) with ContactPrinter with RevertingOutputChannel] { type LUB = Contact with ContactPrinter with RevertingOutputChannel } = *(kernelRef, single[RevertingOutputChannel])
 
 println(subKernel.~.myAlternative.mkString("\n"))
 println(subKernel.~.printContact)
