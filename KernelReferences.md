@@ -202,4 +202,58 @@ subKernel.~.tryOnline()
 
 #### Using annotations in model types
 
+```scala
+class funny(val message: String = "") extends scala.annotation.StaticAnnotation
+```
+
+```scala
+@dimension @wrapper @funny("haha")
+trait FunnyOutputChannel extends OutputChannel {
+
+  abstract override def printText(text: String): Unit = {
+    super.printText(text.reverse)
+  }
+
+}
+```
+
+```scala
+    val funnyKernel = singleton[(OfflineContact or OnlineContact) with
+      (ContactRawPrinter or ContactPrettyPrinter) with
+      (StandardOutputChannel or MemoryOutputChannel or FunnyOutputChannel)]
+```
+
+```scala
+    val kernelRef6_a: &[Contact with ContactPrinter with ({type p = OutputChannel @funny("haha")})#p] = funnyKernel
+```
+
+```scala
+    println(kernelRef6_a.altMappings)
+```
+
+```scala
+// this won't compile
+val kernelRef6_err: &[Contact with ContactPrinter with ({type p = OutputChannel @funny("haha")})#p] = kernel
+```
+
+```scala
+    type FunnyContactRawPrinter = ({ type p = ContactRawPrinter @funny("no fun")})#p
+    type FunnyContactPrettyPrinter = ({ type p = ContactPrettyPrinter @funny("haha")})#p
+
+    val funnyKernel2 = singleton[(OfflineContact or OnlineContact) with
+      (FunnyContactRawPrinter or FunnyContactPrettyPrinter) with
+      (StandardOutputChannel or MemoryOutputChannel)]
+
+```
+
+```scala
+    type FunnyContactPrinter = ({type p = ContactPrinter @funny("haha")})#p
+    val kernelRef6_b: &[Contact with FunnyContactPrinter] = funnyKernel2
+```
+
+
+#### Conclusion
+
+TODO
+
 I recommend looking to the [source code](https://github.com/zslajchrt/morpheus-tutor/blob/master/src/main/scala/org/cloudio/morpheus/tutor/chat/frag/step11/Session.scala) for this lesson to everybody, since contains a couple of more real-life examples of using kernel references.
