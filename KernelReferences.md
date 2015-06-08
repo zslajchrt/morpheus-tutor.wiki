@@ -158,10 +158,10 @@ The following example is a pretty interesting one, since it presents a kernel re
 ```scala
 val kernelRef: &[(OfflineContact or OnlineContact) with 
    ContactPrinter with
-   $[FunnyOutputChannel]] = kernel
+   $[RevertingOutputChannel]] = kernel
 
-val subKernel = *(kernelRef, single[FunnyOutputChannel])
-//val subKernel: MorphKernel[(OfflineContact or OnlineContact) with ContactPrinter with FunnyOutputChannel] { type LUB = Contact with ContactPrinter with FunnyOutputChannel } = *(kernelRef, single[FunnyOutputChannel])
+val subKernel = *(kernelRef, single[RevertingOutputChannel])
+//val subKernel: MorphKernel[(OfflineContact or OnlineContact) with ContactPrinter with RevertingOutputChannel] { type LUB = Contact with ContactPrinter with FunnyOutputChannel } = *(kernelRef, single[RevertingOutputChannel])
 
 println(subKernel.~.myAlternative.mkString("\n"))
 println(subKernel.~.printContact)
@@ -202,9 +202,15 @@ subKernel.~.tryOnline()
 
 #### Using annotations in model types
 
+Kernel transformations can be made more specific by requirements for annotations in the source morph model. These specifications are part of the kernel reference (or the target model) type.
+
+To better elucidate the topic, we will introduce a new annotation.
+
 ```scala
 class funny(val message: String = "") extends scala.annotation.StaticAnnotation
 ```
+
+`FunnyOutputChannel` will be the first thing annotated with the `funny` annotation.
 
 ```scala
 @dimension @wrapper @funny("haha")
@@ -217,11 +223,15 @@ trait FunnyOutputChannel extends OutputChannel {
 }
 ```
 
+Next, let us extend the kernel model by the `FunnyOutputChannel` wrapper.
+
 ```scala
 val funnyKernel = singleton[(OfflineContact or OnlineContact) with
    (ContactRawPrinter or ContactPrettyPrinter) with
    (StandardOutputChannel or MemoryOutputChannel or FunnyOutputChannel)]
 ```
+
+Now we can construct a kernel reference constraining the transformation to 'funny' output channels only. The requirement for the presence of any output channel fragment annotated with 
 
 ```scala
 val funnyKernelRef: &[(OfflineContact or OnlineContact) with
