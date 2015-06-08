@@ -211,7 +211,7 @@ subKernel.~.tryOnline()
 
 #### Using annotations in model types
 
-Kernel transformations can be made more specific by requirements for annotations in the source morph model. These specifications are part of the kernel reference (or the target model) type.
+Kernel transformations can be made more specific by requirements for annotations in the source morph model. These specifications are part of the kernel reference (i.e. the target model) type.
 
 To better elucidate the topic, we will introduce a new annotation.
 
