@@ -238,6 +238,8 @@ Map(List(0, 1, 2) -> List(a(List(1, 3, 6),List(o(1), o(3), o(6))), a(List(0, 3, 
 <tt>Map(List(0, 1, 2) -> List(a(List(1, 3, **_6_**),List(o(1), o(3), o(6))), a(List(0, 3, **_6_**),List(o(0), o(3), o(6))), a(List(1, 2, **_6_**),List(o(1), o(2), o(6))), a(List(0, 2, **_6_**),List(o(0), o(2), o(6)))))
 </tt>
 
+<tt>{0, 1, 2} -> {1, 3, **_6_**}, {0, 3, **_6_**}, {1, 2, **_6_**}, {0, 2, **_6_**}</tt>
+
 ```scala
 // this won't compile
 val funnyKernelRef: &[Contact with ContactPrinter with ({type p = OutputChannel @funny("haha")})#p] = kernel
