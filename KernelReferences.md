@@ -2,11 +2,11 @@
 
 Kernel references are the key instrument in Morpheus used both internally, to implement a number of macros, and also 'externally' in applications.
 
-The main purpose of kernel references is to allow referencing a morph kernel from various places in a code. Using the standard references for this purpose showed impractical and in many situations impossible.
+The main purpose of kernel references is to allow referencing a morph kernel from various places in a code. Using the standard references for this purpose proved to be impractical and in many situations impossible.
 
 The reason is that the kernel factory macros, such as `singleton`, generate a couple of types, e.g. the lowest upper bound of the model (LUB), which are assigned to abstract type members in the `MorphKernel` class. 
 
-For example, the following method `useKernel` will not compile with a complaint about an unknown `printContact` member. The problem here is that the type of the contact is stored in the `LUB` member of `MorphKernel`, which is not declared in the argument.
+For example, the compilation of the following method `useKernel` will fail and complain about an unknown `printContact` member. The problem here is that the type of the contact is stored in the `LUB` member of `MorphKernel`, which is not declared in the argument.
 
 ```scala
 def useKernel(kernel: MorphKernel[(OfflineContact or OnlineContact) with
@@ -24,7 +24,7 @@ val kernel = singleton[(OfflineContact or OnlineContact) with
 useKernel(kernel)
 ```
 
-In order make it work, we would have to change the signature of the `useKernel` method.
+In order to make it work, we would have to change the signature of the `useKernel` method.
 
 ```scala
   def useKernel(kernel: MorphKernel[(OfflineContact or OnlineContact) with
@@ -41,9 +41,9 @@ In order make it work, we would have to change the signature of the `useKernel` 
 
 Not only is it illegible but also extremely error prone.
 
-Morpheus may make using direct kernel references more easier in the future, nevertheless currently the concept of kernel references fully substitutes direct references and it even goes beyond it in several aspects. Some of them we will see in the following examples.
+Morpheus may make using direct kernel references much easier in the future, nevertheless currently the concept of kernel references fully substitutes direct references and even goes beyond this concept in several aspects. We will examine a couple of them in the following examples.
 
-Before presenting the examples of kernel references we will prepare the morph kernel, which will be referenced.
+Before presenting these examples we will prepare the morph kernel, which will be referenced.
 
 ```scala
 val contactData = ContactData("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
@@ -57,9 +57,9 @@ val kernel = singleton[(OfflineContact or OnlineContact) with
 
 In general, a kernel reference is a transformation of one morph model to another. The target model must be a valid sub-model of the source model. It is out of the scope of this tutorial to delve into the exact definition of a sub-model of a morph model. See this [article](https://github.com/zslajchrt/morpheus/wiki/KernelReferences) to obtain more information on this topic. Here we will make do with a simplified definition.
 
-*Let `S` and `T` are two morph models and `A ∈ S` and `B ∈ S` are two alternatives from the models. `A` is a compatible alternative with `B` iff `lub[A] <:< lub[B]`, where `lub` means the least upper bound type.*
+*Let `S` and `T` be two morph models and `A ∈ S` and `B ∈ T` are two alternatives from the models. `A` is a compatible alternative with `B` iff `lub[A] <:< lub[B]`, where `lub` means the lowest upper bound type.*
 
-*Let `S` and `T` are two morph models. `T` model is a valid sub-model of `S` as long as for each alternative in `T` there exists a compatible alternative in `S`.*
+*Let `S` and `T` be two morph models. `T` model is a valid sub-model of `S` as long as for each alternative in `T` there exists a compatible alternative in `S`.*
 
 The following statement is the first example of a kernel reference. 
 
@@ -69,9 +69,9 @@ val kernelRef: &[Contact] = kernel
 
 The kernel references are instances of the `org.morpheus.&[T]` type, where `T` is the target sub-model type. In this case the target type is `Contact`, while the source model type is `(OfflineContact or OnlineContact) with (ContactRawPrinter or ContactPrettyPrinter) with (StandardOutputChannel or MemoryOutputChannel)`. Symbol `&` refers to C++, which uses the same symbol for references.
 
-There is a implicit conversion macro, which converts a morph kernel instance into a kernel reference. This conversion macro validates in compile time whether the target model is a sub-model of the source model.
+There is an implicit conversion macro, which converts a morph kernel instance into a kernel reference. This conversion macro validates in compile time if the target model is really a sub-model of the source model.
 
-In order to use the sub-model we have to dereference the kernel reference. The result of this dereferencing is a morph kernel of the sub-model. The dereference macro's symbol `*` is again inspired in C++. 
+In order to use the sub-model we have to dereference the kernel reference. The result of this dereferencing is a morph kernel of the sub-model. The dereference macro's symbol `*` is again inspired by C++. 
 
 ```scala
 val subKernel = *(kernelRef)
@@ -87,7 +87,7 @@ val subKernel: MorphKernel[Contact] {
 
 ```
 
-The `LUB` type member contains the least upper bound of the morph model and the `ConformanceLevel` member indicates that the sub-model is fully satisfied by the source model. (There is another, a weaker type of kernel references, which do not require that all target alternatives have their counterparts in the source model. Then the `ConformanceLevel` member would be `PartialConformance`.)
+The `LUB` type member contains the lowest upper bound of the morph model and the `ConformanceLevel` member indicates that the sub-model is fully satisfied by the source model. (There is another, weaker type of kernel references, which do not require that all target alternatives have their counterparts in the source model. Then the `ConformanceLevel` member would be `PartialConformance`.)
 
 Having the morph kernel, we can obtain the morph instance as usual.
 
@@ -96,7 +96,7 @@ val contact = subKernel.~
 println(contact.email)
 ```
 
-And the following statement is here just to disclose the type of the morph how it is generated by Morpheus.
+And the following statement is here just to disclose what morph type is generated by Morpheus.
 
 ```scala
 val contact: Contact with MutableMorphMirror[Contact] = subKernel.~
@@ -118,11 +118,11 @@ org.cloudio.morpheus.tutor.chat.frag.step7.ContactRawPrinter
 org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel
 ```
 
-This composition is determined by the default morphing strategy of the source morph kernel, which is however often unknown in the code working with the kernel reference. Of course, we can reshape the morph by means of a morphing strategy, however, such a strategy works only in the scope given by the sub-model, which is trivial in this case having only one alternative `{Contact}`. Even in more complex sub-models there can still be many hidden alternatives that will remain out of the control of any sub-model strategy.
+This composition is determined by the default morphing strategy of the source morph kernel, which is, however, often unknown in the code working with the kernel reference. Of course, we can reshape the morph by means of a morphing strategy, however, such a strategy works only in the scope given by the sub-model, which is trivial in this case having only one alternative `{Contact}`. Even in more complex sub-models there can still be many hidden alternatives that will remain out of the control of any sub-model strategy.
 
-Although this lack of control may sound as a downside, it actually opens a new way **to separate abstract parts from implementation details.**
+Although this lack of control may sound like a downside, it actually opens a new way **to separate abstract parts from implementation details.**
 
-The next example is a just slight variation of the first one. Here, we specify only one concrete fragment.
+The next example is just a slight variation of the first one. Here, we specify only one concrete fragment.
 
 ```scala
 val kernelRef: &[OfflineContact] = kernel
@@ -145,7 +145,7 @@ var contact = subKernel.!.remorph(contactDimStr)
 println(contact.myAlternative.mkString("\n"))
 ```
 
-By printing the morph's alternative we can reassure that the `OnlineContact` has been activated.
+By printing the morph's alternative we can be reassured that the `OnlineContact` has been activated.
 
 ```
 org.cloudio.morpheus.tutor.chat.frag.step7.OnlineContact
@@ -153,7 +153,7 @@ org.cloudio.morpheus.tutor.chat.frag.step7.ContactRawPrinter
 org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel
 ```
 
-The following example is a pretty interesting one, since it presents a kernel reference feature, which goes beyond how references are usually used. The model of a kernel reference can contain the so called placeholders whereby the reference declares that the sub-model will be extended by the placeholder fragment types. In other words, it extends the requirements for the validity of the sub-model in such a way that the validation process must take into account the presence of the new fragments. Also it must find out where the new fragments will be placed between the original fragments in the resulting morph alternatives. In the example we add one placeholder, which is a dimension wrapper. Wrapper placeholders are put in the end of the stack of other corresponding wrappers, which may already exist in the source model.
+The following example is a pretty interesting one, since it presents a kernel reference feature, which goes beyond how references are usually used. The model of a kernel reference can contain the so-called placeholders whereby the reference declares that the sub-model will be extended by the placeholder fragment types. In other words, it extends the requirements for the validity of the sub-model in such a way that the validation process must take into account the presence of the new fragments. Also it must find out where the new fragments will be placed among the original fragments in the resulting morph alternatives. In the example we add one placeholder, which is a dimension wrapper. Wrapper placeholders are put at the end of the stack of other corresponding wrappers, which may already exist in the source model.
 
 ```scala
 @dimension @wrapper
@@ -187,7 +187,7 @@ org.cloudio.morpheus.tutor.chat.frag.step11.RevertingOutputChannel
 
 The final part of this lesson shows two typical uses of kernel references: as a parameter or a return value.
 
-This code snippet contains a method having a kernel reference as its argument. It also shown an invocation of this method.
+This code snippet contains a method having a kernel reference as its argument. It also shows an invocation of this method.
 
 ```scala
 def tryMakeOnline(kernelRef: &[OfflineContact]): Unit = {
