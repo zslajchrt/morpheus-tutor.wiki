@@ -271,12 +271,18 @@ List(1, 2, 3) -> List(List(1, 3, 6), List(1, 2, 6))
 
 The result reads like this: there are two alternatives in the target model `{0, 2, 3}` and `{1, 2, 3}`. They differ only in the `Contact` fragment, which is indicated by the first index. The first target alternative is a valid sub-alternative of two source alternatives `{0, 3, 6}` and `{0, 2, 6}`. The second target alternative maps to other two source alternatives `{1, 3, 6}` and `{1, 2, 6}`. Note that the other source alternatives not containing the sixth source fragment, i.e. `FunnyOutputChannel`, are not present, thus the transformation carried out the task as expected considering the type condition with the `funny` annotation.
 
+To demonstrate a negative case, we will try to assign the original kernel without `FunnyOutputChannel` to the `funnyKernelRef`.
+
 ```scala
 // this won't compile
 val funnyKernelRef: &[Contact with 
    ContactPrinter with 
    ({type p = OutputChannel @funny("haha")})#p] = kernel
 ```
+
+The compiler will refuse to compile this statement since the fragment type condition is not met.
+
+
 
 ```scala
 type FunnyContactRawPrinter = ({ type p = ContactRawPrinter @funny("no fun")})#p
