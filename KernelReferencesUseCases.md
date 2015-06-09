@@ -80,7 +80,7 @@ Firstly, instead of the one-step instantiation of the kernel by means of the no-
 
 Secondly, the `parse` macro's single argument indicates whether the parsed model will be subject of the dependency check. Sometimes it can be useful to get around this check, but it is not our case now.
 
-Thirdly, although the model has three dimensions, the default strategy handles only two: ContactPrinter and OutputChannel. The Contact dimensions is left free for the sake of the consumer of the kernel. The number of degrees of freedom is thus reduced from 3 to 1. The consumer does not see the fragments from dimensions `OutputChannel` and `ContactPrinter`. They are hidden for it.
+Thirdly, although the model has three dimensions, the default strategy handles only two: `ContactPrinter` and `OutputChannel`. The `Contact` dimensions is left free for the sake of the consumer of the kernel. The number of degrees of freedom is thus reduced from 3 to 1. The consumer does not see the fragments from dimensions `OutputChannel` and `ContactPrinter`. They are hidden for it.
 
 Fourthly, the two dimensions are governed by the two public integer fields `printerCoord` and `channelCoord`. It is assumed that these two fields are primarily manipulated with another part of the application than that of the consumer of the kernel. 
 
