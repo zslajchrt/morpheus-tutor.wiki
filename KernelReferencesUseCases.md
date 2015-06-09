@@ -1,5 +1,8 @@
 ## Kernel References Use Cases
 
+
+#### Morph Kernel Factory 
+
 ```scala
 object ContactKernelFactory {
 
@@ -62,4 +65,8 @@ ContactKernelFactory.channelCoord = 0
 contact.remorph(contactDimStr)
 println(contact.myAlternative)
 ```
+
+#### Morph Visitor
+
+#### Morph Status Controller
 
