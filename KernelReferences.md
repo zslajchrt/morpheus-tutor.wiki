@@ -219,7 +219,7 @@ To better elucidate the topic, we will introduce a new annotation.
 class funny(val message: String = "") extends scala.annotation.StaticAnnotation
 ```
 
-`FunnyOutputChannel` will be the first thing annotated with the `funny` annotation.
+The `FunnyOutputChannel` fragment becomes the first thing annotated with the `funny` annotation.
 
 ```scala
 @fragment @funny("haha")
@@ -232,7 +232,7 @@ trait FunnyOutputChannel extends OutputChannel {
 }
 ```
 
-Next, let us extend the kernel model by the `FunnyOutputChannel` wrapper.
+Next, we will extend the kernel model by the `FunnyOutputChannel` wrapper.
 
 ```scala
 val funnyKernel = singleton[(OfflineContact or OnlineContact) with
@@ -240,7 +240,13 @@ val funnyKernel = singleton[(OfflineContact or OnlineContact) with
    (StandardOutputChannel or MemoryOutputChannel or FunnyOutputChannel)]
 ```
 
-Now we can construct a kernel reference constraining the transformation to 'funny' output channels only. The requirement for the presence of any output channel fragment annotated with 
+Now we can construct a kernel reference constraining the transformation to a 'funny' output channel without mentioning explicitly `FunnyOutputChannel`. The requirement for the presence of an output channel fragment annotated with annotation `funny("haha")` can be done by means of a structural type.
+
+```scala
+({type ch = OutputChannel @funny("haha")})#ch]
+```
+
+Although a bit verbose, the type expression is comprehensible, if we know how it is structured.  
 
 ```scala
 val funnyKernelRef: &[(OfflineContact or OnlineContact) with
