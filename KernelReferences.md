@@ -312,6 +312,4 @@ List(0, 1) -> List(List(1, 3, 5), List(0, 3, 5), List(1, 3, 4), List(0, 3, 4))
 
 #### Conclusion
 
-TODO
-
-I recommend looking to the [source code](https://github.com/zslajchrt/morpheus-tutor/blob/master/src/main/scala/org/cloudio/morpheus/tutor/chat/frag/step11/Session.scala) for this lesson to everybody, since contains a couple of more real-life examples of using kernel references.
+There is much more stuff concerning kernel references in Morpheus, which is out of the scope of this tutorial. To obtain more information you can visit the main Morpheus wiki or consult the [source code to this lesson](https://github.com/zslajchrt/morpheus-tutor/blob/master/src/main/scala/org/cloudio/morpheus/tutor/chat/frag/step11/Session.scala), [tests](https://github.com/zslajchrt/morpheus-tests) or [source code](https://github.com/zslajchrt/morpheus).  
