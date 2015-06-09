@@ -68,5 +68,68 @@ println(contact.myAlternative)
 
 #### Morph Visitor
 
+```scala
+trait ContactStatusVisitor[T] {
+  def visitOfflineContact(contact: OfflineContact): T
+
+  def visitOnlineContact(contact: OnlineContact): T
+}
+
+class ContactStatusAcceptor(contactStatusRef: &[(OfflineContact or OnlineContact)]) {
+
+  private val contactStatus = *(contactStatusRef).~
+
+  def acceptVisitor[T](vis: ContactStatusVisitor[T]): T = {
+    // refresh the status, it does not re-instantiate the proxy's delegate unless its composition changes
+    //contactStatus.remorph()
+
+    contactStatus.remorph() match {
+      case c: OfflineContact => vis.visitOfflineContact(c)
+      case c: OnlineContact => vis.visitOnlineContact(c)
+      case _ => sys.error("Unexpected status")
+    }
+  }
+}
+```
+
+```scala
+val contactAcceptor = new ContactStatusAcceptor(contactKernel.~) // using contactCmp.~ instead contactCmp links the reference with the source morph via its current alternatives
+val contactVisitor = new ContactStatusVisitor[Unit] {
+
+   override def visitOfflineContact(contact: OfflineContact): Unit = {
+      println(s"${contact.lastName} is offline")
+   }
+
+   override def visitOnlineContact(contact: OnlineContact): Unit = {
+      println(s"${contact.lastName} is online")
+   }
+}
+```
+
+```scala
+contactAcceptor.acceptVisitor(contactVisitor)
+contactCoord = 1
+contactKernel.~.remorph()
+contactAcceptor.acceptVisitor(contactVisitor)
+```
+
 #### Morph Status Controller
 
+```scala
+class ContactStatusController(contactStatusRef: &[OfflineContact or OnlineContact]) {
+
+  def setStatus(active: Boolean): Unit = {
+    remorph(contactStatusRef, if (active) 1 else 0)
+  }
+
+}
+```
+
+```scala
+val controller: ContactStatusController = new ContactStatusController(contactKernel)
+controller.setStatus(false)
+contactAcceptor.acceptVisitor(contactVisitor)
+
+controller.setStatus(true)
+contactAcceptor.acceptVisitor(contactVisitor)
+```
