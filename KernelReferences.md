@@ -248,11 +248,15 @@ Now we can construct a kernel reference constraining the transformation to a 'fu
 
 Although a bit verbose, the type expression will be comprehensible, if we know how it is structured. The curly brackets enclose an anonymous type structure with a single type member `ch`. This member contains the `OutputChannel` type annotated with `funny`. The `#` symbol serves to extract a member from the type defined in the parenthesis. In this case we are extracting the value of the `ch` type member, which is the annotated `OutputChannel` type.
 
+We work with this expression in the same way as if it were an ordinary fragment type. Thus the statement for the kernel reference assignment will look like this.
+
 ```scala
 val funnyKernelRef: &[(OfflineContact or OnlineContact) with
    ContactPrinter with 
    ({type ch = OutputChannel @funny("haha")})#ch] = funnyKernel
 ```
+
+In order to get a better insight to the process of the transformation defined by the previous statement, we can use the `altMappings` member of the `funnyKernelRef` and invoke `sketch` on it to obtain a simplified schema of the mappings between the target and source morph models.
 
 ```scala
 println(funnyKernelRef.altMappings.sketch)
@@ -264,6 +268,8 @@ List(0, 2, 3) -> List(List(0, 3, 6), List(0, 2, 6)),
 List(1, 2, 3) -> List(List(1, 3, 6), List(1, 2, 6))
 )
 ```
+
+The result reads like this: there are two alternatives in the target model `{0, 2, 3}` and `{1, 2, 3}`. They differ only in the `Contact` fragment. The first target alternative is a valid sub-alternative of two source alternatives {0, 3, 6} and {0, 2, 6}. The second target alternative maps to other two source alternatives {1, 3, 6} and {1, 2, 6}. Note that the other source alternatives not containing the sixth source fragment, i.e. `FunnyOutputChannel`, are not present, thus the transformation worked as executed considering the type condition with the `funny` annotation.
 
 ```scala
 // this won't compile
