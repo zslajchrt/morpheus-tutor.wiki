@@ -34,33 +34,38 @@ trait ContactKernelFactory {
 }
 ```
 
-
+The default implementation of this factory will essentially contain the code from the previous lessons up to some exceptions. 
 
 ```scala
 object DefaultContactKernelFactory extends ContactKernelFactory {
 
-  var printerCoord: Int = 0
-  var channelCoord: Int = 0
+   var printerCoord: Int = 0
+   var channelCoord: Int = 0
 
-  def makeContactKernel(firstName: String,
-                        lastName: String,
-                        male: Boolean,
-                        email: String,
-                        nationality: Locale
-      ): &[(OfflineContact or OnlineContact) with ContactPrinter] = {
+   def makeContactKernel(firstName: String,
+                         lastName: String,
+                         male: Boolean,
+                         email: String,
+                         nationality: Locale
+    ): &[(OfflineContact or OnlineContact) with ContactPrinter] = {
 
     val contactData = ContactData(firstName, lastName, male,email, nationality)
     implicit val offlineContactFrag = single[OfflineContact, Contact](contactData)
     implicit val onlineContactFrag = single[OnlineContact, Contact](contactData)
 
+    // Use the parse macro to parse the morph model
     val contactModel = parse[(OfflineContact or OnlineContact) with
       (ContactRawPrinter or ContactPrettyPrinter) with
       (StandardOutputChannel or MemoryOutputChannel)](true)
 
+    // Prepare the default strategy of the kernel. The strategy deals with two dimensions only:
+    // ContactPrinter and OutputChannel. The Contact dimensions is left free for the sake of the consumer.
     val rootStr = rootStrategy(contactModel)
     val printerDimStr = promote[ContactRawPrinter or ContactPrettyPrinter](rootStr, printerCoord)
     val channelDimStr = promote[StandardOutputChannel or MemoryOutputChannel](printerDimStr, channelCoord)
-
+    
+    // Create the kernel by the overloaded version of the singleton macro allowing specifying
+    // the default strategy.
     val contactKernel = singleton(contactModel, channelDimStr)
 
     contactKernel
