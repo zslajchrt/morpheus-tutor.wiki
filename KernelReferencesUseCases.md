@@ -4,9 +4,9 @@ This lesson presents a couple of kernel references use cases along with some new
 
 #### Morph Kernel Factory 
 
-Kernel references open unusual ways to separate abstract parts of an application from concrete ones. We will illustrate this new potential in the following example.
+Kernel references open new ways to separate abstract parts of an application from concrete ones. One of the popular design patterns having such a separation in its heart, is the abstract factory. This example presents an adaptation of this design pattern to Morpheus.
 
-First of all, we have to find the division line between the abstract and concrete stuff. In our chat application it means to specify an abstract morph model describing well the behaviour of the modelled system, i.e. the chat contact, while being general enough at the same time, so as to give freedom for providing a rich variety of implementations.
+In order to design such a factory properly, we have to find the division line between the abstract and concrete stuff. In our chat application it means to specify an abstract morph model describing well the behaviour of the modelled system, i.e. the chat contact, while being general enough at the same time, so as to give freedom for providing a rich variety of implementations.
 
 Let us define the minimum behavior of the contact as follows. The morph model must allow
    * Switching the contact status between offline and online modes
@@ -18,10 +18,26 @@ These behavioral requirements can be satisfied by this morph model type:
 (OfflineContact or OnlineContact) with ContactPrinter
 ```
 
+Since the contact's members are immutable, the factory must allow passing their values to its abstract factory method.
+
+Now we can specify the factory's interface.
+
+```scala
+trait ContactKernelFactory {
+
+  def makeContactKernel(firstName: String,
+                        lastName: String,
+                        male: Boolean,
+                        email: String,
+                        nationality: Locale): &[(OfflineContact or OnlineContact) with ContactPrinter]
+
+}
+```
+
 
 
 ```scala
-object ContactKernelFactory {
+object DefaultContactKernelFactory extends ContactKernelFactory {
 
   var printerCoord: Int = 0
   var channelCoord: Int = 0
