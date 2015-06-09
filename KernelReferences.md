@@ -222,11 +222,11 @@ class funny(val message: String = "") extends scala.annotation.StaticAnnotation
 `FunnyOutputChannel` will be the first thing annotated with the `funny` annotation.
 
 ```scala
-@dimension @wrapper @funny("haha")
+@fragment @funny("haha")
 trait FunnyOutputChannel extends OutputChannel {
 
-  abstract override def printText(text: String): Unit = {
-    super.printText(text.reverse)
+  override def printText(text: String): Unit = {
+    println(s"$text:-)")
   }
 
 }
