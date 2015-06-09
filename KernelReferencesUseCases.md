@@ -1,8 +1,10 @@
 ## Kernel References Use Cases
 
-This lesson presents a couple of kernel references uses. The examples should help understand the topic and show some typical usages.
+This lesson presents a couple of kernel references use cases. It also introduces some new stuff.
 
 #### Morph Kernel Factory 
+
+Kernel references offer new ways to separate sections. 
 
 ```scala
 object ContactKernelFactory {
