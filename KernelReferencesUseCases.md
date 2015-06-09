@@ -1,10 +1,24 @@
 ## Kernel References Use Cases
 
-This lesson presents a couple of kernel references use cases. It also introduces some new stuff.
+This lesson presents a couple of kernel references use cases along with some new stuff.
 
 #### Morph Kernel Factory 
 
-Kernel references offer new ways to separate sections. 
+Kernel references open unusual ways to separate abstract parts of an application from concrete ones. We will illustrate this new potential in the following example.
+
+First of all, we have to find the division line between the abstract and concrete stuff. In our chat application it means to specify an abstract morph model describing well the behaviour of the modelled system, i.e. the chat contact, while being general enough at the same time, so as to give freedom for providing a rich variety of implementations.
+
+Let us define the minimum behavior of the contact as follows. The morph model must allow
+   * Switching the contact status between offline and online modes
+   * Printing the contact
+
+These behavioral requirements can be satisfied by this morph model type:
+
+```scala
+(OfflineContact or OnlineContact) with ContactPrinter
+```
+
+
 
 ```scala
 object ContactKernelFactory {
