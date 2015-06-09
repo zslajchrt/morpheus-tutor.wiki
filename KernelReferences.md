@@ -269,7 +269,7 @@ List(1, 2, 3) -> List(List(1, 3, 6), List(1, 2, 6))
 )
 ```
 
-The result reads like this: there are two alternatives in the target model `{0, 2, 3}` and `{1, 2, 3}`. They differ only in the `Contact` fragment. The first target alternative is a valid sub-alternative of two source alternatives {0, 3, 6} and {0, 2, 6}. The second target alternative maps to other two source alternatives {1, 3, 6} and {1, 2, 6}. Note that the other source alternatives not containing the sixth source fragment, i.e. `FunnyOutputChannel`, are not present, thus the transformation worked as executed considering the type condition with the `funny` annotation.
+The result reads like this: there are two alternatives in the target model `{0, 2, 3}` and `{1, 2, 3}`. They differ only in the `Contact` fragment. The first target alternative is a valid sub-alternative of two source alternatives {0, 3, 6} and {0, 2, 6}. The second target alternative maps to other two source alternatives `{1, 3, 6}` and `{1, 2, 6}`. Note that the other source alternatives not containing the sixth source fragment, i.e. `FunnyOutputChannel`, are not present, thus the transformation worked as executed considering the type condition with the `funny` annotation.
 
 ```scala
 // this won't compile
