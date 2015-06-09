@@ -13,7 +13,8 @@ object ContactKernelFactory {
                         lastName: String,
                         male: Boolean,
                         email: String,
-                        nationality: Locale): &[(OfflineContact or OnlineContact) with ContactPrinter] = {
+                        nationality: Locale
+      ): &[(OfflineContact or OnlineContact) with ContactPrinter] = {
 
     val contactData = ContactData(firstName, lastName, male,email, nationality)
     implicit val offlineContactFrag = single[OfflineContact, Contact](contactData)
