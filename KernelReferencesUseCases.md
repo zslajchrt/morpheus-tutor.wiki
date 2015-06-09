@@ -113,7 +113,7 @@ contactKernel.~.remorph()
 contactAcceptor.acceptVisitor(contactVisitor)
 ```
 
-#### Morph Status Controller
+#### Morph State Controller
 
 ```scala
 class ContactStatusController(contactStatusRef: &[OfflineContact or OnlineContact]) {
