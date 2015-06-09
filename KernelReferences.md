@@ -282,7 +282,7 @@ val funnyKernelRef: &[Contact with
 
 The compiler will refuse to compile this statement since the fragment type condition is not met.
 
-
+We have just seen how an anonymous structural type can be used to specify a type condition on a fragment in the target morph model type of a kernel reference. Interestingly, the same expression can be used on the source side, i.e. in the morph type of the kernel itself. It is in particular useful in situations when a fragment type is not decorated with a given annotation and we would like to annotate the fragment additionally. The following example demonstrates this case, in which we are annotating `ContactRawPrinter` and `ContactPrettyPrinter` additionally with `funny`. In order to make the code tidier we are introducing two type aliases for the two annotated fragment types.
 
 ```scala
 type FunnyContactRawPrinter = ({ type p = ContactRawPrinter @funny("no fun")})#p
@@ -294,11 +294,15 @@ val funnyKernel = singleton[(OfflineContact or OnlineContact) with
 
 ```
 
+Now, we will assign the new kernel to a kernel reference, whose type requires that there must be a `ContactPrinter` annotated with `funny("haha")` in the source model.
+
 ```scala
 type FunnyContactPrinter = ({type p = ContactPrinter @funny("haha")})#p
 val kernelRef: &[Contact with FunnyContactPrinter] = funnyKernel
 println(kernelRef.altMappings.sketch)
 ```
+
+Printing the transformation sketch proves that the target model contains one alternative being mapped to four source alternatives, all containing `FunnyContactPrettyPrinter` only. Ruling out alternatives with `FunnyContactRawPrinter` follows the condition because this type is annotated with `funny("no fun")` and not `funny("haha")`.
 
 ```
 Map(
