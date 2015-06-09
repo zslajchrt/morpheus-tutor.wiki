@@ -34,7 +34,7 @@ trait ContactKernelFactory {
 }
 ```
 
-The default implementation of this factory will essentially contain the code from the previous lessons up to some exceptions. 
+The default implementation of this factory will essentially wrap up the code from the previous lessons up to some exceptions. 
 
 ```scala
 object DefaultContactKernelFactory extends ContactKernelFactory {
@@ -73,6 +73,16 @@ object DefaultContactKernelFactory extends ContactKernelFactory {
 
 }
 ```
+
+We have to stop here for a moment since there are several new things that deserve some explanation.
+
+Firstly, instead of the one-step instantiation of the kernel by means of the no-argument `singleton` macro, we are using the two-step kernel instantiation. The reason is that this two step process allows us to specify the default morphing strategy of the kernel. A morphing strategy needs to know the morph model in order to work properly. Therefore we parse the morph model first, the we use it to construct the strategy and then we can create the kernel passing both the model and the strategy.
+
+Secondly, the `parse` macro's single argument indicates whether the parsed model will be subject of the dependency check. Sometimes it can be useful to get around this check, but it is not our case now.
+
+Thirdly, although the model has three dimensions, the default strategy handles only twoThe strategy deals with two: ContactPrinter and OutputChannel. The Contact dimensions is left free for the sake of the consumer of the kernel. The number of degrees of freedom is thus reduced from 3 to 1. The consumer does not see the fragments from dimensions `OutputChannel` and `ContactPrinter`. They are hidden for it.
+
+Fourthly, the two dimensions are governed by the two public integer fields `printerCoord` and `channelCoord`. It is assumed that these two fields are primarily manipulated with another part of the application than that of the consumer of the kernel. 
 
 ```scala
 val contactKernelRef = ContactKernelFactory.makeContactKernel("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
