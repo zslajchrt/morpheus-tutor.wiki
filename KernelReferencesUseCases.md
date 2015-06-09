@@ -84,20 +84,28 @@ Thirdly, although the model has three dimensions, the default strategy handles o
 
 Fourthly, the two dimensions are governed by the two public integer fields `printerCoord` and `channelCoord`. It is assumed that these two fields are primarily manipulated with another part of the application than that of the consumer of the kernel. 
 
+Now the factory is finished and we can use it.
+
 ```scala
-val contactKernelRef = ContactKernelFactory.makeContactKernel("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
+val contactKernelRef = DefaultContactKernelFactory.makeContactKernel("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
 val contactKernel = *(contactKernelRef)
 val contact = contactKernel.~
 ```
+
+Let us print the active alternative of the contact morph.
 
 ```scala
 // Print both the visible and hidden fragments
 println(contact.myAlternative)
 ```
 
+Since the contact coordinate is 0, i.e. `OfflineContact`, as well as the two hidden coordinates for the printer and channel are 0 (i.e. `ContactRawPrinter` and `StandardOutputChannel`), the output should look like this.
+
 ```
 List(org.cloudio.morpheus.tutor.chat.frag.step7.OfflineContact, org.cloudio.morpheus.tutor.chat.frag.step7.ContactRawPrinter, org.cloudio.morpheus.tutor.chat.frag.step7.StandardOutputChannel)
 ```
+
+We can change the contact coordinate and see its effect after the remorphing.
 
 ```scala
 // Altering the visible dimension should not affect the hidden dimensions
@@ -107,10 +115,12 @@ contact.remorph(contactDimStr)
 println(contact.myAlternative)
 ```
 
+The following code is actually a little hack, since it attempts to change the hidden coordinates by accessing the fields in `DefaultContactKernelFactory`. Nevertheless, it works.
+
 ```scala
 // Controlling the hidden dimensions
-ContactKernelFactory.printerCoord = 1
-ContactKernelFactory.channelCoord = 0
+DefaultContactKernelFactory.printerCoord = 1
+DefaultContactKernelFactory.channelCoord = 0
 contact.remorph(contactDimStr)
 println(contact.myAlternative)
 ```
