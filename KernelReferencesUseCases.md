@@ -1,5 +1,6 @@
 ## Kernel References Use Cases
 
+This lesson presents a couple of kernel references uses. The examples should help understand the topic and show some typical usages.
 
 #### Morph Kernel Factory 
 
