@@ -243,7 +243,7 @@ val funnyKernel = singleton[(OfflineContact or OnlineContact) with
 Now we can construct a kernel reference constraining the transformation to a 'funny' output channel without mentioning explicitly `FunnyOutputChannel`. The requirement for the presence of an output channel fragment annotated with annotation `funny("haha")` can be done by means of a structural type.
 
 ```scala
-({type ch = OutputChannel @funny("haha")})#ch]
+({type ch = OutputChannel @funny("haha")})#ch
 ```
 
 Although a bit verbose, the type expression will be comprehensible, if we know how it is structured. The curly brackets enclose an anonymous type structure with a single type member `ch`. This member contains the `OutputChannel` type annotated with `funny`. The `#` symbol serves to extract a member from the type defined in the parenthesis. In this case we are extracting the value of the `ch` type member, which is the annotated `OutputChannel` type.
