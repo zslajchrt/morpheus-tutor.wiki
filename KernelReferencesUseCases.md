@@ -162,7 +162,7 @@ The `contactStatus` value contains the default morph of the referenced kernel. T
 
 The `acceptVisitor` method has one argument for passing a visitor. It calls `remorph` on `contactStatus` in order to sync the morph`s status. Then it matches the result and invokes the corresponding method on the visitor.
 
-The following code creates a new instance of the acceptor and passes the kernel's default morph (`~`). One may ask why we do not pass `contactKernel` directly when it perfectly matches `ContactStatusAcceptor`'s constructor parameter. The answer is the we could but the acceptor would not see subsequent re-morphings invoked on the default *mutable* morph. Instead, passing `contactKernel.~` with an implicit conversion acting behind the scenes we 'magically' establish the connection between the default kernel's morph and the acceptor's morph so that the acceptor can sync the state. 
+The following code creates a new instance of the acceptor and passes the kernel's default morph (`~`). One may ask why we do not pass `contactKernel` directly when it perfectly matches `ContactStatusAcceptor`'s constructor parameter. The answer is the we could but the acceptor would not see subsequent re-morphings invoked on the default *mutable* morph. Instead, passing `contactKernel.~` with an implicit conversion acting behind the scenes we 'magically' establish the connection between the default kernel's morph and the acceptor's morph so that the acceptor can sync the state. For more information see [this](https://github.com/zslajchrt/morpheus/wiki/MutableMorphs).
 
 ```scala
 val contactAcceptor = new ContactStatusAcceptor(contactKernel.~) // using contactKernel.~ instead contactKernel links the reference with the source morph via its current alternatives
