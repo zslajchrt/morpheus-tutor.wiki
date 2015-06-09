@@ -178,6 +178,8 @@ val contactVisitor = new ContactStatusVisitor[Unit] {
 }
 ```
 
+Now we can play with the contact morph and verify that the proper visitor's method is invoked when passed to the acceptor.
+
 ```scala
 contactAcceptor.acceptVisitor(contactVisitor)
 contactCoord = 1
@@ -186,6 +188,11 @@ contactAcceptor.acceptVisitor(contactVisitor)
 ```
 
 #### Morph State Controller
+
+The next example will show how to initiate remorphing through a kernel reference.
+
+
+The `ContactStatusController` is able to switch between the two contact states via method `setStatus`. The class has one argument for passing a kernel reference compatible with the minimum morph model `OfflineContact or OnlineContact`.
 
 ```scala
 class ContactStatusController(contactStatusRef: &[OfflineContact or OnlineContact]) {
@@ -196,6 +203,8 @@ class ContactStatusController(contactStatusRef: &[OfflineContact or OnlineContac
 
 }
 ```
+
+The `setStatus` invokes the `remorph` macro to reshape the default mutable morph of the referenced kernel. The first argument of this macro is the kernel reference and the second argument is the number of the alternative from the kernel reference's model (i.e. the target model) to be promoted in the kernel's default mutable morph.
 
 ```scala
 val controller: ContactStatusController = new ContactStatusController(contactKernel)
