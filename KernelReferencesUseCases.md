@@ -127,21 +127,26 @@ println(contact.myAlternative)
 
 #### Morph Visitor
 
+Although the visitor pattern is rarely used in Scala, it may be a good instrument for the illustration of another usage of kernel references.
+
+Let us suppose that we need to handle the two states of the contact by one object (the so-called *object switch*). The following visitor trait represents such a switch object.
+
 ```scala
 trait ContactStatusVisitor[T] {
   def visitOfflineContact(contact: OfflineContact): T
 
   def visitOnlineContact(contact: OnlineContact): T
 }
+```
 
+Next, we need another object that will recognise the state of the contact and will invoke the corresponding method on the visitor. Let us call it `ContactStatusAcceptor`.
+
+```scala
 class ContactStatusAcceptor(contactStatusRef: &[(OfflineContact or OnlineContact)]) {
 
   private val contactStatus = *(contactStatusRef).~
 
   def acceptVisitor[T](vis: ContactStatusVisitor[T]): T = {
-    // refresh the status, it does not re-instantiate the proxy's delegate unless its composition changes
-    //contactStatus.remorph()
-
     contactStatus.remorph() match {
       case c: OfflineContact => vis.visitOfflineContact(c)
       case c: OnlineContact => vis.visitOnlineContact(c)
@@ -151,8 +156,16 @@ class ContactStatusAcceptor(contactStatusRef: &[(OfflineContact or OnlineContact
 }
 ```
 
+The constructor's single parameter is used to pass a kernel reference to the `OfflineContact or OnlineContact` morph type, which is the minimum one to allow the acceptor to recognise the contact's status.
+
+The `contactStatus` value contains the default morph of the referenced kernel. This morph is used to query the contact's status in the `acceptVisitor` method.
+
+The `acceptVisitor` method has one argument for passing a visitor. It calls `remorph` on `contactStatus` in order to sync the morph`s status. Then it matches the result and invokes the corresponding method on the visitor.
+
+The following code creates a new instance of the acceptor and passes the kernel's default morph (`~`). One may ask why we do not pass `contactKernel` directly when it perfectly matches `ContactStatusAcceptor`'s constructor parameter. The answer is the we could but the acceptor would not see subsequent re-morphings invoked on the default *mutable* morph. Instead, passing `contactKernel.~` with an implicit conversion acting behind the scenes we 'magically' establish the connection between the default kernel's morph and the acceptor's morph so that the acceptor can sync the state. 
+
 ```scala
-val contactAcceptor = new ContactStatusAcceptor(contactKernel.~) // using contactCmp.~ instead contactCmp links the reference with the source morph via its current alternatives
+val contactAcceptor = new ContactStatusAcceptor(contactKernel.~) // using contactKernel.~ instead contactKernel links the reference with the source morph via its current alternatives
 val contactVisitor = new ContactStatusVisitor[Unit] {
 
    override def visitOfflineContact(contact: OfflineContact): Unit = {
