@@ -27,7 +27,7 @@ According to the rules described [here](MorphingStrategies) the list of the alte
 
 ![Promotion tree 3](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree3.png)
 
-##### Maskinng
+##### Masking
 
 1. `{0, 2}:0`
 2. `{1, 2}:0`
