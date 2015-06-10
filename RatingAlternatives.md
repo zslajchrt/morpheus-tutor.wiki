@@ -7,9 +7,9 @@
 ![Default promotion tree](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/deafultPromotionTree.png)
 
 1. **`{0, 2}`**
-2. {1, 2}
-3. {0, 3}
-4. {1, 3} 
+2. `{1, 2}`
+3. `{0, 3}`
+4. `{1, 3}` 
 
 `contactCoord=1, printerCoord=0`
 
