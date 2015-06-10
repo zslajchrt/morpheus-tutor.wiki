@@ -1,6 +1,6 @@
 ## Rating Morph Model Alternatives
 
-#### Rating vs. Promoting
+#### Promoting vs. Rating
 
 ##### Promoting
 
