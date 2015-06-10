@@ -2,6 +2,7 @@
 
 #### Rating vs. Promoting
 
+`contactCoord=0, printerCoord=0`
 ![Default promotion tree](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/deafultPromotionTree.png)
 
 ![Promotion tree 1](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree1.png)
