@@ -33,6 +33,13 @@ According to the rules described [here](MorphingStrategies) the list of the alte
 
 1. `{0, 2}[0, 0, 0, 0]`
 2. `{1, 2}[0, 0, 0, 0]`
+3. `{0, 3}[0, 0, 0, 0]`
+4. `{1, 3}[0, 0, 0, 0]` 
+
+sdasdasdas
+
+1. `{0, 2}[0, 0, 0, 0]`
+2. `{1, 2}[0, 0, 0, 0]`
 3. `{0, 3}[0, 0, 0, 1]`
 4. `{1, 3}[0, 0, 0, 1]` 
 
