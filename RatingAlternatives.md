@@ -33,3 +33,8 @@ According to the rules described [here](MorphingStrategies) the list of the alte
 2. `{1, 2}:0`
 3. `{0, 3}:1`
 4. `{1, 3}:1` 
+
+sadasdasasdasdasdas
+
+1. **`{0, 3}:1`**
+2. `{1, 3}:1` 
