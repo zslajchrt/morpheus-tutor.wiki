@@ -6,9 +6,15 @@
 
 ![Default promotion tree](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/deafultPromotionTree.png)
 
+`contactCoord=1, printerCoord=0`
+
 ![Promotion tree 1](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree1.png)
  
+`contactCoord=1, printerCoord=1`
+
 ![Promotion tree 2](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree2.png)
+
+`contactCoord=0, printerCoord=1`
 
 ![Promotion tree 3](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree3.png)
 
