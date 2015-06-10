@@ -2,9 +2,13 @@
 
 #### Rating vs. Promoting
 
+##### Promoting
+
 `contactCoord=0, printerCoord=0`
 
 ![Default promotion tree](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/deafultPromotionTree.png)
+
+According to the rules described [here](MorphingStrategies) the list of the alternatives will be sorted this way:
 
 1. **`{0, 2}`**
 2. `{1, 2}`
@@ -23,4 +27,12 @@
 
 ![Promotion tree 3](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree3.png)
 
-According to the rules described [here](MorphingStrategies) the list of the alternatives will be sorted this way:
+##### Rating
+
+1. `{0, 2}:0`
+2. `{1, 2}:0`
+3. `{0, 3}:1`
+4. `{1, 3}:1` 
+
+1. **`{0, 3}:1`**
+2. `{1, 3}:1` 
