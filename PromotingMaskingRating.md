@@ -232,7 +232,7 @@ implicit val onlineContactFrag = single[OnlineContact, Contact](contactData)
 val contactKernel = singleton(contactModel, contactStr)
 ```
 
-In order to see the list of the composition of individual alternatives, we will prepare this helper method.
+In order to see the list of the structure of individual winner alternatives, we will prepare this helper method printing alternatives from the whole combinatorial space (2x2x2).
 
 ```scala
 def printAllAlts(): Unit = {
@@ -246,6 +246,8 @@ def printAllAlts(): Unit = {
 }
 ```
 
+Printing the list of alternatives  yields this output.
+
 ```
 (OfflineContact, ContactRawPrinter, StandardOutputChannel)
 (OnlineContact, ContactRawPrinter, StandardOutputChannel)
@@ -257,12 +259,18 @@ def printAllAlts(): Unit = {
 (OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
 ```
 
+Now we are going to employ the masking strategy, which will suppress all alternative not containing `MemoryOutputChannel`.
+
 ```scala
 var fixMemOut = 1
 val maskStrategy = mask[\?[MemoryOutputChannel]](contactStr, fixMemOut)
 contactKernel.~.remorph(maskStrategy)
 printAllAlts()
 ```
+
+Remember that `\?[MemoryOutputChannel` is equivalent to `Unit or MemoryOutputChannel`. Setting `fixMem` to 0 will select `{Unit}` or `{}` alternative, which maps to all alternatives in the source model and thus all fragments from all source alternatives are masked. If `fixMem` is set to 1 then the `{MemoryOutputChannel}` alternative is selected, which is mapped to four source alternatives containing the {MemoryOutputChannel} fragment. Thus only the fragments from these four alternatives are projected into the fragment mask.
+
+Printing all combinations proves that despite promoting alternatives with `StandardOutputChannel` too, they are overridden by the fragment mask having the `MemoryOutputChannel` bit set.
 
 ```
 (OfflineContact, ContactRawPrinter, MemoryOutputChannel)
@@ -274,6 +282,8 @@ printAllAlts()
 (OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
 (OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
 ```
+
+Next, we will employ the rating strategy, which assigns rating 1 to the alternatives containing `ContactPrettyPrinter`.
 
 ```scala
 var fixPretty = Set((0, 1))
@@ -282,6 +292,10 @@ contactKernel.~.remorph(ratingStrategy)
 printAllAlts()
 ```
 
+The `rate` macro has similar signature as `promote` and `mask`, however the last argument contains a function returning a set of pairs, where each pair consists of the number of the alternative in the sub-model specified in the type arguments, and the rating.
+
+The result of the printing of the whole space will be homogenous now.
+
 ```
 (OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
 (OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
@@ -293,6 +307,7 @@ printAllAlts()
 (OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
 ```
 
+And now we are going to unapply the effect of the new strategies. First, let us unapply the fragment mask by 
 
 ```scala
 fixMemOut = 0
@@ -300,6 +315,8 @@ contactKernel.~.remorph
 printAllAlts()
 ```
 
+Setting the `fixMemOut` to 0 selects all fragments in the fragment mask, thus all fragments are equal.
+
 ```
 (OfflineContact, ContactPrettyPrinter, StandardOutputChannel)
 (OnlineContact, ContactPrettyPrinter, StandardOutputChannel)
@@ -310,6 +327,8 @@ printAllAlts()
 (OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
 (OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
 ```
+
+And finally, we will unapply the rating strategy by rating the alternatives with `ContactPrettyPrinter` by 0.
 
 ```scala
 fixPretty = Set((0, 0))
