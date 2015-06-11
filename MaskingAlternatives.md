@@ -4,7 +4,7 @@
 
 #### Promoting vs. Masking
 
-Before presenting the masking strategy, we have to obtain more information on how the promoting strategy works.
+Before presenting the masking strategy, we need to get more information on how the promoting strategy works.
 
 ##### Promoting
 
