@@ -8,6 +8,8 @@ Before presenting the masking strategy, we need to get more information on how t
 
 ##### Promoting
 
+``(Offline or Online) with (Raw or Pretty)``
+
 ![Default promotion tree](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/deafultPromotionTree.png)
 
 According to the rules described [here](MorphingStrategies) the list of the alternatives will be sorted this way:
