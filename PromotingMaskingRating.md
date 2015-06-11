@@ -140,3 +140,14 @@ where only the last row matches the mask. This single alternative becomes the wi
 1. **`{1, 3}[0, 1, 0, 1]`**
 
 Note: Using an invalid mask is equivalent to that of the empty mask, i.e. no alternative is suppressed.
+
+#### Rating
+
+`{fragments}:Rating`
+
+The four alternatives from our model then look like this:
+
+1. `{0, 2}:0`
+2. `{1, 2}:0`
+3. `{0, 3}:0`
+4. `{1, 3}:0` 
