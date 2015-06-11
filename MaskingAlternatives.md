@@ -29,17 +29,17 @@ Definition: Two fragments are *independent* if they belong to two different disj
 
 The goal of the promoting strategy is to 'promote' one or more independent fragments.  It means to transform the morph model tree in such a way that the promoted fragments are present in the winning alternative, i.e. the first alternative in the list generated from the tree.
 
-`contactCoord=0, printerCoord=0`
+We will use notation `(contactCoord, printerCoord)` to denote the fragments to be promoted. Then `(0, 0)` is the default promotion leading to choosing the `{Offline, Raw}` alternative.
 
-`contactCoord=1, printerCoord=0`
+In order to promote fragments `(1, 0)`, the promoting strategy must transform the tree as follows.
 
 ![Promotion tree 1](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree1.png)
  
-`contactCoord=1, printerCoord=1`
+`(contactCoord=1, printerCoord=1)`
 
 ![Promotion tree 2](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree2.png)
 
-`contactCoord=0, printerCoord=1`
+`(contactCoord=0, printerCoord=1)`
 
 ![Promotion tree 3](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree3.png)
 
