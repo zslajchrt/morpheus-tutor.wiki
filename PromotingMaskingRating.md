@@ -202,11 +202,17 @@ And finally we will unmask fragment 3 and mask fragment 2.
 
 ### A Use Case
 
+The following use-case shows how the three strategies can be composed in a real code.
+
+Let us first create a morph kernel in two steps. First we have to create the model.
+
 ```scala
 val contactModel = parse[(OfflineContact or OnlineContact) with
    (ContactRawPrinter or ContactPrettyPrinter) with
    (StandardOutputChannel or MemoryOutputChannel)](true)
 ```
+
+Then we construct a stack of three promoting strategies, each controlling one dimension. We do not employ the other two strategies yet. Notice the `LastRatingStrategy` strategy used as the root (bottom) strategy. It is actually a strategy returning the alternatives (i.e. the list of alternatives, the tree, the fragment mask and the ratings) of the morph, on which method `remorph` is being called. When calling `remorph` repeatedly, it always uses the output alternatives from the last invocation as the input alternatives in the next invocation.
 
 ```scala
 var printerCoord: Int = 0
