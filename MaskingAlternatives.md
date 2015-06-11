@@ -14,9 +14,11 @@ Let us consider the following simple morph model
 (Offline or Online) with (Raw or Pretty)
 ```
 
-The model can be depicted as a tree shown on the following figure.
+This model can be depicted as a tree shown on the following figure.
 
 ![Default promotion tree](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/deafultPromotionTree.png)
+
+The model has two dimensions that correspond to the two disjunctors (``or``) in the model.
 
 According to the rules described [here](MorphingStrategies) the list of the alternatives will be sorted this way:
 
