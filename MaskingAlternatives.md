@@ -8,7 +8,11 @@ Before presenting the masking strategy, we need to get more information on how t
 
 ##### Promoting
 
-Let us consider the following simple morph model ``(Offline or Online) with (Raw or Pretty)``.
+Let us consider the following simple morph model 
+
+```
+(Offline or Online) with (Raw or Pretty)
+```
 
 ![Default promotion tree](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/deafultPromotionTree.png)
 
