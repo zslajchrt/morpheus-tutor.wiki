@@ -68,37 +68,43 @@ with these alternatives:
 
 Masking allows us to suppress alternatives, which do not match the so-called *fragment mask*. The fragment mask specifies which fragments must be present in the winning alternative. It effectively reduces the set of the alternatives.
 
-In order to make the explanation easier, let us introduce the following notation, which represents an alternative along with a bit vector indicating contained fragments. 
+In order to make the explanation easier, let us introduce the following notation, which represents an alternative along with a bit vector indicating fragments contained in the alternative. 
 
 `{fragments}[OfflineBit, OnlineBit, RawBit, PrettyBit]`
+
+The four alternatives from our model then look like this:
 
 1. `{0, 2}[1, 0, 1, 0]`
 2. `{1, 2}[0, 1, 1, 0]`
 3. `{0, 3}[1, 0, 0, 1]`
 4. `{1, 3}[0, 1, 0, 1]` 
 
+For a better manipulation with the fragment bits, let us construct the following matrix from corresponding to the previous list of alternatives.
+
 ```
-
-
     |1 0 1 0|
     |0 1 1 0|
-A = |1 0 0 1|
+F = |1 0 0 1|
     |0 1 0 1|
 ```
+
+Now, the fragment mask for our model is a vector of four bits. A bit set to 1 indicates that the corresponding fragment must be present.
 
 ```
 mask = (0 0 0 0)
 ```
 
+We can use this mask to reduce the original list of alternatives `A`. The sublist `S ⊂ A` consists of all alternatives whose bit set `a` masked with the fragment mask (bitwise AND) gives the fragment mask. It can be formulated more precisely by the following formula.
+
 ```
-∀ a ∈ A; a & mask = mask
+∀ a ∈ S; a & mask = mask
 ```
 
 
 ```
            |0 0 0 0|
            |0 0 0 0|
-A & mask = |0 0 0 0| 
+F & mask = |0 0 0 0| 
            |0 0 0 0|
 ```
 
@@ -111,7 +117,7 @@ mask = (0 0 0 1)
 ```
            |0 0 0 0|
            |0 0 0 0|
-A & mask = |0 0 0 1| 
+F & mask = |0 0 0 1| 
            |0 0 0 1|
 ```
 
@@ -130,7 +136,7 @@ mask = (0 1 0 1)
 ```
            |0 0 0 0|
            |0 1 0 0|
-A & mask = |0 0 0 1| 
+F & mask = |0 0 0 1| 
            |0 1 0 1|
 ```
 
