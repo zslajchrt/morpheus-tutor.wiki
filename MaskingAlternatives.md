@@ -25,8 +25,9 @@ The model has two dimensions that correspond to the two disjunctors (``or``) in 
 3. `{0, 3}`
 4. `{1, 3}` 
 
-`contactCoord=0, printerCoord=0`
+The goal of the promoting strategy is to 'promote' one or more *independent* fragments. It means to transform the morph model tree in such a way that the promoted fragments are present in the winning alternative, i.e. the first alternative in the list generated from the tree.
 
+`contactCoord=0, printerCoord=0`
 
 `contactCoord=1, printerCoord=0`
 
