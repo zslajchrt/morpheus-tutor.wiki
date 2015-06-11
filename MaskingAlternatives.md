@@ -1,6 +1,10 @@
 ## Masking Morph Model Alternatives
 
+*Masking* is another morphing strategy used to reduce a morph model's set of alternatives, from which the winner alternative is chosen.
+
 #### Promoting vs. Masking
+
+Before presenting the masking strategy, we have to obtain more information on how the promoting strategy works.
 
 ##### Promoting
 
