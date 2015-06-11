@@ -1,6 +1,9 @@
 ## Promoting, Masking and Rating Alternatives
 
-*Masking* is another morphing strategy used to reduce a morph model's list of alternatives, from which the winner alternative is chosen.
+So far we have been dealing with the promoting morphing strategy. Morpheus however offers other strategies, which employ other approach to choosing the winner alternative. We are going to learn two new strategies:
+
+* *Masking* is another morphing strategy used to reduce a morph model's list of alternatives, from which the winner alternative is chosen.
+* *Rating*
 
 #### Promoting vs. Masking
 
