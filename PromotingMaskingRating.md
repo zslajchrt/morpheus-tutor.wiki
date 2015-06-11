@@ -145,9 +145,16 @@ Note: Using an invalid mask is equivalent to that of the empty mask, i.e. no alt
 
 `{fragments}:Rating`
 
-The four alternatives from our model then look like this:
+By default the alternatives have no rating, i.e. their rating is 0. The four alternatives from our model then look like this:
 
 1. `{0, 2}:0`
 2. `{1, 2}:0`
 3. `{0, 3}:0`
-4. `{1, 3}:0` 
+4. `{1, 3}:0`
+
+We can explicitly assign new rating to a selected sub-set of the original alternatives. Let's say we will rate alternatives 1 and 4 by 1. Then the sub-list will look like this
+
+1. **`{0, 2}:1`**
+2. `{1, 3}:1`
+
+and the winner will be the first alternative in the sub-list.
