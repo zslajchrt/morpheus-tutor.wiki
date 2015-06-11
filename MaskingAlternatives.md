@@ -85,7 +85,7 @@ Now, the fragment mask for our model is a vector of four bits. A bit `fN` set to
 mask = (f0 f1 f2 f3)
 ```
 
-We can use this mask to reduce the original list of alternatives `A`. The sublist `S ⊂ A` consists of all alternatives whose bit set `a` masked with the fragment mask (bitwise AND) gives the fragment mask. It can be formulated more precisely by the following formula.
+We can use this mask to reduce the original list of alternatives `A`. The sublist `S ⊂ A` consists of all alternatives whose bit vector `a` masked with the fragment mask (bitwise AND) gives the fragment mask. It can be formulated more precisely by the following formula.
 
 ```
 ∀ a ∈ S; a & mask = mask
