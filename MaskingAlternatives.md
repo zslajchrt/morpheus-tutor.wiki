@@ -34,7 +34,14 @@ We will use notation `(contactCoord, printerCoord)` to denote the fragments to b
 In order to promote fragments `(1, 0)`, the promoting strategy must transform the tree as follows.
 
 ![Promotion tree 1](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree1.png)
+
+The new tree yields this list of alternatives.
  
+1. **`{1, 2}`**
+2. `{0, 2}`
+3. `{1, 3}`
+4. `{0, 3}` 
+
 `(contactCoord=1, printerCoord=1)`
 
 ![Promotion tree 2](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree2.png)
