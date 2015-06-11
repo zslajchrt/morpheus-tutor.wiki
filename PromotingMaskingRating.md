@@ -123,8 +123,8 @@ F & mask = |0 0 0 1|
 
 Here, only the last two rows match the mask. The first alternative in the sublist, which preserves the order of the original list, is the winner.
 
-1. **`{0, 3}[1, 0, 0, 1]`**
-2. `{1, 3}[0, 1, 0, 1]` 
+3. **`{0, 3}[1, 0, 0, 1]`**
+4. `{1, 3}[0, 1, 0, 1]` 
 
 If we add an additional fragment to the mask, let us say `Online`, the mask will be `(0 1 0 1)`. Then the masked matrix `F`will be
 
@@ -157,10 +157,24 @@ By default the alternatives have no rating, i.e. their rating is 0. The four alt
 We can explicitly assign new rating to a selected sub-set of the original alternatives. Let's say we will rate alternatives 1 and 4 by 1. Then the sub-list will look like this
 
 1. **`{0, 2}:1`**
-2. `{1, 3}:1`
+4. `{1, 3}:1`
 
 since only this two alternatives have the highest rating. The winner is the first alternative in this sub-list.
 
 #### Using all strategies
+
+Promoting fragment 1.
+
+1. **`{1, 2}`**
+2. `{0, 2}`
+3. `{1, 3}`
+4. `{0, 3}` 
+
+Masking fragment 3.
+
+3. `{1, 3}`
+4. `{0, 3}` 
+
+
 
 ### A Use Case
