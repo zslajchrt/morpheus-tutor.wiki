@@ -2,14 +2,14 @@
 
 So far we have been dealing with the promoting morphing strategy. Morpheus however offers other strategies, which employ other approach to choosing the winner alternative. We are going to learn two new strategies:
 
-* *Masking* is another morphing strategy used to reduce a morph model's list of alternatives, from which the winner alternative is chosen.
-* *Rating*
+* *Masking* strategy is used to reduce a morph model's list of alternatives by means of the so-called *fragment mask*
+* *Rating* strategy assigns a *rating* to one or more alternatives. Only those alternatives with the highest rating are used to select the winner alternative.
 
-#### Promoting vs. Masking
-
-Before presenting the masking strategy, we need to get more information on how the promoting strategy works.
+The rating strategy has the highest authority, then the masking one, while the least important is the promoting one.
 
 ##### Promoting
+
+Before presenting the masking and rating strategy, we need to get more information on how the promoting strategy works.
 
 Let us consider the following simple morph model 
 
