@@ -161,4 +161,6 @@ We can explicitly assign new rating to a selected sub-set of the original altern
 
 since only this two alternatives have the highest rating. The winner is the first alternative in this sub-list.
 
+#### Using all strategies
+
 ### A Use Case
