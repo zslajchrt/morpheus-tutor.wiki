@@ -234,6 +234,7 @@ def printAllAlts(): Unit = {
       println(contactKernel.~.myAlternative)
    }
 }
+```
 
 ```scala
 var fixMemOut = 1
