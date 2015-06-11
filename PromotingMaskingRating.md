@@ -143,6 +143,8 @@ Note: Using an invalid mask is equivalent to that of the empty mask, i.e. no alt
 
 #### Rating
 
+The rating strategy allows us to rate individual alternatives. Then the winner alternative is selected only from those alternatives having the highest rating. For a better understanding let us use the following notation, which depicts the rating of an alternative.
+
 `{fragments}:Rating`
 
 By default the alternatives have no rating, i.e. their rating is 0. The four alternatives from our model then look like this:
@@ -158,3 +160,5 @@ We can explicitly assign new rating to a selected sub-set of the original altern
 2. `{1, 3}:1`
 
 since only this two alternatives have the highest rating. The winner is the first alternative in this sub-list.
+
+### A Use Case
