@@ -165,28 +165,28 @@ since only this two alternatives have the highest rating. The winner is the firs
 
 All strategies can be composed in any order. In the following example we will see the effect of all strategies on the choosing of the winner alternative. We will use the following text decorations to depict **the winner alternative**, <u>a mask-matching alternative</u> and ~~a suppressed alternative with a low rating~~.
 
-Promoting fragment 1.
+Let us first promote the fragment 1.
 
 1. **`{1, 2}:0`**
 2. `{0, 2}:0`
 3. `{1, 3}:0`
 4. `{0, 3}:0` 
 
-Masking fragment 3.
+Then we will mask fragment 3.
 
 1. `{1, 2}:0`
 2. `{0, 2}:0`
 3. <u>**`{1, 3}:0`**</u>
 4. <u>`{0, 3}:0`</u> 
 
-Rating alternatives {1, 2} and {0, 3}.
+And next we will rate alternatives {1, 2} and {0, 3} by 1.
 
 1. `{1, 2}:1`
 2. ~~`{0, 2}:0`~~
 3. <u>~~`{1, 3}:0`~~</u>
 4. <u>**`{0, 3}:1`**</u> 
 
-Masking fragment 2.
+And finally we will unmask fragment 3 and mask fragment 2.
 
 1. <u>**`{1, 2}:1`**</u>
 2. <u>~~`{0, 2}:0`~~<u>
