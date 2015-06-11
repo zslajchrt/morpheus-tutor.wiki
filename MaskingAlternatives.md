@@ -42,13 +42,27 @@ The new tree yields this list of alternatives.
 3. `{1, 3}`
 4. `{0, 3}` 
 
-`(contactCoord=1, printerCoord=1)`
+We can continue by promoting `(1, 1)`. The corresponding tree will then be this.
 
 ![Promotion tree 2](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree2.png)
 
-`(contactCoord=0, printerCoord=1)`
+And the corresponding list of alternative is:
+
+1. **`{1, 3}`**
+2. `{0, 3}`
+3. `{1, 2}`
+4. `{0, 2}` 
+
+And finally the remaining combination is `(0, 1)`, which gives this tree:
 
 ![Promotion tree 3](https://raw.githubusercontent.com/zslajchrt/morpheus/master/src/main/doc/pict/promotionTree3.png)
+
+with these alternatives:
+
+1. **`{0, 3}`**
+2. `{1, 3}`
+3. `{0, 2}`
+4. `{1, 2}` 
 
 ##### Masking
 
