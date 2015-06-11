@@ -215,12 +215,12 @@ val contactModel = parse[(OfflineContact or OnlineContact) with
 Then we construct a stack of three promoting strategies, each controlling one dimension. We do not employ the other two strategies yet. Notice the `LastRatingStrategy` strategy used as the root (bottom) strategy. It is actually a strategy returning the alternatives (i.e. the list of alternatives, the tree, the fragment mask and the ratings) of the morph, on which method `remorph` is being called. When calling `remorph` repeatedly, it always uses the output alternatives from the last invocation as the input alternatives in the next invocation.
 
 ```scala
-var printerCoord: Int = 0
-val printerStr = promote[ContactRawPrinter or ContactPrettyPrinter](new LastRatingStrategy[contactModel.Model](), printerCoord)
 var channelCoord: Int = 0
-val channelStr = promote[StandardOutputChannel or MemoryOutputChannel](printerStr, channelCoord)
+val channelStr = promote[StandardOutputChannel or MemoryOutputChannel](new LastRatingStrategy[contactModel.Model](), channelCoord)
+var printerCoord: Int = 0
+val printerStr = promote[ContactRawPrinter or ContactPrettyPrinter](channelStr, printerCoord)
 var statusCoord: Int = 0
-val contactStr = promote[OfflineContact or OnlineContact](channelStr, statusCoord)
+val contactStr = promote[OfflineContact or OnlineContact](printerStr, statusCoord)
 ```
 
 Now we can instantiate the kernel.
@@ -237,8 +237,8 @@ In order to see the list of the composition of individual alternatives, we will 
 ```scala
 def printAllAlts(): Unit = {
    for (i <- 0 to 1; j <- 0 to 1; k <- 0 to 1) {
-      printerCoord = i
-      channelCoord = j
+      channelCoord = i
+      printerCoord = j
       statusCoord = k
       contactKernel.~.remorph
       println(contactKernel.~.myAlternative)
@@ -249,10 +249,10 @@ def printAllAlts(): Unit = {
 ```
 (OfflineContact, ContactRawPrinter, StandardOutputChannel)
 (OnlineContact, ContactRawPrinter, StandardOutputChannel)
-(OfflineContact, ContactRawPrinter, MemoryOutputChannel)
-(OnlineContact, ContactRawPrinter, MemoryOutputChannel)
 (OfflineContact, ContactPrettyPrinter, StandardOutputChannel)
 (OnlineContact, ContactPrettyPrinter, StandardOutputChannel)
+(OfflineContact, ContactRawPrinter, MemoryOutputChannel)
+(OnlineContact, ContactRawPrinter, MemoryOutputChannel)
 (OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
 (OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
 ```
@@ -264,6 +264,17 @@ contactKernel.~.remorph(maskStrategy)
 printAllAlts()
 ```
 
+```
+(OfflineContact, ContactRawPrinter, MemoryOutputChannel)
+(OnlineContact, ContactRawPrinter, MemoryOutputChannel)
+(OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OfflineContact, ContactRawPrinter, MemoryOutputChannel)
+(OnlineContact, ContactRawPrinter, MemoryOutputChannel)
+(OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
+```
+
 ```scala
 var fixPretty = Set((0, 1))
 val ratingStrategy = rate[ContactPrettyPrinter](contactKernel.~.strategy, fixPretty)
@@ -271,14 +282,48 @@ contactKernel.~.remorph(ratingStrategy)
 printAllAlts()
 ```
 
+```
+(OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
+```
+
+
 ```scala
 fixMemOut = 0
 contactKernel.~.remorph
 printAllAlts()
 ```
 
+```
+(OfflineContact, ContactPrettyPrinter, StandardOutputChannel)
+(OnlineContact, ContactPrettyPrinter, StandardOutputChannel)
+(OfflineContact, ContactPrettyPrinter, StandardOutputChannel)
+(OnlineContact, ContactPrettyPrinter, StandardOutputChannel)
+(OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
+```
+
 ```scala
 fixPretty = Set((0, 0))
 contactKernel.~.remorph
 printAllAlts()
+```
+
+```
+(OfflineContact, ContactRawPrinter, StandardOutputChannel)
+(OnlineContact, ContactRawPrinter, StandardOutputChannel)
+(OfflineContact, ContactPrettyPrinter, StandardOutputChannel)
+(OnlineContact, ContactPrettyPrinter, StandardOutputChannel)
+(OfflineContact, ContactRawPrinter, MemoryOutputChannel)
+(OnlineContact, ContactRawPrinter, MemoryOutputChannel)
+(OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
 ```
