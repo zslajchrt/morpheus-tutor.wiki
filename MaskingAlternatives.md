@@ -66,6 +66,8 @@ with these alternatives:
 
 ##### Masking
 
+Masking allows us to suppress alternatives, which do not match the so-called *fragment mask*. The fragment mask specifies 
+
 `{fragments}[OfflineBit, OnlineBit, RawBit, PrettyBit]`
 
 1. `{0, 2}[1, 0, 1, 0]`
@@ -129,3 +131,5 @@ A & mask = |0 0 0 1|
 ```
 
 1. **`{1, 3}[0, 1, 0, 1]`**
+
+Note: Using an invalid mask is equivalent to that of the empty mask, i.e. no alternative is suppressed.
