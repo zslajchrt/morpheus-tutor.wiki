@@ -161,9 +161,9 @@ We can explicitly assign new rating to a selected sub-set of the original altern
 
 since only this two alternatives have the highest rating. The winner is the first alternative in this sub-list.
 
-#### Using all strategies
+#### Composing strategies
 
-<u>a mask-matching alternative</u>, ~~a suppressed alternative with a low rating~~, **the winner alternative**
+All strategies can be composed in any order. In the following example we will see the effect of all strategies on the choosing of the winner alternative. We will use the following text decorations to depict **the winner alternative**, <u>a mask-matching alternative</u> and ~~a suppressed alternative with a low rating~~.
 
 Promoting fragment 1.
 
