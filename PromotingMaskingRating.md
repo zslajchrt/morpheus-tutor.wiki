@@ -112,7 +112,7 @@ F & mask = |0 0 0 0|
            |0 0 0 0|
 ```
 
-If we wish to constrain the list of alternatives only to those containing the `Pretty` fragment, the mask will be `(0 0 0 1)`. Masking matrix `F` then will yield the zero matrix.
+If we wish to constrain the list of alternatives only to those containing the `Pretty` fragment, the mask will be `(0 0 0 1)`. Masking matrix `F` then will yield the following matrix.
 
 ```
            |0 0 0 0|
