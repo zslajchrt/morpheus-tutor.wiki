@@ -27,7 +27,7 @@ The model has two dimensions that correspond to the two disjunctors (``or``) in 
 
 Definition: Two fragments are *independent* if they belong to two different disjunctors (i.e. dimensions). 
 
-The goal of the promoting strategy is to 'promote' one or more independent fragments.  It means to transform the morph model tree in such a way that the promoted fragments are present in the winning alternative, i.e. the first alternative in the list generated from the tree.
+The goal of the promoting strategy is to 'promote' one or more independent fragments.  It means to transform the morph model tree in such a way that the promoted fragments are present in the first alternative in the list generated from the tree, i.e. the default winning alternative.
 
 We will use notation `(contactCoord, printerCoord)` to denote the fragments to be promoted. Then `(0, 0)` is the default promotion leading to choosing the `{Offline, Raw}` alternative.
 
