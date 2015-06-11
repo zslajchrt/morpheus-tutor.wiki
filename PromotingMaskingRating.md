@@ -157,4 +157,4 @@ We can explicitly assign new rating to a selected sub-set of the original altern
 1. **`{0, 2}:1`**
 2. `{1, 3}:1`
 
-and the winner will be the first alternative in the sub-list.
+since only this two alternative have the highest rating. The winner is the first alternative in this sub-list.
