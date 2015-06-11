@@ -66,7 +66,9 @@ with these alternatives:
 
 ##### Masking
 
-Masking allows us to suppress alternatives, which do not match the so-called *fragment mask*. The fragment mask specifies 
+Masking allows us to suppress alternatives, which do not match the so-called *fragment mask*. The fragment mask specifies which fragments must be present in the winning alternative. It effectively reduces the set of the alternatives.
+
+In order to make the explanation easier, let us introduce the following notation, which represents an alternative along with a bit vector indicating contained fragments. 
 
 `{fragments}[OfflineBit, OnlineBit, RawBit, PrettyBit]`
 
@@ -76,6 +78,8 @@ Masking allows us to suppress alternatives, which do not match the so-called *fr
 4. `{1, 3}[0, 1, 0, 1]` 
 
 ```
+
+
     |1 0 1 0|
     |0 1 1 0|
 A = |1 0 0 1|
