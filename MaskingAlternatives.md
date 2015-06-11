@@ -85,7 +85,7 @@ mask = (0 0 0 0)
 ```
 
 ```
-a ∈ A; a & mask == mask
+∀ a∈A; a & mask = mask
 ```
 
 
