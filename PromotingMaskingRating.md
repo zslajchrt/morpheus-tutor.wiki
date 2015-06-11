@@ -223,12 +223,16 @@ var statusCoord: Int = 0
 val contactStr = promote[OfflineContact or OnlineContact](channelStr, statusCoord)
 ```
 
+Now we can instantiate the kernel.
+
 ```scala   
 val contactData = ContactData("Pepa", "Novák", male = true, email="pepa@depo.cz", Locale.CANADA)
 implicit val offlineContactFrag = single[OfflineContact, Contact](contactData)
 implicit val onlineContactFrag = single[OnlineContact, Contact](contactData)
 val contactKernel = singleton(contactModel, contactStr)
 ```
+
+In order to see the list of the composition of individual alternatives, we will prepare this helper method.
 
 ```scala
 def printAllAlts(): Unit = {
@@ -240,6 +244,17 @@ def printAllAlts(): Unit = {
       println(contactKernel.~.myAlternative)
    }
 }
+```
+
+```
+(OfflineContact, ContactRawPrinter, StandardOutputChannel)
+(OnlineContact, ContactRawPrinter, StandardOutputChannel)
+(OfflineContact, ContactRawPrinter, MemoryOutputChannel)
+(OnlineContact, ContactRawPrinter, MemoryOutputChannel)
+(OfflineContact, ContactPrettyPrinter, StandardOutputChannel)
+(OnlineContact, ContactPrettyPrinter, StandardOutputChannel)
+(OfflineContact, ContactPrettyPrinter, MemoryOutputChannel)
+(OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
 ```
 
 ```scala
