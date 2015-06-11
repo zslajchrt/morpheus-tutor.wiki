@@ -163,6 +163,8 @@ since only this two alternatives have the highest rating. The winner is the firs
 
 #### Using all strategies
 
+<u>mask matching alternative</u>, ~~a suppressed alternative with a low rating~~, **the winner alternative**
+
 Promoting fragment 1.
 
 1. **`{1, 2}:0`**
