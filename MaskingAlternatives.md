@@ -91,7 +91,7 @@ We can use this mask to reduce the original list of alternatives `A`. The sublis
 ∀ a ∈ S; a & mask = mask
 ```
 
-For a better manipulation with the fragment bits, let us construct the following matrix from corresponding to the previous list of alternatives.
+For a better manipulation with the fragment bits, let us construct the following matrix corresponding to the previous list of alternatives.
 
 ```
     |1 0 1 0|
