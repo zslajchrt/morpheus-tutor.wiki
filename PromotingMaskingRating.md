@@ -165,7 +165,7 @@ since only this two alternatives have the highest rating. The winner is the firs
 
 Promoting fragment 1.
 
-1. `{1, 2}:0`
+1. **`{1, 2}:0`**
 2. `{0, 2}:0`
 3. `{1, 3}:0`
 4. `{0, 3}:0` 
@@ -174,7 +174,7 @@ Masking fragment 3.
 
 1. `{1, 2}:0`
 2. `{0, 2}:0`
-3. <u>`{1, 3}:0`</u>
+3. <u>**`{1, 3}:0`**</u>
 4. <u>`{0, 3}:0`</u> 
 
 Rating alternatives {1, 2} and {0, 3}.
@@ -182,7 +182,13 @@ Rating alternatives {1, 2} and {0, 3}.
 1. `{1, 2}:1`
 2. ~~`{0, 2}:0`~~
 3. <u>~~`{1, 3}:0`~~</u>
-4. <u>`{0, 3}:1`</u> 
+4. <u>**`{0, 3}:1`**</u> 
 
+Masking fragment 2.
+
+1. <u>`{1, 2}:1`</u>
+2. <u>~~`{0, 2}:0`~~<u>
+3. ~~`{1, 3}:0`~~
+4. **`{0, 3}:1`**
 
 ### A Use Case
