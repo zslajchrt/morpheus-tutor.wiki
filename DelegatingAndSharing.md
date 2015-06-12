@@ -1,4 +1,4 @@
-## Delegating and Sharing
+## 9. Delegating and Sharing
 
 In this lesson we will be dealing with the delegating and sharing capabilities of Morpheus. We will see how these features can used to
 * Initialize a fragment before the construction of a morph kernel
