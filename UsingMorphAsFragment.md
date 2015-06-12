@@ -1,4 +1,4 @@
-## Using Morph as Fragment
+## 12. Using Morph as Fragment
 
 The objective of this lesson is to demonstrate how a morph instance can be used as a fragment in another morph. So far we have been making individual morphs not interacting with one another. However, it is often desirable that one morph, which encapsulates some complex dynamic structure, be used as a fragment in another, possibly also complex, morph. In this way we can reduce the complexity of a highly dynamic system, instead of having a super-complex monolith.
 
