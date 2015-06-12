@@ -1,4 +1,4 @@
-## Reusing Fragment Instance
+## 4. Reusing Fragment Instance
 
 In this lesson we will learn how we can reuse a fragment instance in another morph kernel.
 
