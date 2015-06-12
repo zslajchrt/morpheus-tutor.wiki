@@ -1,4 +1,4 @@
-## Kernel References Use Cases
+## 14. Kernel References Use Cases
 
 This lesson presents a couple of kernel references use cases along with some new stuff.
 
