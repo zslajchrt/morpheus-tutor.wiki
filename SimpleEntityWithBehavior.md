@@ -1,4 +1,4 @@
-## Adding Some Behavior
+## 2. Adding Some Behavior
 
 In this second part of the tutorial we will add some simple behavior to the `Contact` entity. We will not be doing any intervention in that entity, instead we will create a new, purely behavioral fragment, which will add the desired behavior to `Contact`.
 
