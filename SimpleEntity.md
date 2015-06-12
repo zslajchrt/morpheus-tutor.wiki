@@ -1,4 +1,4 @@
-## Modelling Simple Entity
+## 1. Modelling Simple Entity
 
 Before starting to play with the basics of Morpheus, we have to install the Morpheus Scala compiler plugin. The instructions can be found [here](https://github.com/zslajchrt/morpheus/wiki/IDE_Setup). This plugin generates so called fragment classes for all fragments found in the project.
 
