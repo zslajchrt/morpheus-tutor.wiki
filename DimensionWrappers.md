@@ -1,4 +1,4 @@
-## Dimension Wrappers
+## 10. Dimension Wrappers
 
 The subject of this and the following lesson is dedicated to using fragments as [stackable modifications](http://www.artima.com/scalazine/articles/stackable_trait_pattern.html). These stackable modifications are usually used for the same tasks as aspect-oriented programming is targeting, i.e. logging, profiling, parameter validation, security etc. For such tasks AOP coins term *cross-cutting* concerns.
 
