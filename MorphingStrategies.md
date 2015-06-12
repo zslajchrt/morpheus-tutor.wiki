@@ -1,4 +1,4 @@
-## Morphing Strategies
+## 7. Morphing Strategies
 
 This lesson deals with *morphing strategies*. A morphing strategy is a key concept in Morpheus, which determines the composition of morphs. In the following paragraphs we will see how to create and use morphing strategies to control a morph's shape.
 
