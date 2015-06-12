@@ -1,4 +1,4 @@
-## Multiple Dimensions
+## 6. Multiple Dimensions
 
 #### Motivation
 
