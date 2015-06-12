@@ -1,4 +1,4 @@
-## Kernel References
+## 13. Kernel References
 
 Kernel references are the key instrument in Morpheus used both internally, to implement a number of macros, and also 'externally' in applications.
 
