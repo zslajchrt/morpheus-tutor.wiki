@@ -1,4 +1,4 @@
-## Promoting, Masking and Rating Alternatives
+## 15. Promoting, Masking and Rating Alternatives
 
 So far we have been dealing with the promoting morphing strategy. Morpheus however offers other strategies, which employ other approaches to choosing the winner alternative. We are going to learn two new strategies in this lesson:
 
