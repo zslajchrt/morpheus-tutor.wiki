@@ -1,4 +1,4 @@
-## Using Morphs In Java
+## 5. Using Morphs In Java
 
 The ability to interoperate with Java (or other JVM languages) is a key requirement for Morpheus. In the following example we will see that this is pretty seamless.
 
