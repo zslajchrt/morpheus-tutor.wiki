@@ -1,4 +1,4 @@
-==Morpheus Tutorial==
+##Morpheus Tutorial##
 
 1. [Modelling simple entity](SimpleEntity)
 2. [Adding some behavior](SimpleEntityWithBehavior)
