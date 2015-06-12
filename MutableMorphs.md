@@ -1,4 +1,4 @@
-## Mutable Morphs
+## 8. Mutable Morphs
 
 So far we have been working with so-called *immutable morphs*. The name expresses the fact that a morph does not change its internal state when a `remorph` method is being called on it and the result is a freshly created instance of another morph. It allows us to write our code in a "clean" functional way. This type of morph is useful in situations when there is no need to store the morph out of the scope of the current call stack (like a request handling) or when a developer wishes to keep various versions of morphs in a storage like an HTTP session.
 
