@@ -163,7 +163,7 @@ since only these two alternatives have the highest rating. The winner is the fir
 
 #### Composing strategies
 
-All strategies can be composed in any order. In the following example we will see the effect of all strategies on the choosing of the winning alternative. We will use the following text decorations to depict **the winner**, <u>a mask-matching alternative</u> and ~~a suppressed alternative with a low rating~~.
+All strategies can be composed in any order. In the following example we will see the effect of all strategies on the choosing of the winning alternative. We will use the following text decorations to depict **the winner**, underlining <u>a mask-matching alternative</u> and striking-out ~~a suppressed alternative with a low rating~~.
 
 The default list of alternatives is this:
 
