@@ -71,7 +71,7 @@ with these alternatives:
 
 Masking allows us to suppress alternatives, which do not match the so-called *fragment mask*. The fragment mask specifies which fragments must be present in the winning alternative. It effectively reduces the set of the alternatives.
 
-In order to make the explanation easier, let us introduce the following notation, which represents an alternative along with a bit vector indicating fragments contained in the alternative. 
+In order to make the explanation clearer, let us introduce the following notation, which represents an alternative along with a bit vector indicating fragments contained in the alternative. 
 
 `{fragments}[OfflineBit, OnlineBit, RawBit, PrettyBit]`
 
@@ -88,7 +88,7 @@ Now, the fragment mask for our model is a vector of four bits. A bit `fN` set to
 mask = (f0 f1 f2 f3)
 ```
 
-We can use this mask to reduce the original list of alternatives `A`. The sublist `S ⊂ A` consists of all alternatives whose bit vector `a` masked with the fragment mask (bitwise AND) gives the fragment mask. It can be formulated more precisely by the following formula.
+We can use this mask to reduce the original list of alternatives `A`. The sublist `S ⊂ A` consists of all alternatives whose bit vector `a` masked with the fragment mask (bitwise AND) gives the fragment mask itself. It can be formulated more precisely by the following formula.
 
 ```
 ∀ a ∈ S; a & mask = mask
@@ -103,7 +103,7 @@ F = |1 0 0 1|
     |0 1 0 1|
 ```
 
-When no fragment is explicitly specified, the mask is `(0 0 0 0)`. Masking matrix `F` gives the zero matrix, where all raws matches the mask. Thus there is no reduction of the original list of alternatives.
+When no fragment is explicitly specified, the mask is `(0 0 0 0)`. Masking matrix `F` gives the zero matrix, where all raws match the mask. Thus there is no reduction of the original list of alternatives.
 
 ```
            |0 0 0 0|
@@ -126,7 +126,7 @@ Here, only the last two rows match the mask. The first alternative in the sublis
 3. **`{0, 3}[1, 0, 0, 1]`**
 4. `{1, 3}[0, 1, 0, 1]` 
 
-If we add an additional fragment to the mask, let us say `Online`, the mask will be `(0 1 0 1)`. Then the masked matrix `F`will be
+If we add an additional fragment to the mask, let us say `Online`, the mask will be `(0 1 0 1)`. Then the masked matrix `F` will be
 
 ```
            |0 0 0 0|
@@ -154,16 +154,16 @@ By default the alternatives have no rating, i.e. their rating is 0. The four alt
 3. `{0, 3}:0`
 4. `{1, 3}:0`
 
-We can explicitly assign new rating to a selected sub-set of the original alternatives. Let's say we will rate alternatives 1 and 4 by 1. Then the sub-list will look like this
+We can explicitly assign new ratings to a selected sub-set of the original alternatives. Let's say we will rate alternatives 1 and 4 with rating 1. Then the sub-list will look like this
 
 1. **`{0, 2}:1`**
 4. `{1, 3}:1`
 
-since only this two alternatives have the highest rating. The winner is the first alternative in this sub-list.
+since only these two alternatives have the highest rating. The winner is the first alternative in this sub-list.
 
 #### Composing strategies
 
-All strategies can be composed in any order. In the following example we will see the effect of all strategies on the choosing of the winner alternative. We will use the following text decorations to depict **the winner alternative**, <u>a mask-matching alternative</u> and ~~a suppressed alternative with a low rating~~.
+All strategies can be composed in any order. In the following example we will see the effect of all strategies on the choosing of the winning alternative. We will use the following text decorations to depict **the winner**, <u>a mask-matching alternative</u> and ~~a suppressed alternative with a low rating~~.
 
 The default list of alternatives is this:
 
