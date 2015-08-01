@@ -69,7 +69,7 @@ with these alternatives:
 
 ##### Masking
 
-Masking allows us to suppress alternatives, which do not match the so-called *fragment mask*. The fragment mask specifies which fragments must be present in the winning alternative. It effectively reduces the set of the alternatives.
+Masking allows us to suppress alternatives, which do not match the so-called *fragment mask*. The fragment mask specifies which fragments may be present in the winning alternative. By turning some fragments off we can effectively reduce the set of the alternatives. By default, all fragments are turned on.
 
 In order to make the explanation clearer, let us introduce the following notation, which represents an alternative along with a bit vector indicating fragments contained in the alternative. 
 
@@ -82,16 +82,16 @@ The four alternatives from our model then look like this:
 3. `{0, 3}[1, 0, 0, 1]`
 4. `{1, 3}[0, 1, 0, 1]` 
 
-Now, the fragment mask for our model is a vector of four bits. A bit `fN` set to 1 indicates that the corresponding fragment must be present.
+Now, the fragment mask for our model is a vector of four bits. A bit `fN` set to 1 indicates that the corresponding fragment may be present in the winning alternative.
 
 ```
 mask = (f0 f1 f2 f3)
 ```
 
-We can use this mask to reduce the original list of alternatives `A`. The sublist `S ⊂ A` consists of all alternatives whose bit vector `a` masked with the fragment mask (bitwise AND) gives the fragment mask itself. It can be formulated more precisely by the following formula.
+We can use this mask to reduce the original list of alternatives `A` by clearing some bits in the mask. The sublist `S ⊂ A` consists of all alternatives whose bit vector `a` masked with the fragment mask (bitwise AND) gives `a`. It can be formulated more precisely by the following formula.
 
 ```
-∀ a ∈ S; a & mask = mask
+∀ a ∈ S; a & mask = a
 ```
 
 For a better manipulation with the fragment bits, let us construct the following matrix corresponding to the previous list of alternatives.
@@ -103,43 +103,42 @@ F = |1 0 0 1|
     |0 1 0 1|
 ```
 
-When no fragment is explicitly specified, the mask is `(0 0 0 0)`. Masking matrix `F` gives the zero matrix, where all raws match the mask. Thus there is no reduction of the original list of alternatives.
+When no fragment is explicitly specified, the mask is `(1 1 1 1)`. Masking matrix `F` gives the same matrix. Thus there is no reduction of the original list of alternatives.
 
 ```
-           |0 0 0 0|
-           |0 0 0 0|
-F & mask = |0 0 0 0| 
-           |0 0 0 0|
-```
-
-If we wish to constrain the list of alternatives only to those containing the `Pretty` fragment, the mask will be `(0 0 0 1)`. Masking matrix `F` then will yield the following matrix.
-
-```
-           |0 0 0 0|
-           |0 0 0 0|
-F & mask = |0 0 0 1| 
-           |0 0 0 1|
-```
-
-Here, only the last two rows match the mask. The first alternative in the sublist, which preserves the order of the original list, is the winner.
-
-3. **`{0, 3}[1, 0, 0, 1]`**
-4. `{1, 3}[0, 1, 0, 1]` 
-
-If we add an additional fragment to the mask, let us say `Online`, the mask will be `(0 1 0 1)`. Then the masked matrix `F` will be
-
-```
-           |0 0 0 0|
-           |0 1 0 0|
-F & mask = |0 0 0 1| 
+           |1 0 1 0|
+           |0 1 1 0|
+F & mask = |1 0 0 1| 
            |0 1 0 1|
 ```
 
-where only the last row matches the mask. This single alternative becomes the winner.
+If we wish to constrain the list of alternatives only to those not containing the `Pretty` fragment, the mask will be `(1 1 1 0)`. Masking matrix `F` then will yield the following matrix.
 
-1. **`{1, 3}[0, 1, 0, 1]`**
+```
+           |1 0 1 0|
+           |0 1 1 0|
+F & mask = |1 0 0 0| 
+           |0 1 0 0|
+```
 
-Note: Using an invalid mask is equivalent to that of the empty mask, i.e. no alternative is suppressed.
+Here, only the first two rows remain same after the mask is applied. The first alternative in the sublist, which preserves the order of the original list, is the winner.
+
+1. **`{0, 2}[1, 0, 1, 0]`**
+2. `{1, 2}[0, 1, 1, 0]` 
+
+If we clear an additional fragment to the mask, let us say `Online`, the mask will be `(1 0 1 0)`. Then the masked matrix `F` will be
+
+```
+           |1 0 1 0|
+           |0 0 1 0|
+F & mask = |1 0 0 0| 
+           |0 0 0 0|
+```
+
+where only the first row remains unchanged. This single alternative becomes the winner.
+
+1. **`{0, 2}[1, 0, 1, 0]`**
+
 
 #### Rating
 
