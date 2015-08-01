@@ -311,12 +311,12 @@ The result of the printing of the whole space will be homogenous now.
 And now we are going to unapply the effect of the new strategies. First, let us unapply the fragment mask by 
 
 ```scala
-fixMemOut = 0
+banStdOut = 0
 contactKernel.~.remorph
 printAllAlts()
 ```
 
-Setting the `fixMemOut` to 0 selects all fragments in the fragment mask, thus all fragments are equal.
+Setting the `banStdOut` to 0 turns `StandardOutputChannel` fragment making all fragments allowed. Then the strategy promoting `StandardOutputChannel` and the strategy rating higher the `ContactPrettyPrinter` prevail:
 
 ```
 (OfflineContact, ContactPrettyPrinter, StandardOutputChannel)
