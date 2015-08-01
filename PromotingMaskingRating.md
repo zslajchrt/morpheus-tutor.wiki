@@ -178,7 +178,7 @@ Let us first promote the fragment 1.
 3. `{1, 3}:0`
 4. `{0, 3}:0` 
 
-Then we will mask fragment 3.
+Then we will unmask (clear) fragment 2.
 
 1. `{1, 2}:0`
 2. `{0, 2}:0`
@@ -192,7 +192,7 @@ And next we will rate alternatives {1, 2} and {0, 3} by 1.
 3. <u>~~`{1, 3}:0`~~</u>
 4. <u>**`{0, 3}:1`**</u> 
 
-And finally we will unmask fragment 3 and mask fragment 2.
+And finally we will mask (turn on) fragment 2 again and unmask fragment 3 (clear).
 
 1. <u>**`{1, 2}:1`**</u>
 2. <u>~~`{0, 2}:0`~~<u>
@@ -258,18 +258,20 @@ Printing the list of alternatives  yields this output.
 (OnlineContact, ContactPrettyPrinter, MemoryOutputChannel)
 ```
 
-Now we are going to employ the masking strategy, which will suppress all alternative not containing `MemoryOutputChannel`.
+Now we are going to employ the masking strategy, which will suppress all alternative containing `StandardOutputChannel`.
 
 ```scala
-var fixMemOut = 1
-val maskStrategy = mask[\?[MemoryOutputChannel]](contactStr, fixMemOut)
+var banStdOut = 1
+val maskStrategy = unmask[\?[StandardOutputChannel]](contactStr, banStdOut)
 contactKernel.~.remorph(maskStrategy)
 printAllAlts()
 ```
 
-Remember that `\?[MemoryOutputChannel` is equivalent to `Unit or MemoryOutputChannel`. Setting `fixMem` to 0 will select `{Unit}` or `{}` alternative, which maps to all alternatives in the source model and thus all fragments from all source alternatives are masked. If `fixMem` is set to 1 then the `{MemoryOutputChannel}` alternative is selected, which is mapped to four source alternatives containing the {MemoryOutputChannel} fragment. Thus only the fragments from these four alternatives are projected into the fragment mask.
+Remember that `\?[StandardOutputChannel]` is equivalent to `Unit or StandardOutputChannel`. Setting `banStdOut` to 0 will select `{Unit}` or `{}` empty alternative, thus no fragment gets unmasked. On the contrary, the fragment in the other (not selected) alternative `{StandardOutputChannel}` is turned on, i.e. it does not change its status, since by default all fragments are on. Since no fragment was cleared, all alternatives are allowed. 
 
-Printing all combinations proves that despite promoting alternatives with `StandardOutputChannel` too, they are overridden by the fragment mask having the `MemoryOutputChannel` bit set.
+On the other hand, when `banStdOut` is set to 1 then the fragment in the `{StandardOutputChannel}` alternative is unmasked (cleared). In such a case the only allowed alternatives are those not containing the `StandardOutputChannel` fragment.
+
+Printing all combinations proves that despite promoting alternatives with `StandardOutputChannel` too, they are overridden by the alternatives not containing `StandardOutputChannel`.
 
 ```
 (OfflineContact, ContactRawPrinter, MemoryOutputChannel)
